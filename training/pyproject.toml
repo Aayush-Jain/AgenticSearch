@@ -1,0 +1,40 @@
+[project]
+name = "sid-train"
+version = "0.1.0"
+description = "Track B: team-reward RL (GRPO, OpenPipe ART) of Qwen3-4B swarms over the SID-2 gateway, on wiki18"
+requires-python = ">=3.12,<3.13"
+# OpenPipe ART is deliberately not a dependency: it pins CUDA torch builds that only the PyTorch
+# index serves, so it cannot be in this lock. ops/trackb/gpu/bootstrap.sh installs
+# openpipe-art[backend]==0.5.24 into this project's .venv on the GPU box; on the Macs, everything
+# here except sid_train.art_api imports and tests without it.
+dependencies = [
+    "sid-contracts",
+    "sid-orchestrator",
+    "sid-eval",
+    "httpx>=0.27,<1",
+    "pyyaml>=6",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+sid-train = "sid_train.cli:main"
+
+[tool.uv.sources]
+sid-contracts = { path = "../contracts", editable = true }
+sid-orchestrator = { path = "../orchestrator", editable = true }
+sid-eval = { path = "../evaluation", editable = true }
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.24"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sid_train"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"

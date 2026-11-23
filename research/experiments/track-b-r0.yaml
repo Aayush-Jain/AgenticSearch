@@ -1,0 +1,40 @@
+title: "Track B R0 - GPU bring-up, training-pool filter and the untrained 4B reference rows"
+arm: r0
+hypotheses: [H1, H3, H5]
+rationale: >-
+  Everything R2a is later judged against is measured here, before any training, on the same backend (ART's vLLM on
+  the rented A100) and the same 100 checkpoint questions (opendev ckpt100) as R2a's in-loop checkpoint evaluations.
+  R0 also filters the training pool to questions the base swarm solves sometimes but not always (GRPO needs reward
+  variance within a group), checks the caps and the tool-call path, and picks the evaluation temperature.
+constraints:
+  - Open data only (opentrain pool, opendev evaluation); Track B uses no BrowseComp-Plus data at all.
+  - Records hold qids and numbers only; candidates.jsonl (prompt text) never leaves the GPU box.
+  - Each GPU launch needs the user's go.
+  - configs/trackb.yaml is frozen per arm (runs/track-b/r0/config.json); a changed config means a new arm.
+setup:
+  machine: rented A100-40GB (Linux), controlled from the MacBook Air (ops/trackb/air/trackb.sh)
+  base_model: Qwen/Qwen3-4B-Instruct-2507 (revision in logs/trackb/bootstrap.json)
+  serving: OpenPipe ART 0.5.24 LocalBackend (vLLM shares the GPU with the trainer, gpu_memory_utilization 0.45), sid-train policy proxy on :8300
+  gateway: openai backend, 128 slots, 40 teams in flight
+  corpus: wiki18-v1 (pyserini prebuilt wikipedia-dpr-100w BM25; identity checked against the datasets by sid-train check)
+  pool_filter: opentrain pool (5,000 questions), TB-swarm, max_agents 4, 4 attempts, temperature 1.0; keep a question when 10-90% of attempts reach team Recall@10 >= 0.5
+  sweep: TB-swarm on ckpt100 at temperatures 0.3, 0.7 and 1.0, 1 sample
+  references: TB-coord (max_agents 3), TB-width (4), TB-single (1) on ckpt100 at the chosen temperature
+  estimate: 4-7 GPU hours including bootstrap and smoke
+deviations: []
+phases:
+  - name: smoke (2 dev questions, 1 RL step, 1 old-step evaluation, 1 SFT step)
+    variants: [TB-swarm, TB-coord]
+    launch: ops/trackb/air/trackb.sh smoke
+  - name: R0
+    variants: [TB-swarm, TB-coord, TB-width, TB-single]
+    launch: ops/trackb/air/trackb.sh r0
+comparisons: []
+decision_rule: >-
+  Proposed thresholds; confirm or change them here before the R0 launch. Go to R1 when every smoke check passes, the
+  filtered pool keeps at least 1,000 questions (R2a's first block uses about 1,600), the turn-cap share is at most
+  0.3 (otherwise raise max_turns as a new arm and re-filter), and the malformed-call rate is at most 0.1. The
+  evaluation temperature is the sweep's best ckpt100 Recall@10, ties broken toward 0.7. A 100-question row carries
+  about +-0.05 noise, so the reference rows are a baseline, not a ranking.
+verdict: null
+findings: []

@@ -1,0 +1,5 @@
+# Templates for messages generated from an agent's own tool calls (collab.sources: auto or both).
+save: "saved after round {{round}}: {{chunks}}. Still open: {{unresolved}}. Next: {{next_goal}}"
+finalize: "final ranking: {{chunks}}. Covered: {{covered}}. Still open: {{unresolved}}"
+search: "searched \"{{query}}\": {{chunks}}"
+chunk: "{{chunk_id}} ({{reason}})"

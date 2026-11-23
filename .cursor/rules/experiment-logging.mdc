@@ -1,0 +1,18 @@
+---
+description: Swarm paper experiment logging - write the design file before launching a run, fill the verdict after it finishes
+alwaysApply: true
+---
+
+# Experiment logging (`research/`)
+
+- Before launching any benchmark run (`make bench-start`, `ops/stage1.sh`, `ops/stage1_queue.sh`, `sid-eval run`, `sid-eval astra`), write or update `research/experiments/<exp>.yaml`:
+  - title, `hypotheses` (ids from `research/hypotheses.yaml`), rationale, constraints, setup, deviations;
+  - `phases` with the exact launch command;
+  - `comparisons` as `"A vs B"` (a variant, or `experiment:variant` from another experiment);
+  - `decision_rule`.
+- Records rebuild on their own: `build_report` rewrites `research/records/<exp>.json` and `.md` after every batch, and `write_progress` appends a line to `research/ledger.jsonl` after every finished query.
+- After a run finishes, fill `verdict` and `findings` in the design file, then run `sid-eval research record --experiment <exp>`.
+- Never put query, answer or document text under `research/`: qids and numbers only. BrowseComp-Plus is evaluation-only.
+- On 20 queries, Recall@10 gaps under 0.1 are ties.
+- Figures: `uv run --no-project --with matplotlib python research/scripts/figures.py <exp>`. Paper draft: `sid-eval research paper`.
+- Changing record fields means changing `evaluation/src/sid_eval/research.py` and `evaluation/tests/test_research.py` together; bump `SCHEMA_VERSION` if old records stop validating, then run `sid-eval research schema`.

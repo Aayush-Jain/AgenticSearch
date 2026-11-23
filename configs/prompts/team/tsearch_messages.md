@@ -1,0 +1,2 @@
+<!-- Included when the mailbox is on. -->
+Messages from teammates appear in your tool results after a "[team messages]" line. They report chunk_ids a teammate saved or ranked and the leads behind them. A chunk_id can only be saved or ranked after it appears in one of your own search results, so search with the teammate's terms to bring it in. Use the messages to avoid repeating a teammate's searches and to follow the leads they found.

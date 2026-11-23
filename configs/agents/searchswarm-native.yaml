@@ -1,0 +1,99 @@
+# SearchSwarm-30B-A3B in its own protocol (github.com/Search-Swarm/SearchSwarm@07d071a, harness/):
+# Hermes text tool calls rendered into the system prompt, results returned as one user message of
+# <tool_response> blocks, a main agent that delegates with call_sub_agent and finishes with
+# <explanation>/<answer>, sub-agents that finish with <report>. Sampling, turn limits and result
+# formats follow its harness defaults; the web tools map onto the local corpus (visit = read).
+description: SearchSwarm-30B-A3B, native main/sub-agent protocol over the local corpus
+loop: generic
+endpoint:
+  model: SearchSwarm/SearchSwarm-30B-A3B
+doc_view: native
+tool_format: hermes
+current_date: "2025-09-01"
+prompts:
+  system: team/searchswarm_main.md
+  child_system: team/searchswarm_sub.md
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  presence_penalty: 1.1
+  max_tokens: 8192
+  stop: ["\n<tool_response>", "<tool_response>"]
+turns:
+  max_turns: 100                  # MAX_LLM_CALL_PER_RUN
+  child_max_turns: 20             # SUB_AGENT_MAX_LLM_CALLS
+  truncated_turn_ends: false
+  nudge: null                     # upstream continues without one; llama-server rejects two assistant turns in a row, so the loop's default reminder
+report:
+  mode: text
+  tag: answer
+  child_tag: report
+  pad: [read, seen]
+  force_prompt: >-
+    You have reached the limit for this task. Stop making tool calls and emit your final-delivery
+    turn now: an <explanation>...</explanation> block followed by an <answer>...</answer> block,
+    formatted exactly as the system instructions require. Put only the final answer itself inside
+    <answer>. Be honest about uncertainty; prefer to say less than to include incorrect claims.
+  child_force_prompt: >-
+    You have reached the limit for this sub-task. Stop making tool calls and emit your final delivery
+    turn now: a single <report>...</report> block, formatted exactly as the system instructions
+    require (with inline citations [n] and a References section at the end of the <report>). Be
+    honest about uncertainty; prefer to say less than to include incorrect claims.
+search:
+  format: searchswarm
+  default_limit: 10               # SEARCH_NUM_RESULTS
+  header: "A Google search for '{{query}}' found {{n}} results:\n\n## Web Results"
+  joiner: "\n=======\n"
+  read_header: "The content of {{id}}:\n\n"
+  read_max_chars: 10000
+context_limit_tokens: 65536
+child_context_limit_tokens: 32768
+tools:
+  search:
+    name: search
+    description: Perform Google web searches then returns a string of the top search results. Accepts multiple queries.
+    parameters:
+      type: object
+      properties:
+        query: {type: array, items: {type: string, description: The search query.}, minItems: 1, description: The list of search queries.}
+      required: [query]
+    args: {queries: query}
+  read:
+    name: visit
+    description: Visit webpage(s) and return the summary of the content.
+    parameters:
+      type: object
+      properties:
+        url: {type: array, items: {type: string}, description: The URL(s) of the webpage(s) to visit.}
+        goal: {type: string, description: The specific information goal for visiting webpage(s).}
+      required: [url, goal]
+    args: {ids: url, goal: goal}
+  spawn:
+    name: call_sub_agent
+    description: >-
+      Dispatch research sub-tasks to independent agents running in parallel. Each agent can search the
+      web and visit webpages. Coordinate each sub-agent as a new research collaborator joining the
+      investigation for the first time. Make the division of labor explicit: what to investigate or
+      verify, what evidence would be useful, and what result you need back. Then give the background
+      needed to avoid wasted effort or the wrong target: why this sub-task matters, what is already
+      established, what remains uncertain, which leads have been tried or ruled out, and where the weak
+      points or contradictions are. Keep hypotheses, confirmed facts, and open gaps clearly separated.
+      IMPORTANT: the sub-agent sees only the `prompt` field; the `goal` field is used only to label the
+      sub-agent's response when it comes back to you.
+    parameters:
+      type: object
+      properties:
+        prompts:
+          type: array
+          minItems: 1
+          description: A list of {prompt, goal} objects. Each object spawns one independent sub-agent; they run in parallel.
+          items:
+            type: object
+            properties:
+              prompt: {type: string, description: "A concrete research assignment for one sub-agent. State the task, expected output, useful evidence, context for the larger question, relevant constraints, and evidence state. Every sub-agent reads only its own brief — do NOT reduce detail in later briefs just because the first one was thorough."}
+              goal: {type: string, description: "A short one-line objective for this sub-task, used only to label the sub-agent's response when it returns. The sub-agent itself does not see this field."}
+            required: [prompt, goal]
+      required: [prompts]
+    args: {list: prompts, label: goal, task: prompt}
+    result_template: "A sub-agent dispatched for goal \"{{label}}\" returned the following report:\n\n{{report}}"
+    result_joiner: "\n\n---\n\n"

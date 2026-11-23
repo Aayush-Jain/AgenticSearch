@@ -1,0 +1,176 @@
+# Named experiment variants: `sid-eval run --variants <name>` resolves names here, so a new
+# experiment is a new entry (or a `--set key=value` override), not a code change.
+#
+# kinds: bm25 (A), single (B), replicate (C), matched (C-matched), planned (D1, D2), team (E, F).
+# `C-matched:<variant>` works for any variant without an entry: RRF over C's first k workers,
+# k = the agent count <variant> used on the same query.
+#
+# Team variants run as one gateway team job (POST /v1/teams). `--set` reaches every key under
+# `team:` (collab.*, spawn.*, schedule.*, agent_profile, start, n_agents, fusion) and the run-level
+# keys rrf_k, fused_k, dedup_jaccard, max_attempts. Overrides land in variant_config, so a changed
+# setting under an existing experiment id is refused.
+#
+# The team cap is min(spawn.max_agents, --max-agents), root included.
+
+variants:
+  A:
+    kind: bm25
+    description: BM25 over the raw question, depth 1000
+  B:
+    kind: single
+    description: one T-Search agent on the raw question
+  C:
+    kind: replicate
+    reuse_b: true
+    description: max_agents independent raw-question T-Search agents, RRF; w0 is B's rollout
+  C-matched:
+    kind: matched
+    match: D1
+    description: C restricted to the number of agents D1 used on each query
+  D1:
+    kind: planned
+    description: Qwen plans up to max_agents foci; one T-Search agent per focus, RRF
+  D2:
+    kind: planned
+    followup: true
+    description: D1 with one agent held back for an assessed follow-up focus
+  D2-deep:
+    kind: planned
+    followup: true
+    followup_extra: 1
+    reuse_wave: D1
+    deep_assess: {docs: 5, doc_tokens: 16384, chunk_words: 1000, max_chunks: 8, parallel: 2}
+    description: >-
+      D1's full first wave (reused from D1 on the same query), then one follow-up agent chosen by an assessor
+      that splits the question into clues, reads the top 5 fused documents in 1,000-word chunks against them,
+      and weighs the clue coverage with the agents' covered and unresolved concepts
+
+  E-C:
+    kind: team
+    description: 3 raw-question T-Search agents sharing a mailbox; messages generated from saves and final rankings
+    team:
+      start: replicate
+      agent_profile: tsearch-team
+      collab: {enabled: true, delivery: tool_result, sources: auto, share_on: [save, finalize]}
+
+  E-D1:
+    kind: team
+    description: D1's planner foci, with the agents sharing a mailbox
+    team:
+      start: plan
+      agent_profile: tsearch-team
+      collab: {enabled: true, delivery: tool_result, sources: auto, share_on: [save, finalize]}
+
+  F:
+    kind: team
+    description: one T-Search root with team tools; it spawns peers (fresh context + focus brief) and messages them
+    team:
+      start: root
+      agent_profile: tsearch-team
+      collab: {enabled: true, delivery: tool_result, sources: both, share_on: [save, finalize]}
+      spawn: {enabled: true, style: peer, context: fresh}
+
+  F-tree:
+    kind: team
+    description: F with hierarchical spawning; the spawn call returns the children's rankings and the root's ranking is final
+    team:
+      start: root
+      agent_profile: tsearch-team
+      collab: {enabled: false}
+      spawn: {enabled: true, style: tree, context: fresh, max_depth: 1}
+      fusion: root
+
+  F-ss:
+    kind: team
+    description: SearchSwarm-30B-A3B in the SID-2 peer protocol (sid-sdk document view, fork/message/wait/report)
+    team:
+      start: root
+      agent_profile: searchswarm-sid
+      collab: {enabled: true, delivery: tool_result, sources: model}
+      spawn: {enabled: true, style: peer, context: forked}
+
+  F-ss-tree:
+    kind: team
+    description: SearchSwarm-30B-A3B in its native main/sub-agent protocol (call_sub_agent, <report>, <answer>)
+    team:
+      start: root
+      agent_profile: searchswarm-native
+      collab: {enabled: false}
+      spawn: {enabled: true, style: tree, context: fresh, max_depth: 1}
+      fusion: root
+
+  # ---- Track B (docs/track-b/README.md): Qwen3-4B (+ LoRA) over wiki18-v1, datasets opendev / opentrain.
+  # The policy behind every qwen4b-tb* profile is chosen by TB_LLM_BASE_URL / TB_POLICY_MODEL /
+  # TB_TEMPERATURE, so these variants are model-agnostic; the run's manifest records the profile hash.
+  # sid-train (training/) runs the same variants in-process for rollouts and checkpoint evaluations.
+  TB-swarm:
+    kind: team
+    description: R2a's architecture; one root that forks teammates (forked context) and messages them, cap 4 agents
+    team:
+      start: root
+      agent_profile: qwen4b-tb
+      collab: {enabled: true, delivery: tool_result, sources: model}
+      spawn: {enabled: true, style: peer, context: forked, max_agents: 4, max_children: 3, max_depth: 2}
+
+  TB-swarm-warm:
+    kind: team
+    description: TB-swarm with a fork hint in the root's prompt; R1 samples its warm-start episodes with it
+    team:
+      start: root
+      agent_profile: qwen4b-tb-warm
+      collab: {enabled: true, delivery: tool_result, sources: model}
+      spawn: {enabled: true, style: peer, context: forked, max_agents: 4, max_children: 3, max_depth: 2}
+
+  TB-nomsg:
+    kind: team
+    description: R2b's architecture; TB-swarm without message and wait (information passes only at fork time)
+    team:
+      start: root
+      agent_profile: qwen4b-tb-nomsg
+      collab: {enabled: false}
+      spawn: {enabled: true, style: peer, context: forked, max_agents: 4, max_children: 3, max_depth: 2}
+
+  TB-width:
+    kind: team
+    description: width control; 4 independent raw-question searchers (no team tools), RRF over their reports
+    team:
+      start: replicate
+      n_agents: 4
+      agent_profile: qwen4b-tb-searcher
+      collab: {enabled: false}
+      spawn: {enabled: false, max_agents: 4}
+
+  TB-single:
+    kind: team
+    description: one raw-question searcher (no team tools)
+    team:
+      start: root
+      agent_profile: qwen4b-tb-searcher
+      collab: {enabled: false}
+      spawn: {enabled: false, max_agents: 1}
+
+  # Run with --max-agents 3 (3 planned searchers + 1 follow-up). Deep reading is light: wiki18
+  # passages are ~100 words, so 5 whole passages replace D2-deep's 5 x 16k-token documents.
+  TB-coord:
+    kind: planned
+    followup: true
+    followup_extra: 1
+    worker_profile: qwen4b-tb-searcher
+    deep_assess: {docs: 5, doc_tokens: 512, chunk_words: 1000, max_chunks: 1, parallel: 4}
+    description: >-
+      R2c's architecture; D2-deep with every role played by Qwen3-4B: the coordinator plans up to 3 foci, one
+      qwen4b-tb-searcher per focus, reads the top 5 fused passages and may add 1 follow-up searcher
+
+  # Run with --max-agents 101 on 10 slots (SERVE_MODEL=wideseek).
+  F-ws-tree:
+    kind: team
+    description: >-
+      WideSeek-R1-4B in its native lead/subagent protocol: the lead only delegates, up to 10 subagents per call
+      and 10 lead turns (so at most 100 subagents per query); the team ranking is the lead's cited documents,
+      then its subagents' cited, opened and seen ones
+    team:
+      start: root
+      agent_profile: wideseek-native
+      collab: {enabled: false}
+      spawn: {enabled: true, style: tree, context: fresh, max_depth: 1, max_agents: 101, max_children: 100, max_live: 11, focus_dedup: false}
+      fusion: root

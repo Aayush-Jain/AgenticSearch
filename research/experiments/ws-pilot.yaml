@@ -1,0 +1,24 @@
+title: WideSeek-R1-4B native lead/subagent team (negative result)
+hypotheses: [H4]
+legacy: true
+status: stopped
+rationale: >-
+  Can an open model already trained for wide multi-agent search (WideSeek-R1-4B) act as the swarm out of the box?
+  It runs in its native protocol: the lead only delegates, up to 10 subagents per call and 10 lead turns.
+constraints:
+  - BrowseComp-Plus is evaluation-only.
+setup:
+  slice: pilot (20 queries; 11 finished before the run was stopped)
+  agents: WideSeek-R1-4B (Qwen3-4B base, thinking mode), 10 slots x 32,768 context, KV q8_0
+  max_agents: 101
+  deadline_s: none
+phases:
+  - name: F-ws-tree
+    variants: [F-ws-tree]
+    launch: EXPERIMENT=ws-pilot SLICE=pilot VARIANTS=F-ws-tree
+comparisons:
+  - F-ws-tree vs bcp-dev:B
+verdict: >-
+  Team Recall@10 about 0.04 on the finished queries: far below one T-Search agent. Documented negative; not rerun.
+  Together with the prompt-only F runs (no model spawns), it motivates training the swarm (H5).
+findings: []

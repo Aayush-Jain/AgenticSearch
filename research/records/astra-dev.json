@@ -1,0 +1,76 @@
+{
+  "schema_version": "experiment_record.v1",
+  "id": "astra-dev",
+  "kind": "eval",
+  "status": "done",
+  "updated_at": "2026-11-22T15:32:41+00:00",
+  "dataset": {
+    "name": "bcp",
+    "slice": "dev:6-10",
+    "n": 0,
+    "ids_sha256": "560dfb29862a87783e8702144b706863272bf7da487fad261d87c2644f1e67a9",
+    "train_allowed": null
+  },
+  "design": {
+    "title": "Frontier reference - GPT 6.1 Sol via Codex with only our BM25 tool",
+    "hypotheses": [],
+    "rationale": "How far is a frontier model from T-Search with the same tool and search budget? Codex runs gpt-6.1-sol (high) with web search, shell and plugins disabled; the only data source is our BM25 MCP server (at most 70 searches per agent). A closed-book mode measures how much the model answers from memory.",
+    "constraints": [
+      "Decrypted BCP queries went to OpenAI for this pilot only, with explicit approval; any other third party needs new approval.",
+      "Every run's event log is audited; a web search, shell command or other tool server invalidates the query."
+    ],
+    "deviations": [],
+    "phases": [
+      {
+        "name": "astra",
+        "variants": [
+          "astra-1",
+          "astra-n",
+          "astra-closed"
+        ],
+        "launch": "sid-eval astra --experiment astra-dev --dataset bcp --slice dev:6-10"
+      }
+    ],
+    "comparisons": [],
+    "legacy": true,
+    "status": "done",
+    "verdict": "Recall@10 0.889 (one agent) and 0.911 (up to 3 agents) vs T-Search B 0.503 on the same 5 queries; closed-book answered 1 of 5. Frontier reference only - not comparable compute; scored by the separate astra runner (runs/astra-dev/summary.md), so this record has no per-query rows.",
+    "findings": [
+      "Astra searched about half as much as T-Search (24 vs about 48 searches per query).",
+      "Multi-agent added little (0.911 vs 0.889)."
+    ],
+    "setup": {
+      "slice": "dev:6-10 (5 queries, sha 560dfb29)",
+      "model": "gpt-6.1-sol, effort high, codex-cli 0.169.0",
+      "modes": "astra-1 (one agent), astra-n (up to 3 agents), astra-closed (no tools)",
+      "deadline_s": 1800
+    }
+  },
+  "design_missing": false,
+  "legacy": true,
+  "setup": [],
+  "results": [],
+  "comparisons": [],
+  "per_query": [],
+  "operations": {
+    "launcher": null,
+    "first_finished": null,
+    "last_finished": null,
+    "wall_hours": null,
+    "query_hours": null,
+    "log_counts": {
+      "errors": 0,
+      "batch_failures": 0,
+      "batch_retries": 0,
+      "service_restarts": 0
+    }
+  },
+  "provenance": {
+    "generated_at": "2026-11-22T15:32:41+00:00",
+    "code_sha256": [],
+    "manifest_sha256": {},
+    "summary_sha256": null,
+    "serving_snapshot": null,
+    "notes": []
+  }
+}

@@ -1,0 +1,49 @@
+title: "Track B R3 - final evaluation of the ten 4B rows on 500 open dev questions (GPU)"
+experiments: ["track-b-r3-*"]
+hypotheses: [H1, H3, H5]
+rationale: >-
+  One design for every R3 experiment. ops/trackb/gpu/r3.sh runs each row once per sample as its own experiment,
+  track-b-r3-<label>-s<k>, where the label carries the checkpoint step (r2a-180, r2c-warm-12, swarm, coord, ...),
+  so a different final checkpoint is a new experiment. A standalone vLLM 0.34.0 serves the base model as
+  qwen3-4b-base and every adapter under ART's names (<model>@<step>); the gateway restarts per row with that row's
+  searcher model at R0's evaluation temperature.
+constraints:
+  - Open data only (opendev dev500); no BrowseComp-Plus.
+  - Records hold qids and numbers only.
+  - The launch needs the user's go; R2A_STEP, R2B_STEP and R2C_STEP are fixed here before it.
+setup:
+  slice: opendev dev500 (ckpt100 is its first 100)
+  samples: 3 per row (2 if hours are short)
+  temperature: R0's choice (runs/track-b/r0/eval_temperature.json), coordinator unseeded (--coordinator-seed -1)
+  serving: vLLM 0.34.0 (ops/trackb/gpu/serve_vllm.sh), 32 questions in flight
+  rows:
+    1: R2a final, TB-swarm, 4 agents
+    2: R2b final, TB-nomsg, 4 agents
+    3: R2c final, TB-coord, 3+1, coordinator and searchers tb-r2c
+    4: R2a's warm start (R1), TB-swarm
+    5: R2c's warm start, TB-coord
+    6: untrained swarm, TB-swarm, base
+    7: untrained all-4B D2-deep, TB-coord, base coordinator and searchers
+    8: base coordinator with R2c's LoRA on the searchers only, TB-coord
+    9: width control, TB-width, 4 independent base agents
+    10: single base agent, TB-single
+  estimate: 7-13 GPU h for rows 1-10 with 3 samples (5-9 h with 2)
+deviations: []
+phases:
+  - name: R3 rows 1-10
+    variants: [TB-swarm, TB-nomsg, TB-coord, TB-width, TB-single]
+    launch: R2A_STEP=<s> R2B_STEP=<s> R2C_STEP=<s> ops/trackb/air/trackb.sh r3 --samples 3
+comparisons:
+  # Rows with a trained checkpoint are added once the steps are fixed (their ids contain the step).
+  - track-b-r3-swarm-s1:TB-swarm vs track-b-r3-width-s1:TB-width
+  - track-b-r3-coord-s1:TB-coord vs track-b-r3-single-s1:TB-single
+  - track-b-r3-swarm-s1:TB-swarm vs track-b-r3-coord-s1:TB-coord
+decision_rule: >-
+  Directional signal on 500 questions (paired standard error about 0.01): R2a beats R2c (H5), R2b (H3) and the
+  width control and its equal-agent version (H1), each by at least 0.03 Recall@10 with a paired-bootstrap CI
+  excluding zero, nDCG@10 alongside; if R2a is behind, the gap must shrink across checkpoints. The R2a-R2c and
+  R2a-R2b gaps are larger at the last matched checkpoint than at the midpoint. Forks and messages stay non-zero at
+  the evaluation temperature. Samples are pooled per row; one model size and one seed per arm support a direction,
+  not a scale claim.
+verdict: null
+findings: []

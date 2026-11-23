@@ -1,0 +1,36 @@
+[project]
+name = "sid-gateway"
+version = "0.1.0"
+description = "Stateless T-Search retrieval gateway wrapping the unchanged upstream harness"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "sid-contracts",
+    "t-search-harness",
+    "fastapi>=0.115",
+    "uvicorn>=0.30",
+    "httpx>=0.27,<1",
+    "pydantic-settings>=2.3",
+    "pyyaml>=6",
+    "sid-sdk==0.2.1",
+]
+
+[project.scripts]
+sid-gateway = "sid_gateway.app:main"
+
+[tool.uv.sources]
+sid-contracts = { path = "../../contracts", editable = true }
+t-search-harness = { git = "https://github.com/turbo-llm/t-search-harness", rev = "997a0ba1685d24ad840e3e2542b59952ff3fb362" }
+
+[dependency-groups]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sid_gateway"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]

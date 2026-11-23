@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{bcp-dev-v3: comparisons}
+\begin{tabular}{lrrrrrrr}
+\toprule
+Comparison & Metric & n & Mean A & Mean B & Diff & 95\% CI & W/L \\
+\midrule
+D2 vs D1 & recall@10 & 5 & 0.333 & 0.633 & -0.300 & [-0.600, +0.000] & 0/2 \\
+D2 vs D1 & ndcg@10 & 5 & 0.238 & 0.670 & -0.433 & [-0.781, -0.084] & 0/4 \\
+D1 vs bcp-dev:B & recall@10 & 5 & 0.633 & 0.503 & +0.131 & [-0.053, +0.400] & 2/1 \\
+D1 vs bcp-dev:B & ndcg@10 & 5 & 0.670 & 0.515 & +0.155 & [-0.098, +0.517] & 3/2 \\
+D2 vs bcp-dev:B & recall@10 & 5 & 0.333 & 0.503 & -0.169 & [-0.475, +0.033] & 1/3 \\
+D2 vs bcp-dev:B & ndcg@10 & 5 & 0.238 & 0.515 & -0.277 & [-0.601, -0.004] & 1/4 \\
+\bottomrule
+\end{tabular}
+\end{table}

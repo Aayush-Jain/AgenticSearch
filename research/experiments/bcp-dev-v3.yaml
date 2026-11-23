@@ -1,0 +1,30 @@
+title: D1 and D2 with the coord-v3 coordinator on dev queries 6-10
+hypotheses: [H2]
+legacy: true
+status: done
+rationale: >-
+  Validation of the revised coordinator prompts (coord-v3) before the planned 100-query run; compared with
+  bcp-dev's B on the same 5 queries.
+constraints:
+  - BrowseComp-Plus is evaluation-only.
+setup:
+  slice: dev:6-10 (5 queries, sha 560dfb29)
+  search_agents: T-Search Q5_K_M, 1 slot
+  coordinator: Qwen3-4B-Instruct-2507 Q8_0 (coord-v3 prompts)
+  deadline_s: 1800
+  max_agents: 3
+deviations:
+  - The D1/D2 settings recorded here no longer match the current variant registry, so it cannot be resumed as-is.
+phases:
+  - name: D1 and D2
+    variants: [D1, D2]
+    launch: EXPERIMENT=bcp-dev-v3 SLICE=dev:6-10 VARIANTS=D1,D2 make bench-start (1 slot)
+comparisons:
+  - D2 vs D1
+  - D1 vs bcp-dev:B
+  - D2 vs bcp-dev:B
+verdict: >-
+  D1 0.633 vs D2 0.333 Recall@10 on 5 queries (5 queries: sanity check, not evidence). D2, whose assessor sees
+  only 1,200 characters per document, scored below D1; this motivated D2-deep (deep reading of the fused
+  documents before choosing the follow-up).
+findings: []

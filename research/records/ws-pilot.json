@@ -1,0 +1,460 @@
+{
+  "schema_version": "experiment_record.v1",
+  "id": "ws-pilot",
+  "kind": "eval",
+  "status": "stopped",
+  "updated_at": "2026-11-22T15:32:41+00:00",
+  "dataset": {
+    "name": "bcp",
+    "slice": "pilot",
+    "n": 20,
+    "ids_sha256": "8ae97353783255d8254110466f608b035f9d6b3212939a887ed54451949696dd",
+    "train_allowed": false
+  },
+  "design": {
+    "title": "WideSeek-R1-4B native lead/subagent team (negative result)",
+    "hypotheses": [
+      "H4"
+    ],
+    "rationale": "Can an open model already trained for wide multi-agent search (WideSeek-R1-4B) act as the swarm out of the box? It runs in its native protocol: the lead only delegates, up to 10 subagents per call and 10 lead turns.",
+    "constraints": [
+      "BrowseComp-Plus is evaluation-only."
+    ],
+    "deviations": [],
+    "phases": [
+      {
+        "name": "F-ws-tree",
+        "variants": [
+          "F-ws-tree"
+        ],
+        "launch": "EXPERIMENT=ws-pilot SLICE=pilot VARIANTS=F-ws-tree"
+      }
+    ],
+    "comparisons": [
+      "F-ws-tree vs bcp-dev:B"
+    ],
+    "legacy": true,
+    "status": "stopped",
+    "verdict": "Team Recall@10 about 0.04 on the finished queries: far below one T-Search agent. Documented negative; not rerun. Together with the prompt-only F runs (no model spawns), it motivates training the swarm (H5).",
+    "findings": [],
+    "setup": {
+      "slice": "pilot (20 queries; 11 finished before the run was stopped)",
+      "agents": "WideSeek-R1-4B (Qwen3-4B base, thinking mode), 10 slots x 32,768 context, KV q8_0",
+      "max_agents": 101,
+      "deadline_s": "none"
+    }
+  },
+  "design_missing": false,
+  "legacy": true,
+  "setup": [
+    {
+      "variant": "F-ws-tree",
+      "description": "WideSeek-R1-4B in its native lead/subagent protocol: the lead only delegates, up to 10 subagents per call and 10 lead turns (so at most 100 subagents per query); the team ranking is the lead's cited documents, then its subagents' cited, opened and seen ones",
+      "kind": "team",
+      "created_at": "2026-11-21T07:43:39.347302+00:00",
+      "config": {
+        "variant": "F-ws-tree",
+        "corpus_id": "bcp-v1",
+        "profile": "reference",
+        "max_agents": 101,
+        "matched_agents": null,
+        "deadline_s": null,
+        "rrf_k": 60,
+        "fused_k": 10,
+        "max_attempts": 3,
+        "dedup_jaccard": 0.8,
+        "assess_evidence_docs": 5,
+        "assess_evidence_chars": 1200,
+        "team": {
+          "start": "root",
+          "agent_profile": "wideseek-native",
+          "n_agents": null,
+          "collab": {
+            "enabled": false,
+            "delivery": "tool_result",
+            "sources": "auto",
+            "share_on": [
+              "save",
+              "finalize"
+            ],
+            "max_message_chars": 1500,
+            "max_batch": 4,
+            "share_top_n": 5
+          },
+          "spawn": {
+            "enabled": true,
+            "style": "tree",
+            "context": "fresh",
+            "max_agents": 101,
+            "max_live": 11,
+            "max_depth": 1,
+            "max_children": 100,
+            "focus_dedup": false,
+            "focus_dedup_jaccard": 0.8,
+            "min_turns_before_spawn": 0,
+            "min_deadline_left_s": 60.0,
+            "agent_no_progress_turns": 0,
+            "team_no_progress_turns": 0,
+            "agent_max_turns": 0,
+            "wait_timeout_s": 120.0,
+            "team_max_model_calls": 0,
+            "team_max_tokens": 0
+          },
+          "schedule": {
+            "mode": "free",
+            "max_turn_lead": 1,
+            "max_lead_s": 2.0,
+            "latency": {
+              "prefill_tok_s": 1000.0,
+              "decode_tok_s": 30.0,
+              "search_ms": 150.0
+            }
+          },
+          "fusion": "root"
+        }
+      },
+      "served_model": {
+        "role": "wideseek",
+        "repo": "WideSeek-R1/WideSeek-R1-4b",
+        "revision": "e32921455e24cfb2f57d85160b5254ce057eda7e",
+        "file": "WideSeek-R1-4B-Q8_0.gguf",
+        "sha256": "1c99671dcb2ee84cc6c24dbbc39e8313db6460d087ced591f19939aab6d985e0",
+        "quantization": "Q8_0"
+      },
+      "coordinator": null,
+      "harness": {
+        "commit": "997a0ba1685d24ad840e3e2542b59952ff3fb362",
+        "profile": "reference",
+        "profile_hash": "f41d5032fcf446584dabd506de3d59b9b80e4ba7f0ac196bdb69e6b79c7823eb",
+        "config": {
+          "model": "t-tech/T-Search",
+          "temperature": 0.7,
+          "top_p": 1.0,
+          "max_tokens_per_turn": 16384,
+          "max_rounds": 5,
+          "budget_tokens": 32768,
+          "max_results": 10,
+          "hard_lock_ratio": 0.75,
+          "min_searches_before_save": 5,
+          "min_saved_per_save_call": 1,
+          "saved_soft_cap": 15,
+          "min_reason_len": 20,
+          "min_round_summary_len": 50,
+          "min_next_goal_len": 30,
+          "finalize_unresolved_reject_ratio": 0.5,
+          "finalize_short_ranking_threshold": 3,
+          "degenerate_zero_new_threshold": 5,
+          "free_text_guard_limit": 2,
+          "locked_search_streak_limit": 2,
+          "max_turns_per_round": 60,
+          "llm_timeout_s": 600.0
+        }
+      },
+      "serving": {
+        "llama_build": "b12521-6f311d7ad",
+        "slots": 10,
+        "chat_template_sha256": "a55ee1b1660128b7098723e0abcd92caa0788061051c62d51cbe87d9cf1974d8",
+        "agent_profile": {
+          "hash": "bcf8bae5e9e530e111d1599e9bb91a615834cb0121f8967ae1892bf306d90d33",
+          "loop": "generic",
+          "model": "WideSeek-R1/WideSeek-R1-4b",
+          "base_url": null,
+          "harness_profile": null,
+          "doc_view": "native",
+          "tool_format": "hermes",
+          "prompt_sha256": {
+            "team/wideseek_planner.md": "36165fb3c0e576ba44fcbcdb6a9f87a5c05f26caa441dca558ea0df2e33e5130",
+            "team/wideseek_worker.md": "8641fdd8a771f2d86e8ca47ccd488ab9a20feedf19b0d7101ddb22fb8127fa70",
+            "team/wideseek_task.md": "6affb2081738f575d115299621428a1ddecf54376ab2d1c5310e80f6f764bc74",
+            "team/wideseek_subtask.md": "6abd7b8f8c648f4efb267cc5947cc8b98a0f50f551e416d492c88b2c851825de"
+          }
+        },
+        "team_relay": false
+      },
+      "retrieval": {
+        "backend": "pyserini-bm25",
+        "corpus_id": "bcp-v1",
+        "doc_count": 100195,
+        "snippet_max_tokens": 512,
+        "index_fingerprint": "9f25f64387e6ec6a107c8dcd843c5d0fe1a03804499979cdd0e2209ba80db4c0"
+      },
+      "hardware": {
+        "machine": "arm64",
+        "os": "macOS-26.7.2-arm64-arm-64bit",
+        "cpu": "Apple M5 Pro",
+        "memory_bytes": 68719476736
+      }
+    }
+  ],
+  "results": [
+    {
+      "variant": "F-ws-tree",
+      "n_queries": 20,
+      "n_present": 11,
+      "complete": false,
+      "recall10": 0.04126984126984127,
+      "recall10_ci": [
+        0.0,
+        0.08571428571428572
+      ],
+      "ndcg10": 0.05321548738124846,
+      "ndcg10_ci": [
+        0.0,
+        0.1233309837358604
+      ],
+      "recall20": null,
+      "gold_recall10": 0.0,
+      "trajectory_recall": 0.04126984126984127,
+      "cost": {
+        "elapsed_ms_p50": 246529.34980392456,
+        "elapsed_ms_p95": 411756.65760040283,
+        "mean_n_agents": 4.090909090909091,
+        "mean_model_calls": 12,
+        "mean_search_calls": 9.636363636363637,
+        "mean_prompt_tokens": 48330.90909090909,
+        "mean_completion_tokens": 14520.90909090909,
+        "mean_coordinator_tokens": 0,
+        "prefix_cache_rate": 0.6934090738093448,
+        "recall@10_per_1m_tokens": 0.6566212794426342
+      },
+      "reliability": {
+        "status": {
+          "ok": 11,
+          "missing": 9
+        },
+        "invalid_ids": 0,
+        "finalized_rate": 1.0,
+        "plan_fallback_rate": 0.0,
+        "followup_rate": 0.0,
+        "agent_count_hist": {
+          "3": 4,
+          "4": 3,
+          "5": 3,
+          "6": 1
+        },
+        "termination_hist": {
+          "answer": 45
+        }
+      },
+      "team": {
+        "mean_messages_sent": 0,
+        "mean_useful_messages": 0,
+        "mean_spawns": 3.090909090909091,
+        "mean_spawn_refusals": 0,
+        "mean_child_unique_top10": 0,
+        "mean_recall@10_lead": 0.028282828282828285,
+        "admission_violations": 0
+      },
+      "deep_reading": null
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "F-ws-tree",
+      "b": "bcp-dev:B",
+      "metric": "recall@10",
+      "n": 11,
+      "mean_a": 0.04126984126984127,
+      "mean_b": 0.3872655122655122,
+      "diff": -0.34599567099567097,
+      "ci_low": -0.5837121212121211,
+      "ci_high": -0.12196969696969696,
+      "wins": 1,
+      "losses": 7
+    },
+    {
+      "a": "F-ws-tree",
+      "b": "bcp-dev:B",
+      "metric": "ndcg@10",
+      "n": 11,
+      "mean_a": 0.05321548738124846,
+      "mean_b": 0.40096472262251637,
+      "diff": -0.3477492352412679,
+      "ci_low": -0.6042047202866926,
+      "ci_high": -0.09938401154824338,
+      "wins": 1,
+      "losses": 7
+    }
+  ],
+  "per_query": [
+    {
+      "qid": "1246",
+      "variant": "F-ws-tree",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 214.7,
+      "tokens": 45903,
+      "termination": {
+        "answer": 3
+      }
+    },
+    {
+      "qid": "763",
+      "variant": "F-ws-tree",
+      "status": "ok",
+      "recall10": 0.14285714285714285,
+      "ndcg10": 0.09791292534996782,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 246.5,
+      "tokens": 72454,
+      "termination": {
+        "answer": 4
+      }
+    },
+    {
+      "qid": "1115",
+      "variant": "F-ws-tree",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 502.7,
+      "tokens": 67119,
+      "termination": {
+        "answer": 3
+      }
+    },
+    {
+      "qid": "814",
+      "variant": "F-ws-tree",
+      "status": "ok",
+      "recall10": 0.1111111111111111,
+      "ndcg10": 0.14829723057014912,
+      "n_agents": 6,
+      "followup": false,
+      "elapsed_s": 320.8,
+      "tokens": 90760,
+      "termination": {
+        "answer": 6
+      }
+    },
+    {
+      "qid": "1128",
+      "variant": "F-ws-tree",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 260.3,
+      "tokens": 60272,
+      "termination": {
+        "answer": 3
+      }
+    },
+    {
+      "qid": "1217",
+      "variant": "F-ws-tree",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 5,
+      "followup": false,
+      "elapsed_s": 221.2,
+      "tokens": 77365,
+      "termination": {
+        "answer": 5
+      }
+    },
+    {
+      "qid": "976",
+      "variant": "F-ws-tree",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 5,
+      "followup": false,
+      "elapsed_s": 308.4,
+      "tokens": 79990,
+      "termination": {
+        "answer": 5
+      }
+    },
+    {
+      "qid": "356",
+      "variant": "F-ws-tree",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 212.1,
+      "tokens": 66121,
+      "termination": {
+        "answer": 4
+      }
+    },
+    {
+      "qid": "39",
+      "variant": "F-ws-tree",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 145.2,
+      "tokens": 20215,
+      "termination": {
+        "answer": 3
+      }
+    },
+    {
+      "qid": "421",
+      "variant": "F-ws-tree",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 5,
+      "followup": false,
+      "elapsed_s": 272.1,
+      "tokens": 75505,
+      "termination": {
+        "answer": 5
+      }
+    },
+    {
+      "qid": "898",
+      "variant": "F-ws-tree",
+      "status": "ok",
+      "recall10": 0.2,
+      "ndcg10": 0.3391602052736161,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 209.1,
+      "tokens": 35666,
+      "termination": {
+        "answer": 4
+      }
+    }
+  ],
+  "operations": {
+    "launcher": null,
+    "first_finished": "2026-11-21T07:47:14+00:00",
+    "last_finished": "2026-11-21T08:32:13+00:00",
+    "wall_hours": 0.75,
+    "query_hours": 0.81,
+    "log_counts": {
+      "errors": 0,
+      "batch_failures": 0,
+      "batch_retries": 0,
+      "service_restarts": 0
+    }
+  },
+  "provenance": {
+    "generated_at": "2026-11-22T15:32:41+00:00",
+    "code_sha256": [
+      "19b640ac4db958444084e9b2071ae5b79fcc33e30a62fbc5d6c9551d51870f60"
+    ],
+    "manifest_sha256": {
+      "F-ws-tree": "f3b71501ac28892f6d136cd6fe4762434d40b0cafb003915a99537e491bf6d07"
+    },
+    "summary_sha256": "729ec21454c941dc1fc596b16430a2079e4797f617c58d7fb8ed16b043764494",
+    "serving_snapshot": null,
+    "notes": []
+  }
+}

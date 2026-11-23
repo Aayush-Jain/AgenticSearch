@@ -1,0 +1,3 @@
+# Track A equal-agent controls (pilot-d4 phase 2): C with 4 independent agents (the experiment pins
+# max_agents=4), cut to D1's per-query agent count. See research/experiments/pilot-d4.yaml.
+EXPERIMENT=pilot-d4 SLICE=pilot VARIANTS=C,C-matched BATCH=5 MAX_AGENTS=4 DEADLINE_S=5400

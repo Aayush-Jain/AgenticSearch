@@ -1,0 +1,2 @@
+# Upstream AgentConfig defaults (the trained operating point). Only the served model name is set.
+model: t-tech/T-Search

@@ -1,0 +1,40 @@
+title: "Track B R2a - team-reward RL of a decentralised Qwen3-4B swarm with forking and messaging"
+arm: r2a
+hypotheses: [H1, H3, H5]
+rationale: >-
+  The main arm. One root agent forks teammates (forked context, up to 4 agents) that message each other; every
+  agent's own sampled tokens are trained with GRPO on one shared team reward (team Recall@10 of the fused ranking,
+  minus 0.1 x the share of malformed calls). R1 first gives the swarm a forking habit: base episodes sampled with a
+  fork hint in the prompt, the hint stripped, the best episodes fine-tuned in. R2a then trains while its checkpoint
+  evaluations keep improving. R2b (no messaging, forked from R1) and R2c (central coordinator) are compared with it
+  at matched GPU hours in R3.
+constraints:
+  - Open data only (opentrain, opendev); no BrowseComp-Plus.
+  - Records hold qids and numbers only.
+  - Each GPU launch (R1, each R2a block) needs the user's go.
+  - Warm starts are never redone or deleted; the box deletes only checkpoints the Air has verified.
+  - configs/trackb.yaml is frozen per arm.
+setup:
+  base_model: Qwen/Qwen3-4B-Instruct-2507, LoRA rank 32 / alpha 64
+  warm_start: R1, TB-swarm-warm on 500 filtered-pool questions x 4 attempts; keep the best 600 episodes with at least one fork (2 per question), fork hint stripped; 1 SFT epoch at 2e-5
+  rl: 8 questions x 4 team attempts per step at temperature 1.0, learning rate 5e-6, ART GRPO
+  checkpoint_eval: every 20 steps on opendev ckpt100, 1 sample at R0's temperature, TB-swarm, max_agents 4
+  estimate: R1 3-6 GPU h; R2a about 11 min per step, 190-215 steps in the first 50 h block (R0 measures this)
+deviations: []
+phases:
+  - name: R1 warm start
+    variants: [TB-swarm-warm, TB-swarm]
+    launch: ops/trackb/air/trackb.sh warmstart r1
+  - name: R2a RL, first block
+    variants: [TB-swarm]
+    launch: ops/trackb/air/trackb.sh rl r2a --max-steps 200
+comparisons: []
+decision_rule: >-
+  Stop R2a when the least-squares slope of ckpt100 Recall@10 over the last 4 checkpoint evaluations is under 0.005
+  per 20 steps, or a log fit predicts under 0.01 gain over the next 40 steps; judge on dev scores, never training
+  reward, and never on a single delta (+-0.05 noise on 100 questions). Stop or adjust if Recall@10 rises while forks
+  and messages fall toward zero (collapse into independent agents fused by RRF). "Decent" is judged against R0's
+  reference rows (track-b-r0) on the same questions and backend; each runtime decision and its reason are added to
+  deviations when made. The checkpoint R3 uses is chosen by matched GPU hours with R2b and R2c.
+verdict: null
+findings: []

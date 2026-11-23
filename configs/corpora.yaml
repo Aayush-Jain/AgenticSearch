@@ -1,0 +1,33 @@
+# Frozen corpora served by search-svc. Corpora whose index is missing on disk are skipped at startup.
+snippet:
+  tokenizer: models/tsearch-tokenizer.json   # t-tech/T-Search@bf0b272 tokenizer.json
+  max_tokens: 512
+limits:
+  max_top_k: 50      # agent-facing search_corpus calls
+  max_rank_k: 1000   # backend-only baseline ranking (variant A)
+corpora:
+  bcp-v1:
+    description: BrowseComp-Plus corpus, official prebuilt Pyserini BM25 index
+    version: Tevatron/browsecomp-plus-indexes@b3f37f70c33829eb09d04784a54277a31871fd63:bm25
+    index_path: data/bcp/indexes/bm25
+    registry: data/bcp/registry.tsv
+    contents_field: contents
+    chunk_separator: null
+    eval_only: true   # benchmark: never training data (sid-eval export-trajectories --for-training refuses it)
+  scifact-v1:
+    description: BEIR SciFact corpus (title + abstract), Pyserini BM25 index built locally
+    version: beir-scifact-zip:bm25-default
+    index_path: data/scifact/index
+    registry: data/scifact/registry.tsv
+    contents_field: contents
+    chunk_separator: null
+  # Track B (RL on open data). `sid-search prepare-wiki18` on this Mac and on the GPU box; both
+  # must print the same data/wiki18/identity.json. Not eval_only: training uses it.
+  wiki18-v1:
+    description: Wikipedia 2018-12-20 in DPR 100-word passages ("Title"\ntext), Pyserini prebuilt BM25 index
+    version: pyserini:lucene-inverted.wikipedia-dpr-100w.20260508.deb4c7b:md5=1ef94a97f2ac418577d1e6a9ecf44806
+    index_path: data/wiki18/index
+    registry: data/wiki18/registry.tsv
+    contents_field: contents
+    chunk_separator: null
+    searchers: 16   # parallel Lucene searchers (one per concurrent team on the GPU box)

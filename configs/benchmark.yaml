@@ -1,0 +1,47 @@
+# Stage 1 benchmark configuration, frozen after S0, the 20-query BrowseComp-Plus pilot and the
+# 5-query dev ladder. Measurements: serving/bench_slots_mtp_{on,off}.json, runs/bcp-dev.
+
+serving:
+  tsearch_slots: 1          # 2 slots: +12% aggregate throughput, but temperature-0 output differs from solo runs
+  tsearch_mtp: on           # +10% decode (81 vs 74 tok/s single stream), ~59% draft acceptance
+  tsearch_quant: Q5_K_M     # kept over Q6_K: expected quality gain too small for the extra memory and time
+  ctx_per_slot: 65536
+
+pilot:                      # variant B, bcp dev:20, 2026-11-19
+  sessions: 20
+  finalized: 20
+  session_s: {mean: 452, median: 432, p90: 728, max: 829}
+  recall_at_10: 0.468       # BM25 (A) on the same queries: 0.006
+
+harness:                    # T-Search defaults, unchanged
+  max_rounds: 5             # the setting T-Search is tuned for; 12/20 pilot sessions used all 5
+  temperature: 0.7
+  max_results: 10           # reference profile: top-10 list, no Recall@20
+
+run:
+  max_agents: 3             # total agents per query; with agent-spawned agents later, includes the root
+  profile: reference
+  deadline_s: 1800          # ~2x the slowest pilot session; a safety cap, not a tuning knob
+  concurrency: 2            # queries in flight; keeps the single slot busy during coordinator calls
+  c_reuses_b: true          # C's w0 is B's rollout (same raw-question task, independent sample)
+  c_matched: derive         # RRF over C's first k workers, k = agents D1 used; re-derived on every run
+  coordinator: coord-v2     # same prompts as runs/bcp-dev D2 (prompts_hash ba0a130a); coord-v3 not adopted:
+                            # on dev:6-10 D1 0.633 and D2 0.333 vs B 0.503, gaps within worker sampling noise
+  assessor_evidence: first 1200 characters of each of the top 5 fused documents, plus unresolved clues
+  infra_failures: retried   # coordinator/search/gateway outages retry ~10 min, then the query is recorded
+                            # as an infrastructure failure and re-run by --retry-failed; never a fallback
+
+metrics:                    # Recall@10 is primary
+  - recall@10
+  - ndcg@10
+  - gold_recall@10
+  - trajectory_recall
+  - tokens and model time per query, Recall@10 per 1K tokens
+  - finalized and failure rates
+
+slices:
+  dev: dev:20               # A and B on all 20; C, D1, D2, C-matched on the first 5 (coord-v1/v2)
+  dev_v3: dev:6-10          # bcp-dev-v3: D1 and D2 on coord-v3 vs bcp-dev B; not adopted
+  heldout: heldout:100      # experiment bcp-heldout-100: A, B, C, D1, D2, C-matched, query-major in batches
+                            # of 10 via make bench-start; the same 100 queries are reused for Opus and Astra
+  heldout_batch: 10
