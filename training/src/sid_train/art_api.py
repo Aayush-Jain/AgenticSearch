@@ -191,7 +191,7 @@ async def open_policy(
     engine = dict(cfg["engine"])
     model = art.TrainableModel(
         name=model_name,
-        run_name=run_name,
+        run_name=model_name,
         project=cfg["project"],
         base_model=cfg["base_model"],
         lora_config={"rank": int(cfg["lora"]["rank"]), "alpha": int(cfg["lora"]["alpha"])},

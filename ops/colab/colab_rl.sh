@@ -179,6 +179,7 @@ pull() {
     "${RSYNC[@]}" "runs/track-b/$arm/verified.json" "colab-rl:$DIR/runs/track-b/$arm/verified.json"
   done
   "${EVAL[@]}" research record --match 'track-b-*' || echo "research records not rebuilt (see above)" >&2
+  python3 ops/colab/render_dashboard.py 2>/dev/null || true
   du -sh runs/track-b/checkpoints 2>/dev/null || true
 }
 
