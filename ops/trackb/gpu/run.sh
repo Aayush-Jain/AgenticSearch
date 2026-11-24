@@ -98,8 +98,12 @@ case "$cmd" in
     fi
     echo "$label" > "$PIDS/stage.label"
     rm -f "$PIDS/stage.exit"
-    setsid bash -c '"$@"; echo $? > logs/trackb/pids/stage.exit' _ "$SID_TRAIN" "$@" \
-      >> "logs/trackb/$label.log" 2>&1 < /dev/null &
+    if [[ -n ${TB_STAGE_WRAPPER:-} ]]; then
+      setsid "$TB_STAGE_WRAPPER" "$label" "$SID_TRAIN" "$@" >> "logs/trackb/$label.log" 2>&1 < /dev/null &
+    else
+      setsid bash -c '"$@"; echo $? > logs/trackb/pids/stage.exit' _ "$SID_TRAIN" "$@" \
+        >> "logs/trackb/$label.log" 2>&1 < /dev/null &
+    fi
     echo $! > "$PIDS/stage.pid"
     echo "started stage $label: sid-train $* (log logs/trackb/$label.log)"
     ;;

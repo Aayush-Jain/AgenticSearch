@@ -27,6 +27,11 @@ du -sh runs/track-b/art 2>/dev/null
 echo; echo "== sid-train status"
 "$SID_TRAIN" status 2>/dev/null || echo "(sid-train not installed yet: run bootstrap)"
 
+if [[ -f logs/trackb/drive_sync.json ]]; then
+  echo; echo "== Google Drive sync"
+  cat logs/trackb/drive_sync.json
+fi
+
 if [[ "$label" != - && -f "logs/trackb/$label.log" ]]; then
   echo; echo "== logs/trackb/$label.log"
   tail -n 15 "logs/trackb/$label.log"

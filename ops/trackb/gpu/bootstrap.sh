@@ -56,10 +56,20 @@ for p in contracts services/search services/gateway orchestrator evaluation trai
 done
 
 step "OpenPipe ART $ART_VERSION into training/.venv"
-if ! training/.venv/bin/python -c "import importlib.metadata as m, sys; sys.exit(m.version('openpipe-art') != '$ART_VERSION')" 2>/dev/null; then
-  UV_TORCH_BACKEND=cu128 uv pip install --python training/.venv/bin/python "openpipe-art[backend]==$ART_VERSION"
+if [[ -z ${UV_TORCH_BACKEND:-} ]]; then
+  cuda_ver=$(nvidia-smi | sed -n 's/.*CUDA Version: \([0-9]*\.[0-9]*\).*/\1/p' | head -1)
+  case "$cuda_ver" in
+    12.[89]*|1[3-9].*) UV_TORCH_BACKEND=cu128 ;;
+    12.[67]*)          UV_TORCH_BACKEND=cu126 ;;
+    12.[45]*)          UV_TORCH_BACKEND=cu124 ;;
+    *)                 UV_TORCH_BACKEND=cu128 ;;
+  esac
+  echo "detected driver CUDA ${cuda_ver:-unknown} -> UV_TORCH_BACKEND=$UV_TORCH_BACKEND"
 fi
-training/.venv/bin/python -c "import art, torch; print('art', art.__version__ if hasattr(art, '__version__') else '?', 'torch', torch.__version__, 'cuda', torch.cuda.is_available())"
+if ! training/.venv/bin/python -c "import importlib.metadata as m, sys; sys.exit(m.version('openpipe-art') != '$ART_VERSION')" 2>/dev/null; then
+  UV_TORCH_BACKEND="$UV_TORCH_BACKEND" uv pip install --python training/.venv/bin/python "openpipe-art[backend]==$ART_VERSION"
+fi
+training/.venv/bin/python -c "import art, torch; ok = torch.cuda.is_available(); print('art', getattr(art, '__version__', '?'), 'torch', torch.__version__, 'cuda', ok); raise SystemExit(0 if ok else 'torch.cuda.is_available() is False; check driver vs UV_TORCH_BACKEND')"
 
 step "wiki18-v1"
 if [[ ! -f data/wiki18/identity.json ]]; then
@@ -68,9 +78,14 @@ fi
 cat data/wiki18/identity.json
 
 step "Qwen3-4B-Instruct-2507 weights"
-base_path=$(training/.venv/bin/python -c "
+if [[ -z ${BASE_REVISION:-} && -f logs/trackb/bootstrap.json ]]; then
+  BASE_REVISION=$(python3 -c "import json; print(json.load(open('logs/trackb/bootstrap.json')).get('base_revision') or '')" 2>/dev/null || true)
+fi
+base_path=$(BASE_REVISION="${BASE_REVISION:-}" training/.venv/bin/python -c "
+import os
 from huggingface_hub import snapshot_download
-print(snapshot_download('Qwen/Qwen3-4B-Instruct-2507'))")
+rev = os.environ.get('BASE_REVISION') or None
+print(snapshot_download('Qwen/Qwen3-4B-Instruct-2507', revision=rev))")
 echo "$base_path"
 export BASE_REVISION=${base_path##*/}   # the snapshot directory is the commit; the Mac's f16 base uses it too
 

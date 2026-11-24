@@ -257,6 +257,45 @@ $C stop                       # pull, end the hold, release the VM
 Without Colab, the same rows run on the M5 Pro with `serving/start_tsearch.sh` and `serving/start_qwen_lora.sh`
 (their headers have the variables) and `sid-eval run --dataset opendev`, as `ops/colab/vm/rows.sh` does.
 
+## 8b. Fallback: running Track B Phase 1 RL on Google Colab + Google Drive
+
+When dedicated A100 rental inventory is unavailable, Phase 1 (`r0` -> `r1` -> `r2a`, ~50 GPU h) can run on a
+Colab A100 VM driven from the Air by `ops/colab/colab_rl.sh`, with step-safe checkpointing and bootstrap
+caching on Google Drive (`ops/colab/vm/drive_sync.sh`). Training stays on the VM's local NVMe (`/content`);
+`stage_with_sync.sh` syncs completed steps to Drive every step (and once more before releasing `stage.pid`, so
+`hold.py` never drops the VM mid-upload).
+
+```bash
+G=ops/colab/colab_rl.sh
+$G setup                      # once: Colab CLI, ~/.ssh/id_ed25519_colab, sign-in, Air venvs
+$G drive-setup                # once: headless Google Drive OAuth -> ops/colab/rclone.conf (git-ignored)
+
+# Session 1 (~6-9 h): bootstrap + cache to Drive, verify wipe/restore, run R0
+$G new && $G push && $G bootstrap && $G follow bootstrap
+$G up && $G smoke-resume-test && $G follow smoke-resume
+$G r0 && $G follow r0
+$G release                    # syncs Drive, pulls + verifies on Air, releases VM (0 CU burn while reviewing R0)
+
+# Session 2 (~4-6 h): fast restore (~5-10 min) + R1 warm start
+$G new && $G push && $G bootstrap && $G follow bootstrap
+$G up && $G warmstart r1 && $G follow r1
+$G release
+
+# Session 3 (~18-20 h): R2a steps 1 -> 100 (planned stop before Colab's 24h cap)
+$G new && $G push && $G bootstrap && $G follow bootstrap
+$G up && $G rl r2a --max-steps 100
+$G status                     # check progress anytime; $G release when finished
+
+# Session 4 (~18-20 h): R2a steps 100 -> 200
+$G new && $G push && $G bootstrap && $G follow bootstrap
+$G up && $G rl r2a --max-steps 200
+$G release
+```
+
+If Colab reclaims a VM mid-session, run `$G new && $G push && $G bootstrap && $G up` and re-run the same command:
+`r0` and `r1` skip finished `qid`s, and `r2a` resumes at the newest synced step on the same question order.
+If 80 GB A100s are out of stock, set `COLAB_HIGH_MEM=0` to accept a 40 GB A100.
+
 ## 9. Known caveats (checked by smoke or worth watching)
 
 - **ART API:** written against the cached 0.5.24 sources (`LocalBackend`, `TrainableModel`, `exact_adapter_lease`,

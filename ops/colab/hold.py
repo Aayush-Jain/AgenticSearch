@@ -16,12 +16,14 @@ MAX_IDLE_MIN = globals().get("MAX_IDLE_MIN", 60)
 
 
 def stage_label() -> str:
-    pids = ROOT / "logs/colab/pids"
-    try:
-        os.kill(int((pids / "stage.pid").read_text()), 0)
-        return (pids / "stage.label").read_text().strip()
-    except (OSError, ValueError):
-        return ""
+    for sub in ("logs/colab/pids", "logs/trackb/pids"):
+        pids = ROOT / sub
+        try:
+            os.kill(int((pids / "stage.pid").read_text()), 0)
+            return (pids / "stage.label").read_text().strip()
+        except (OSError, ValueError):
+            continue
+    return ""
 
 
 idle_since = time.time()
