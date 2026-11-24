@@ -87,12 +87,51 @@ class Policy:
             await close()
 
 
+def _patch_vllm_cudart() -> None:
+    """Ensure ART's managed vLLM child loads real libcudart before tilelang's libcudart_stub.so (CUDA 13)."""
+    try:
+        from art import vllm_runtime as vr
+    except ImportError:
+        return
+    if getattr(vr, "_sid_cudart_patched", False):
+        return
+    orig = vr._vllm_runtime_subprocess_env
+
+    def _wrapped(runtime_command: list[str] | None = None) -> dict[str, str]:
+        env = orig(runtime_command)
+        candidates: list[Path] = []
+        if runtime_command:
+            rdir = vr._runtime_dir_from_bin(Path(runtime_command[0]))
+            if rdir is not None:
+                candidates.extend(
+                    sorted((rdir / ".venv" / "lib").glob("python*/site-packages/nvidia/*/lib/libcudart.so.*"))
+                )
+        candidates.extend(
+            [
+                Path("/usr/local/cuda/lib64/libcudart.so"),
+                Path("/usr/local/cuda/lib64/libcudart.so.13"),
+                Path("/usr/local/cuda/lib64/libcudart.so.12"),
+            ]
+        )
+        so = next((str(p) for p in candidates if p.exists() and "stub" not in p.name), None)
+        if so:
+            prev = env.get("LD_PRELOAD", "")
+            if so not in prev.split(":"):
+                env["LD_PRELOAD"] = f"{so}:{prev}" if prev else so
+            env.setdefault("VLLM_CUDART_SO_PATH", so)
+        return env
+
+    vr._vllm_runtime_subprocess_env = _wrapped
+    vr._sid_cudart_patched = True
+
+
 async def open_policy(
     cfg: TrackB, model_name: str, run_name: str, fork_from: tuple[str, int] | None = None
 ) -> Policy:
     """Registers ``model_name`` with ART's LocalBackend (starting vLLM). ``fork_from=(model, step)``
     first copies that model's checkpoint at or before ``step`` (R2b starts from R2a's warm start)."""
     art = _art()
+    _patch_vllm_cudart()
     from art.local import LocalBackend
 
     backend = LocalBackend(path=str(ART_DIR))
