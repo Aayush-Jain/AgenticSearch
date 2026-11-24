@@ -33,13 +33,16 @@ Data is open only: `opentrain` (HotpotQA, MuSiQue, 2WikiMultiHopQA train; pool o
 
 | Machine | Does | Never |
 |---|---|---|
-| M5 Pro Mac (64 GB) | implementation, tests, data prep, T-Search rows 11-14, laptop scores | talks to the GPU box |
+| M5 Pro Mac (64 GB) | implementation, tests, data prep; Colab controller (`ops/colab/colab.sh`): push, start/stop, pull, records of the llama.cpp rows | talks to the GPU box |
 | MacBook Air (16 GB) | controller: push, start/stop over ssh, pull + verify checkpoints, research records | runs a model |
 | GPU box (rented A100-40GB, Linux) | ART (vLLM + trainer), search-svc with wiki18, gateway, every 4B episode, checkpoint evaluations, R3 | receives BCP data, GGUF models, `tools/`, venvs |
+| Colab VM (Google AI Ultra, A100 80 GB, Linux) | llama.cpp rows: T-Search rows 11-14 and the llama.cpp scores of the 4B rows | receives BCP data; talks to the GPU box or the Air |
 
 The folder moves M5 Pro -> Air once (`ops/trackb/pack_for_air.sh`); results move Air -> M5 Pro by hand
 (`ops/trackb/air/export_results.sh`, then `ops/trackb/import_results.sh`). The Air's copy is authoritative for
-training code and Track B results; the M5 Pro's for the T-Search rows.
+training code and Track B results; the M5 Pro's for the llama.cpp rows, which it runs on Colab (section 8).
+The two GPU paths are independent: RL never waits for Colab, and Colab needs from Track B only R0's
+temperature, the base revision and the final adapters, all of which arrive through `import_results.sh`.
 
 ## Code map
 
@@ -52,7 +55,8 @@ training code and Track B results; the M5 Pro's for the T-Search rows.
 | `ops/trackb/gpu/` | box side: `box.env`, `bootstrap.sh`, `run.sh`, `status.sh`, `serve_vllm.sh`, `r3.sh` |
 | `ops/trackb/air/` | Air side: `trackb.sh`, `remote.env.example`, `export_results.sh`, `com.sid.trackb.pull.plist` |
 | `ops/trackb/pack_for_air.sh`, `ops/trackb/import_results.sh` | M5 Pro side |
-| `serving/lora_to_gguf.sh`, `serving/start_qwen_lora.sh` | M5 Pro: laptop scores of trained adapters |
+| `ops/colab/` | Colab: `colab.sh` (controller, M5 Pro), `hold.py` (keep-alive cell), `com.sid.colab.pull.plist`; `vm/`: `colab.env`, `bootstrap.sh`, `run.sh`, `rows.sh` |
+| `serving/lora_to_gguf.sh`, `serving/start_qwen_lora.sh` | llama.cpp scores of trained adapters (Colab VM; the M5 Pro also works) |
 | `research/experiments/track-b-*.yaml` | design files (write before every launch) |
 
 How one training step works: `sid-train` opens ART's `LocalBackend` with the arm's model, starts the
@@ -71,8 +75,8 @@ make data-trackb                            # 2nd run: opendev, opentrain and th
 ops/trackb/pack_for_air.sh                  # -> ~/Desktop/AgenticSearch-air-<date>.tar.gz (refuses BCP/models)
 ```
 
-The T-Search reference row 12 (100 questions) can start here as soon as the data exists; it needs its own
-design file (`research/experiments/track-b-tsearch.yaml`) first. The question count for rows 11-14 is still open.
+The T-Search reference row 12 (100 questions) can start on Colab as soon as the data exists (section 8); its
+design file is `research/experiments/track-b-tsearch.yaml`. The question count for rows 11-14 is still open.
 
 ## 2. On the Air, once
 
@@ -199,22 +203,59 @@ R3's `sid-eval run` experiments). `track-b-r3.yaml` covers every `track-b-r3-*` 
 `uv run --project evaluation --frozen sid-eval research record --match 'track-b-*'`. Records hold qids and
 numbers only. Figures: `uv run --no-project --with matplotlib python research/scripts/figures.py <exp>`.
 
-## 8. Results back to the M5 Pro, laptop scores
+## 8. Results back to the M5 Pro; llama.cpp rows on Colab
 
 ```bash
 # Air
 ops/trackb/air/export_results.sh --adapters tb-r2a:180,tb-r2b:170,tb-r2c:150
 # M5 Pro (copy the tarball over by hand)
 ops/trackb/import_results.sh trackb-results-<date>.tar.gz
-serving/lora_to_gguf.sh --base-only            # once: f16 base at the box's base_revision
-serving/lora_to_gguf.sh tb-r2a 180             # -> models/lora/tb-r2a@180-F16.gguf
-LORA=models/lora/tb-r2a@180-F16.gguf ALIAS=tb-r2a@180 serving/start_qwen_lora.sh
 ```
 
-Swarm rows on the laptop run the gateway against that server (`start_qwen_lora.sh` header has the variables);
-coordinator rows pass `--coordinator http://127.0.0.1:8002/v1 --coordinator-model <alias>`. Row 11 (R2c's
-coordinator with T-Search searchers) is `D2-deep` with that coordinator server; TB-coord and D2-deep share the
-coordinator prompts. Comparisons with T-Search rows use laptop (llama.cpp) scores on both sides.
+The llama.cpp rows run on a Colab VM, driven from the M5 Pro by `ops/colab/colab.sh`; nothing on Colab talks to
+the GPU box. Rows 11-14 are the T-Search rows (`track-b-ts-*`, design `track-b-tsearch.yaml`); rows 1-10 are R3's
+4B rows scored on llama.cpp (`track-b-ll-*`, design `track-b-llama.yaml`), because comparisons with T-Search rows
+use llama.cpp scores on both sides. Each launch needs the user's go, like a GPU launch.
+
+```bash
+C=ops/colab/colab.sh
+$C setup                      # once: Colab CLI, ~/.ssh/id_ed25519_colab, Google sign-in (paste the code)
+$C new                        # A100 80 GB VM; anything else is released at once (no GPU guarantee); starts the hold
+$C push                       # code, opendev, Track B designs and imported inputs (never BCP, models, runs)
+$C bootstrap                  # ~30-45 min: llama.cpp CUDA build, T-Search GGUF, wiki18 (identity check), f16 base
+$C follow bootstrap
+$C rows --rows 12 --dry-run   # shows what would run
+$C rows --rows 12             # row 12 first; then --rows 13 (13 and 14 in one run)
+$C autopull on                # copies finished queries here every 15 min (a reclaimed VM loses its disk)
+$C status                     # processes, GPU, stage log, hold heartbeat, compute-unit balance
+R2C_STEP=150 $C rows --rows 11
+R2A_STEP=180 R2B_STEP=170 R2C_STEP=150 $C rows --rows 1,2,3,6
+$C stop                       # pull, end the hold, release the VM
+```
+
+- **Staying alive.** Colab keeps a VM only while a kernel execution runs; ssh doesn't count. `new` starts a hold
+  cell (`hold.py` through `colab exec --timeout 0`) that Ultra's background execution keeps running when this Mac
+  sleeps. It ends after `HOLD_IDLE_MIN` (60) minutes without a stage, so an idle VM stops using compute units;
+  `$C hold` restarts it.
+- **After a reclaim** (maximum runtime or idle): `$C new`, `push`, `bootstrap`, `restore` (pushes the pulled
+  results back), then the same `rows` command; finished queries are skipped.
+- **Inputs:** rows with the 4B model need `runs/track-b/r0/eval_temperature.json` and `logs/trackb/bootstrap.json`
+  (the base revision); trained rows need the adapters in `runs/track-b/checkpoints/` and the warm-start rows the
+  `warmstart.json` files. `push` sends whatever `import_results.sh` has unpacked; `rows` refuses what is missing.
+  Rows 12-14 need none of them: rows 11 and 12 use Track A's coordinator (the Q8_0 GGUF at temperature 0 and
+  seed 0; row 11 adds R2c's LoRA), so row 12 is Track A's D2-deep on open dev and can start right after bootstrap.
+- **Servers on the VM:** T-Search :8000 (3 slots x 65,536, Track A's flags), the f16 4B base with the searchers'
+  LoRA :8002 (16 slots), the coordinator :8003 (f16 base or Track A's Q8_0, optionally with R2c's LoRA),
+  search-svc :8100, gateway :8200. The 4B rows stop T-Search first. Adapters are converted to GGUF on first use
+  (`serving/lora_to_gguf.sh`).
+- **Settings:** `COLAB_SESSION`, `COLAB_REQUIRE_GPU`, `HOLD_IDLE_MIN`; for `rows`: `TSEARCH_SLOTS`, `QLORA_SLOTS`,
+  `COORD_SLOTS`, `DEADLINE_S` (5400), `COLAB_CONCURRENCY`, `RETRY_FAILED=1`. Slots are recorded per experiment,
+  so keep one value per experiment.
+- **ssh limit:** a runtime takes few concurrent ssh connections. The controller shares one, but an interactive
+  `$C ssh` from another terminal can make autopull fail with HTTP 429 until it closes.
+
+Without Colab, the same rows run on the M5 Pro with `serving/start_tsearch.sh` and `serving/start_qwen_lora.sh`
+(their headers have the variables) and `sid-eval run --dataset opendev`, as `ops/colab/vm/rows.sh` does.
 
 ## 9. Known caveats (checked by smoke or worth watching)
 
@@ -238,9 +279,11 @@ coordinator prompts. Comparisons with T-Search rows use laptop (llama.cpp) score
 
 ## 10. Rules that always apply
 
-- No BrowseComp-Plus data in Track B, on the box, or in any tuning prompt; `push` and `bootstrap` refuse if they find any.
+- No BrowseComp-Plus data in Track B, on the box, on the Colab VM (Google is a third party), or in any tuning
+  prompt; both `push` commands and both `bootstrap` scripts refuse if they find any.
 - Never push `models/`, `tools/`, venvs, `runs/`, or `ops/trackb/air/remote.env` to the box (`push` doesn't).
-- Each GPU launch needs the user's go. Don't interrupt a running stage without being asked.
+  The Colab push sends only pulled `runs/track-b-ts-*` and `runs/track-b-ll-*` results back (`restore`).
+- Each GPU or Colab launch needs the user's go. Don't interrupt a running stage without being asked.
 - Warm starts are never redone or deleted; the box deletes only checkpoints the Air verified.
 - `configs/trackb.yaml` changes mean a new arm name (the old run refuses to resume under a changed config).
 - `make test` stays green; no production test hooks; no commits or pushes to a git remote without the user's OK.

@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# M5 Pro Mac only: llama-server with the f16 Qwen3-4B base plus one Track B LoRA (serving/lora_to_gguf.sh),
-# for laptop scores of the final R2a / R2b / R2c checkpoints and for row 11's coordinator.
+# M5 Pro Mac or the Colab VM (ops/colab/vm/run.sh serve policy|coord starts it there, with Colab's ports and
+# slots): llama-server with the f16 Qwen3-4B base plus one Track B LoRA (serving/lora_to_gguf.sh), for the
+# llama.cpp scores of the 4B rows and for the coordinators of rows 11 and 12.
 #
 #   LORA=models/lora/tb-r2a@180-F16.gguf ALIAS=tb-r2a@180 serving/start_qwen_lora.sh
 #   LORA=none ALIAS=qwen3-4b-f16 serving/start_qwen_lora.sh        # the f16 base alone

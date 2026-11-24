@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template for `ops/colab/colab.sh autopull on`, which fills in __ROOT__ and __PATH__ and installs it as
+     ~/Library/LaunchAgents/com.sid.colab.pull.plist. A Colab VM loses its disk when it is reclaimed, so
+     finished queries are copied to the controller every 15 minutes while it is awake. -->
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.sid.colab.pull</string>
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>__ROOT__/ops/colab/colab.sh</string>
+    <string>pull</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>__ROOT__</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>PATH</key>
+    <string>__PATH__</string>
+    <key>COLAB_SESSION</key>
+    <string>__SESSION__</string>
+  </dict>
+  <key>StartInterval</key>
+  <integer>900</integer>
+  <key>StandardOutPath</key>
+  <string>__ROOT__/logs/colab/autopull.log</string>
+  <key>StandardErrorPath</key>
+  <string>__ROOT__/logs/colab/autopull.log</string>
+</dict>
+</plist>

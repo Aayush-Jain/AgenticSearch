@@ -1,0 +1,62 @@
+title: "Track B T-Search rows 11-14 on open dev questions (Colab A100, llama.cpp)"
+experiments: ["track-b-ts-*"]
+hypotheses: [H0, H2, H5]
+rationale: >-
+  The reference rows with T-Search (35B search-trained MoE) as searchers, on the same open dev questions as the 4B
+  rows. Row 12 (base Qwen coordinator + T-Search, D2-deep) is the line the trained swarm is judged against; rows 13
+  and 14 (4 independent T-Search agents with RRF, one T-Search agent) are its width and single-agent controls, as in
+  Track A but on open dev; row 11 puts R2c's trained coordinator over T-Search searchers it never trained with.
+  ops/colab/vm/rows.sh runs each row once per sample as its own experiment, track-b-ts-<label>-s<k>; row 11's label
+  carries R2c's step, so another checkpoint is a new experiment. Rows 13 and 14 share track-b-ts-c4 (B and C at 4
+  agents; C's first agent is B's rollout).
+constraints:
+  - Open data only (opendev); no BrowseComp-Plus on the Colab VM (Google is a third party); the push and bootstrap refuse it.
+  - Records hold qids and numbers only.
+  - Each launch needs the user's go; R2C_STEP is fixed before row 11.
+  - The B/C/D harness stays at t-search-harness@997a0ba.
+setup:
+  machine: Google Colab A100 80 GB (Google AI Ultra, background execution), driven from this Mac by ops/colab/colab.sh
+  slice: opendev ckpt100 (first 100 of dev500) until the open question-count decision says otherwise
+  samples: 1 per row
+  searchers: T-Search-Q5_K_M.gguf (serving/models.lock), llama.cpp b12521 built with CUDA, Track A's flags, 3 slots x 65,536
+  coordinator: Track A's Qwen3-4B-Instruct-2507-Q8_0.gguf (serving/models.lock), temperature 0, seed 0, its own server (:8003); row 11 adds R2c's LoRA (GGUF, converted against the GPU box's base_revision)
+  run: deadline 5400 s, one query in flight for D1/D2-deep (Track A's pilot settings), runner default for B/C
+  rows:
+    11: R2c's coordinator LoRA + T-Search searchers, D1 then D2-deep, 3+1 (track-b-ts-r2c-<step>)
+    12: base coordinator + T-Search searchers, D1 then D2-deep, 3+1 (track-b-ts-coord)
+    13: 4 independent T-Search agents, RRF, C at 4 agents (track-b-ts-c4)
+    14: one T-Search agent, B (track-b-ts-c4, same run as 13)
+  estimate: >-
+    Track A's Mac timings put the four rows at 27-108 h for 100 questions; the A100 is expected to be faster
+    (measure on row 12's first batch). Compute units at about 8 CU/h for an A100 80 GB.
+deviations:
+  - Colab A100 (CUDA build of the same llama.cpp tag) instead of this Mac's Metal build; same GGUF, flags and slots.
+  - Row 11 serves R2c's LoRA on Track A's Q8_0 base at temperature 0 and seed 0, not on the bf16 base at R0's temperature it was trained and scored with (R3); in exchange row 12 is Track A's exact D2-deep coordinator, needs nothing from the GPU box, and row 11 vs row 12 differs only in the LoRA (decided by the user, Tue 24 Nov).
+  - Question count still open (ckpt100 by default); the T-Search rows at 500 questions are a separate decision.
+phases:
+  - name: Row 12, the T-Search reference line (right after the Colab bootstrap; independent of the GPU)
+    variants: [D1, D2-deep]
+    launch: ops/colab/colab.sh rows --rows 12 --slice ckpt100
+  - name: Rows 13 and 14
+    variants: [B, C]
+    launch: ops/colab/colab.sh rows --rows 13 --slice ckpt100
+  - name: Row 11, after R2c
+    variants: [D1, D2-deep]
+    launch: R2C_STEP=<s> ops/colab/colab.sh rows --rows 11 --slice ckpt100
+comparisons:
+  # Rows whose ids carry a checkpoint step (row 11, track-b-ll-r2a-<step>) are added once the steps are fixed:
+  # track-b-ts-r2c-<s>-s1:D2-deep vs track-b-ts-coord-s1:D2-deep, track-b-ll-r2a-<s>-s1:TB-swarm vs track-b-ts-coord-s1:D2-deep
+  - track-b-ts-coord-s1:D2-deep vs track-b-ts-c4-s1:B
+  - track-b-ts-coord-s1:D2-deep vs track-b-ts-c4-s1:C
+  - track-b-ts-c4-s1:C vs track-b-ts-c4-s1:B
+  - track-b-ts-coord-s1:D2-deep vs track-b-ts-coord-s1:D1
+  - track-b-ll-swarm-s1:TB-swarm vs track-b-ts-coord-s1:D2-deep
+decision_rule: >-
+  Paired bootstrap on the shared questions, Recall@10 primary and nDCG@10 alongside. H2 on open dev: row 12 beats
+  row 14 (B) with a CI excluding zero; against row 13 (C4) Track A's +0.05-0.07 tie is resolved only by a CI excluding
+  zero. Row 11 vs row 12: R2c's coordinator transfers to T-Search searchers if row 11 is not below row 12 with a CI
+  excluding zero (H5's coordinator, not its searchers). Stretch (H0): R2a's llama.cpp score beats row 12 with a CI
+  excluding zero; otherwise report the share of the gap between the untrained swarm and row 12 that R2a closes.
+  T-Search rows are compared with llama.cpp scores only (track-b-llama), never with R3's vLLM numbers.
+verdict: null
+findings: []

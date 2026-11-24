@@ -143,6 +143,8 @@ Total after pilot-d phase 1: about 15 h, ending around midday Sunday. In practic
 ## Track B: RL-trained decentralised swarm against its controls (Qwen3-4B, one A100-40GB, R2a first, open data only)
 **Status:** implementation approved and completed on this Mac on Mon 23 Nov 2026 (`make test` green; uncommitted); no GPU run is launched, and each launch needs your go. This section includes every decision from that day's discussion. Still open: the question count for the T-Search rows.
 
+**Update Tue 24 Nov: Colab replaces this Mac for the llama.cpp rows.** RL and every vLLM evaluation stay on the rented GPU box (controlled from the Air). The work planned for this Mac's GPU, the T-Search rows 11–14 and the llama.cpp scores of the 4B rows, runs on a Google Colab VM (Google AI Ultra, A100 80 GB) controlled from this Mac with `ops/colab/colab.sh`. The two paths are independent. Rows 11 and 12 use Track A's coordinator (the Q8_0 GGUF at temperature 0 and seed 0; row 11 adds R2c's LoRA), so row 12 is Track A's D2-deep on open dev and needs nothing from the GPU box. No BCP data goes to Colab. Runbook: `docs/track-b/README.md`, section 8; designs `track-b-tsearch.yaml` (`track-b-ts-*`) and `track-b-llama.yaml` (`track-b-ll-*`). Where this section still says "this Mac" or "laptop" for those rows, read "the Colab VM".
+
 **Questions.** Every arm uses the same base model, reward, data, caps and evaluation, and trained arms are compared at matched GPU hours:
 - **Messaging:** does a swarm trained with messaging beat one trained without it? R2a vs R2b.
 - **Decentralisation:** does decentralised spawning with messaging beat a trained central coordinator? R2a vs R2c.
@@ -257,11 +259,12 @@ flowchart LR
     ss["search-svc with wiki18"]
     train --> gw --> ss
   end
-  macPro["This Mac, M5 Pro 64 GB: all implementation, data prep, T-Search rows, laptop scores"] -.->|"one-time folder transfer"| air
+  macPro["This Mac, M5 Pro 64 GB: all implementation, data prep, Colab controller"] -.->|"one-time folder transfer"| air
   air -.->|"manual copy: final adapters, Track B results"| macPro
+  macPro -->|"colab ssh: push, start, pull results"| colab["Colab VM, A100 80 GB: T-Search rows 11-14, llama.cpp scores"]
 ```
 
-This Mac never connects to the GPU box. Dotted lines are manual copies (AirDrop, USB or a LAN copy), not live links.
+This Mac never connects to the GPU box. Dotted lines are manual copies (AirDrop, USB or a LAN copy), not live links. The Colab VM is reached through Google's Colab CLI (ssh over its WebSocket) and never talks to the GPU box or the Air (added Tue 24 Nov).
 
 - **GPU box (rented A100-40GB, Linux):** everything that runs the 4B model. That means ART (vLLM plus the trainer), search-svc with the 2018 Wikipedia index, the gateway, warm starts, RL, checkpoint evaluations, the 4B reference rows and R3. Runs continue in `tmux` whether or not the Air is connected.
 - **MacBook Air (16 GB):** the controller only, and it runs no model.
@@ -271,10 +274,10 @@ This Mac never connects to the GPU box. Dotted lines are manual copies (AirDrop,
 - **This Mac (M5 Pro, 64 GB):**
   - all implementation and testing;
   - dataset preparation before the GPU is rented, which saves rental hours;
-  - the T-Search rows, since only this Mac can hold T-Search;
-  - laptop scores of the final R2a, R2b and R2c checkpoints, for comparisons with the T-Search rows.
+  - ~~the T-Search rows~~ and ~~laptop scores~~: since Tue 24 Nov these run on the Colab VM, which this Mac controls (`ops/colab/colab.sh`); the Colab VM downloads its own models and Wikipedia index and checks the index fingerprint against the one recorded here.
 
-  It needs the Wikipedia index too, and it never connects to the GPU box.
+  It needs the Wikipedia index too (for data prep), and it never connects to the GPU box.
+- **Colab VM (Google AI Ultra, A100 80 GB, Linux; added Tue 24 Nov):** the T-Search rows 11–14 and the llama.cpp scores of the 4B rows, with llama.cpp built for CUDA at the same tag as this Mac's. Kept alive by a keep-alive cell (Ultra's background execution); its disk is lost when Colab reclaims it, so results are pulled to this Mac every 15 minutes and pushed back after a reclaim, and finished queries are skipped.
 - **How code reaches the Air** (decided Mon 23 Nov): all implementation and preparation happen on this Mac, inside the AgenticSearch folder. The folder is then copied to the Air once. See "Transfer to the Air" below.
 
 **Transfer to the Air (this Mac never talks to the GPU).** The plan works with this setup once the changes in this section are made; checked Mon 23 Nov.
@@ -283,7 +286,7 @@ This Mac never connects to the GPU box. Dotted lines are manual copies (AirDrop,
    - download the Wikipedia index and prepare `opendev`, `opentrain` and the slices; the dataset manifest records the index fingerprint;
    - write the design files.
 
-   The Qwen + T-Search reference row (row 12, 100 questions) can start here as soon as the data is ready, independently of the GPU.
+   The Qwen + T-Search reference row (row 12, 100 questions) can start on Colab as soon as the data is ready, independently of the GPU.
 2. **Pack:** `ops/trackb/pack_for_air.sh` builds a tarball, roughly 50–100 MB, of everything the Air and the GPU box need.
    - **Included:** code, configs, `research/`, `docs/`, `AGENTS.md`, `CLAUDE.md`, `.cursor/rules/`, the open dataset files, the slices, and `models/tsearch-tokenizer.json`, which search-svc needs to start.
    - **Excluded:**
@@ -315,7 +318,7 @@ This Mac never connects to the GPU box. Dotted lines are manual copies (AirDrop,
      - the final adapters, needed for row 11 and the laptop scores.
    - This Mac's T-Search reference record goes to the Air the same way (one small file), or you compare the numbers yourself.
 8. **Research files merge without clashes:**
-   - Experiment ids differ per machine: `track-b-r0`, `track-b-r2a`, `track-b-r2b`, `track-b-r2c` and `track-b-r3` on the Air; `track-b-tsearch` (rows 11–14 and the laptop scores) on this Mac.
+   - Experiment ids differ per machine: `track-b-r0`, `track-b-r2a`, `track-b-r2b`, `track-b-r2c` and `track-b-r3` on the Air; `track-b-ts-*` (rows 11–14) and `track-b-ll-*` (llama.cpp scores of the 4B rows) on this Mac, pulled from Colab.
    - `research/ledger.jsonl` merges by appending, and `index.md` is rebuilt with `sid-eval research index`.
 9. **The Air's agent won't have this chat,** so `docs/track-b/README.md` and `research/experiment_plan.md` must hold every decision. Both are inside the folder.
 
@@ -344,7 +347,7 @@ This Mac never connects to the GPU box. Dotted lines are manual copies (AirDrop,
 - **Converting:** each adapter becomes a small GGUF through llama.cpp's `convert_lora_to_gguf.py`. The bundled `tools/llama.cpp` has binaries only, so the script comes from the llama.cpp source at the same build tag.
 - **Serving:** one f16 base GGUF of Qwen3-4B-Instruct-2507 plus `--lora <adapter>.gguf`, so no 8 GB merged model is built per checkpoint.
   - The bundled llama-server supports `--lora`, `--lora-scaled`, and `--lora-init-without-apply` with `POST /lora-adapters` to switch adapters without a restart (checked with `--help`).
-  - Use the f16 base rather than Track A's Q8_0, so laptop scores match the trained weights more closely.
+  - Use the f16 base rather than Track A's Q8_0, so laptop scores match the trained weights more closely. Exception (Tue 24 Nov): row 11's coordinator puts R2c's LoRA on Track A's Q8_0 at temperature 0 and seed 0, so it differs from row 12 only in the LoRA.
 - **Mixed-role rows:** row 11 (R2c's coordinator with T-Search) runs its two roles on separate servers. On the GPU, row 8 (base coordinator with R2c-LoRA searchers) uses one vLLM serving the base model and the adapter under different names.
 
 **Data (open only; BCP is not used in Track B):**
@@ -455,9 +458,9 @@ Track A has none of these numbers: its agents were T-Search, its queries were Br
   8. Base Qwen coordinator + Qwen searchers with R2c's LoRA, applied on searcher calls only.
   9. Width control: 4 independent base Qwen agents on the raw question, no forking or messaging, fused with RRF, plus the derived equal-agent version.
   10. Single base Qwen agent.
-- **T-Search rows (this Mac; question count open, see below):**
-  11. R2c's coordinator (LoRA) + T-Search searchers. Inference only; the coordinator, trained with 4B searchers, moves to stronger ones it never trained with.
-  12. Base Qwen coordinator + T-Search searchers (D2-deep): the T-Search reference line.
+- **T-Search rows (Colab VM since Tue 24 Nov; question count open, see below):**
+  11. R2c's coordinator (LoRA on Track A's Q8_0, temperature 0) + T-Search searchers. Inference only; the coordinator, trained with 4B searchers, moves to stronger ones it never trained with.
+  12. Track A's Qwen coordinator (Q8_0, temperature 0) + T-Search searchers (D2-deep): the T-Search reference line.
   13. 4 independent T-Search agents fused with RRF (C4).
   14. Single T-Search agent (B).
 - **Baseline:**
@@ -470,9 +473,9 @@ Track A has none of these numbers: its agents were T-Search, its queries were Br
   - an RL-trained coordinator with T-Search searchers during training, because T-Search rollouts plus the trainer exceed 40 GB.
 - **Backends:**
   - Comparisons among 4B rows use R3's GPU (vLLM) scores. The stop decision compares GPU checkpoint evaluations with the GPU reference rows.
-  - Comparisons with T-Search rows use llama.cpp scores from this Mac for both sides, on the same questions. So the final checkpoints of R2a, R2b and R2c are also scored there.
+  - Comparisons with T-Search rows use llama.cpp scores for both sides, on the same questions. So the final checkpoints of R2a, R2b and R2c are also scored on llama.cpp (Colab since Tue 24 Nov).
 
-**Open decision: question count for the T-Search rows (11–14), kept open on Mon 23 Nov.** Decided the same day: they run on this Mac, so the rented 80 GB GPU option is dropped; only the count is open.
+**Open decision: question count for the T-Search rows (11–14), kept open on Mon 23 Nov.** Decided the same day: they run on this Mac, so the rented 80 GB GPU option is dropped; only the count is open. Superseded Tue 24 Nov: they run on a Colab A100 80 GB (Google AI Ultra) with llama.cpp, which should be faster than this Mac (row 12's first batch measures it) and costs compute units instead of laptop days; the count is still open.
 - **Corrected estimate:** an earlier "10–25 h per row at 500 questions" was wrong; 10–25 h was the figure for 50–100 questions.
   - At Track A's BrowseComp-Plus speed (per 20 queries: 7.0 h for D2-deep 4+1 including its D1 wave, 6.2 h for C4, 1–1.5 h for B), the four rows at 500 questions take about 540 laptop hours, about 22 days.
   - If open-dev questions run 2–4× faster, that is about 135–270 h, 6–11 days. R0 measures the real speed.
@@ -482,6 +485,7 @@ Track A has none of these numbers: its agents were T-Search, its queries were Br
   - all 500 on this Mac: 6–22 days. Checkpoint evaluations moved to the GPU, so these rows no longer compete with them;
   - ~~all 500 on a rented 80 GB GPU with vLLM~~ (dropped Mon 23 Nov: the T-Search rows stay on this Mac).
 - **Memory on this Mac:** T-Search (24 GB) plus the f16 4B base with an adapter (about 8 GB), the KV caches and search-svc fit in 64 GB. R0 checks this with the Wikipedia index loaded.
+- **Memory on the Colab A100 80 GB:** T-Search (24 GB) with 3 x 65,536 context plus the Q8_0 coordinator fit; the 4B rows (f16 base, 16 slots, plus a coordinator) run after T-Search is stopped.
 
 **What each comparison shows:**
 - R2a vs R2b: the value of trained messaging.
@@ -709,7 +713,7 @@ Track A has none of these numbers: its agents were T-Search, its queries were Br
 - **First 50 h (R0, R2a's warm start and R2a RL):** 50 h × $1.00–1.99/h = **$50–100** on one A100-40GB.
 - **All three arms at matched hours:** about 126–143 GPU hours, about **$126–285**. More if R2a keeps improving past 37 h and R2b and R2c are matched to it.
 - **Laptop work** (this Mac) costs no GPU time: about 27–108 h for the T-Search rows at 100 questions, and 135–540 h at 500.
-- **No GPU cost for the T-Search rows:** they run on this Mac (decided Mon 23 Nov).
+- ~~**No GPU cost for the T-Search rows:** they run on this Mac (decided Mon 23 Nov).~~ Since Tue 24 Nov they run on Colab: compute units from the Google AI Ultra plan (about 8 CU per hour on an A100 80 GB; Ultra includes 1,000 or 2,000 CU a month), no extra rental. The A100 should be faster than this Mac's laptop hours above; row 12's first batch measures it.
 - **For scale:** WideSeek-R1-4B used about 3,000 H100-hours (roughly $6–9K). 50–134 A100-hours is about 2–4% of that, so expect proof of learning, not a state-of-the-art model.
 - **Hardware limit:** a 40 GB GPU cannot RL-train T-Search, or run T-Search rollouts next to the trainer.
 

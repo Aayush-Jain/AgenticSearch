@@ -1,8 +1,9 @@
 """Writes a JSON snapshot of the serving stack: llama-server /props on the agent and coordinator
 ports (chat templates replaced by their sha256) and the running llama-server command lines.
 
-Usage: serving_snapshot.py OUT_JSON. Called by ops/stage1_run.sh at preflight; research records
-read it as provenance.serving_snapshot. Never fails the caller: unreachable parts are recorded as null."""
+Usage: serving_snapshot.py OUT_JSON [agents=PORT] [coordinator=PORT]. Called by ops/stage1_run.sh at
+preflight (default ports) and by ops/colab/vm/rows.sh (its own ports); research records read it as
+provenance.serving_snapshot. Never fails the caller: unreachable parts are recorded as null."""
 
 import hashlib
 import json
@@ -29,15 +30,18 @@ def props(port: int) -> dict | None:
 def llama_args() -> list[str]:
     try:
         out = subprocess.run(["ps", "-axo", "command"], capture_output=True, text=True, timeout=10).stdout
+        if not out.strip():
+            out = subprocess.run(["ps", "-eo", "args"], capture_output=True, text=True, timeout=10).stdout
     except Exception:
         return []
     return sorted(line.strip() for line in out.splitlines() if "llama-server" in line.split(" ", 1)[0])
 
 
 def main() -> None:
+    ports = PORTS | {k: int(v) for k, v in (a.split("=", 1) for a in sys.argv[2:])}
     snap = {
         "captured_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
-        "props": {name: props(port) for name, port in PORTS.items()},
+        "props": {name: props(port) for name, port in ports.items()},
         "llama_server_args": llama_args(),
     }
     with open(sys.argv[1], "w") as f:
