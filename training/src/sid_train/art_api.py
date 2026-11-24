@@ -144,6 +144,24 @@ def _patch_vllm_cudart() -> None:
         if sp.is_dir():
             (sp / "_sid_cudart_fix.py").write_text(_CUDART_PTH_CODE, encoding="utf-8")
             (sp / "_sid_cudart_fix.pth").write_text("import _sid_cudart_fix\n", encoding="utf-8")
+            real_so = next(
+                (
+                    p.resolve()
+                    for p in (*sorted(sp.glob("nvidia/*/lib/libcudart.so.*")), Path("/usr/local/cuda/lib64/libcudart.so"))
+                    if p.exists() and "stub" not in p.name
+                ),
+                None,
+            )
+            if real_so is not None:
+                for stub in sp.glob("tilelang/lib/libcudart_stub.so"):
+                    if stub.is_symlink() and stub.resolve() == real_so:
+                        continue
+                    bak = stub.with_name(stub.name + ".orig")
+                    if not bak.exists() and not stub.is_symlink():
+                        stub.rename(bak)
+                    else:
+                        stub.unlink(missing_ok=True)
+                    stub.symlink_to(real_so)
 
 
 async def open_policy(
