@@ -110,18 +110,32 @@ def _wrap_find_loaded(orig):
         return orig(lib_name)
     return _find
 
+def _wrap_policy_context(orig):
+    def _ctx(runner, scheduler_output):
+        try:
+            return orig(runner, scheduler_output)
+        except KeyError:
+            return {}
+    return _ctx
+
 class _SidCudartHook(importlib.abc.MetaPathFinder):
+    def __init__(self):
+        self._targets = {"vllm.utils.system_utils", "art_vllm_runtime.policy_spans"}
+
     def find_spec(self, fullname, path, target=None):
-        if fullname == "vllm.utils.system_utils":
-            if self in sys.meta_path:
+        if fullname in self._targets:
+            self._targets.discard(fullname)
+            if not self._targets and self in sys.meta_path:
                 sys.meta_path.remove(self)
             spec = importlib.machinery.PathFinder.find_spec(fullname, path)
             if spec and spec.loader and hasattr(spec.loader, "exec_module"):
                 orig_exec = spec.loader.exec_module
                 def _exec(mod):
                     orig_exec(mod)
-                    if hasattr(mod, "find_loaded_library"):
+                    if fullname == "vllm.utils.system_utils" and hasattr(mod, "find_loaded_library"):
                         mod.find_loaded_library = _wrap_find_loaded(mod.find_loaded_library)
+                    elif fullname == "art_vllm_runtime.policy_spans" and hasattr(mod, "_policy_context_from_runner"):
+                        mod._policy_context_from_runner = _wrap_policy_context(mod._policy_context_from_runner)
                 spec.loader.exec_module = _exec
             return spec
         return None
