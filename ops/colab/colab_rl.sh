@@ -92,8 +92,8 @@ detach_tb() {  # NAME CMD...: background VM command tracked under logs/trackb/pi
       echo 'a stage is already running: '\$(cat logs/trackb/pids/stage.label) >&2; exit 1; \
     fi && \
     echo $(printf '%q' "$name") > logs/trackb/pids/stage.label && rm -f logs/trackb/pids/stage.exit && \
-    setsid nohup bash -c $(printf '%q' "DRIVE_REMOTE=$(printf '%q' "$DRIVE_REMOTE") DRIVE_MOUNT_DIR=$(printf '%q' "$DRIVE_MOUNT_DIR") $q; rc=\$?; echo \$rc > logs/trackb/pids/stage.exit; exit \$rc") >> logs/trackb/$name.log 2>&1 < /dev/null & \
-    echo \$! > logs/trackb/pids/stage.pid && echo started $name '(log logs/trackb/$name.log)'"
+    { setsid nohup bash -c $(printf '%q' "DRIVE_REMOTE=$(printf '%q' "$DRIVE_REMOTE") DRIVE_MOUNT_DIR=$(printf '%q' "$DRIVE_MOUNT_DIR") $q; rc=\$?; echo \$rc > logs/trackb/pids/stage.exit; exit \$rc") >> logs/trackb/$name.log 2>&1 < /dev/null & \
+      echo \$! > logs/trackb/pids/stage.pid; } && echo started $name '(log logs/trackb/$name.log)'"
 }
 
 need_cli() { [[ -x $COLAB ]] || { echo "Colab CLI missing: run 'ops/colab/colab_rl.sh setup'" >&2; exit 1; }; }
@@ -242,6 +242,7 @@ case "$cmd" in
   smoke-resume-test)
     detach_tb smoke-resume bash -c '
       set -euo pipefail
+      ROOT="$PWD"
       source ops/trackb/gpu/box.env
       "$SID_TRAIN" smoke
       ops/colab/vm/drive_sync.sh state-save
@@ -280,6 +281,7 @@ case "$cmd" in
   session-r0)
     detach_tb session-r0 bash -c '
       set -euo pipefail
+      ROOT="$PWD"
       source ops/trackb/gpu/box.env
       ops/colab/vm/drive_sync.sh install-rclone || true
       ops/colab/vm/drive_sync.sh restore-all
