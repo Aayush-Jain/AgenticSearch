@@ -201,6 +201,7 @@ async def open_policy(
             "engine_args": {
                 "max_model_len": int(engine["max_model_len"]),
                 "gpu_memory_utilization": float(engine["gpu_memory_utilization"]),
+                "max_lora_rank": int(cfg["lora"]["rank"]),
             },
         },
     )
