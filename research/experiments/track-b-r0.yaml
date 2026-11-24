@@ -21,14 +21,18 @@ setup:
   sweep: TB-swarm on ckpt100 at temperatures 0.3, 0.7 and 1.0, 1 sample
   references: TB-coord (max_agents 3), TB-width (4), TB-single (1) on ckpt100 at the chosen temperature
   estimate: 4-7 GPU hours including bootstrap and smoke
-deviations: []
+deviations:
+  - >-
+    Dedicated A100 rental inventory was out of stock at launch time, so Phase 1 runs on Google Colab A100 VMs
+    controlled from the MacBook Air via ops/colab/colab_rl.sh with step-safe Google Drive checkpointing and bootstrap
+    caching (ops/colab/vm/drive_sync.sh). configs/trackb.yaml, base_model, corpus and ART 0.5.24 settings are unchanged.
 phases:
-  - name: smoke (2 dev questions, 1 RL step, 1 old-step evaluation, 1 SFT step)
+  - name: smoke + Drive wipe/restore check (2 dev questions, 1 RL step, 1 old-step evaluation, 1 SFT step)
     variants: [TB-swarm, TB-coord]
-    launch: ops/trackb/air/trackb.sh smoke
+    launch: ops/colab/colab_rl.sh smoke-resume-test
   - name: R0
     variants: [TB-swarm, TB-coord, TB-width, TB-single]
-    launch: ops/trackb/air/trackb.sh r0
+    launch: ops/colab/colab_rl.sh r0
 comparisons: []
 decision_rule: >-
   Proposed thresholds; confirm or change them here before the R0 launch. Go to R1 when every smoke check passes, the

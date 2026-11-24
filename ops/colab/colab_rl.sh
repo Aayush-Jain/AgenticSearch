@@ -44,7 +44,7 @@ GPU=${COLAB_GPU:-A100}
 HIGH_MEM=${COLAB_HIGH_MEM:-1}
 REQUIRE_GPU=${COLAB_REQUIRE_GPU:-A100}
 KEY=${COLAB_KEY:-$HOME/.ssh/id_ed25519_colab}
-HOLD_IDLE_MIN=${HOLD_IDLE_MIN:-45}
+HOLD_IDLE_MIN=${HOLD_IDLE_MIN:-25}
 DRIVE_REMOTE=${DRIVE_REMOTE:-gdrive:AgenticSearch-TrackB}
 DRIVE_MOUNT_DIR=${DRIVE_MOUNT_DIR:-/content/drive/MyDrive/AgenticSearch-TrackB}
 RCLONE_CONF=ops/colab/rclone.conf
@@ -190,7 +190,7 @@ autopull() {
         ops/colab/com.sid.colab.rl.pull.plist > "$plist"
       launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
       launchctl bootstrap "gui/$(id -u)" "$plist"
-      echo "autopull on: every 30 minutes, log logs/colab-rl/autopull.log" ;;
+      echo "autopull on: every 10 minutes, log logs/colab-rl/autopull.log" ;;
     off)
       launchctl bootout "gui/$(id -u)/$label" 2>/dev/null || true
       rm -f "$plist"; echo "autopull off" ;;
@@ -199,7 +199,7 @@ autopull() {
 }
 
 cmd=${1:-}; shift || true
-[[ $cmd == setup || $cmd == drive-setup || $cmd == autopull || -z $cmd ]] || need_cli
+[[ $cmd == setup || $cmd == drive-setup || $cmd == autopull || $cmd == pull-drive || -z $cmd ]] || need_cli
 case "$cmd" in
   setup)
     command -v uv >/dev/null || { echo "install uv: curl -LsSf https://astral.sh/uv/install.sh | sh" >&2; exit 1; }
@@ -277,6 +277,43 @@ case "$cmd" in
   pull) pull ;;
   prune) arm=${1:?arm}; shift; vm training/.venv/bin/sid-train prune --arm "$arm" "$@" ;;
   autopull) autopull "$@" ;;
+  session-r0)
+    detach_tb session-r0 bash -c '
+      set -euo pipefail
+      source ops/trackb/gpu/box.env
+      ops/colab/vm/drive_sync.sh install-rclone || true
+      ops/colab/vm/drive_sync.sh restore-all
+      ops/trackb/gpu/bootstrap.sh
+      ops/colab/vm/drive_sync.sh cache-save
+      ops/colab/vm/drive_sync.sh state-save
+      ops/trackb/gpu/run.sh up
+      if [[ ! -s runs/track-b/r0/pool.jsonl ]]; then
+        echo "[session-r0] running smoke + Drive wipe/restore verification..."
+        "$SID_TRAIN" smoke
+        ops/colab/vm/drive_sync.sh state-save
+        before=$(python3 -c "import json; s=json.load(open(\"runs/track-b/smoke/smoke.json\")); print(s[\"ok\"], s[\"sft\"][\"after\"])")
+        rm -rf runs/track-b/smoke runs/track-b/art/sid-track-b/models/tb-smoke
+        ops/colab/vm/drive_sync.sh state-restore
+        after=$(python3 -c "import json, pathlib; s=json.load(open(\"runs/track-b/smoke/smoke.json\")); step=s[\"sft\"][\"after\"]; ck=pathlib.Path(f\"runs/track-b/art/sid-track-b/models/tb-smoke/checkpoints/{step:04d}\"); assert ck.is_dir() and any(ck.iterdir()), f\"missing restored {ck}\"; print(s[\"ok\"], step)")
+        [[ "$before" == "$after" && "$after" == True* ]] || { echo "mismatch: before=$before after=$after" >&2; exit 1; }
+        rm -rf runs/track-b/art/sid-track-b/models/tb-smoke
+        ops/colab/vm/drive_sync.sh clean-smoke
+        echo "[session-r0] SMOKE + DRIVE WIPE/RESTORE VERIFIED ($after)"
+      else
+        echo "[session-r0] resuming R0 from restored pool.jsonl ($(wc -l < runs/track-b/r0/pool.jsonl) questions already done)"
+      fi
+      ops/colab/vm/stage_with_sync.sh r0 "$SID_TRAIN" r0
+      ops/trackb/gpu/run.sh down || true
+      echo "[session-r0] R0 COMPLETE AND SYNCED TO GOOGLE DRIVE"
+    '
+    echo "follow: ops/colab/colab_rl.sh follow session-r0" ;;
+  pull-drive)
+    ensure_mac_rclone
+    mkdir -p runs/track-b logs/trackb
+    rclone copy "$DRIVE_REMOTE/state/runs/track-b/" runs/track-b/ --exclude "art/**" --exclude "candidates.jsonl" --config "$RCLONE_CONF"
+    rclone copy "$DRIVE_REMOTE/state/logs/trackb/" logs/trackb/ --config "$RCLONE_CONF" || true
+    "${EVAL[@]}" research record --match 'track-b-*' || true
+    echo "pulled Track B state from Google Drive ($DRIVE_REMOTE)" ;;
   release)
     vm ops/colab/vm/drive_sync.sh state-save || echo "warning: Drive state-save failed before release" >&2
     pull || echo "warning: Air pull failed before release" >&2

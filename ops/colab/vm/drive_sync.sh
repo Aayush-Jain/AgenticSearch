@@ -24,8 +24,8 @@ export PATH="$ROOT/tools/rclone:$HOME/.local/bin:$PATH"
 DRIVE_REMOTE=${DRIVE_REMOTE:-gdrive:AgenticSearch-TrackB}
 DRIVE_REMOTE_NAME=${DRIVE_REMOTE%%:*}
 DRIVE_MOUNT_DIR=${DRIVE_MOUNT_DIR:-/content/drive/MyDrive/AgenticSearch-TrackB}
-SYNC_INTERVAL_S=${SYNC_INTERVAL_S:-600}
-WATCH_POLL_S=${WATCH_POLL_S:-30}
+SYNC_INTERVAL_S=${SYNC_INTERVAL_S:-180}
+WATCH_POLL_S=${WATCH_POLL_S:-15}
 PRUNE_DRIVE_OLD=${PRUNE_DRIVE_OLD:-1}
 KEEP_RECENT_STEPS=${KEEP_RECENT_STEPS:-2}
 
@@ -454,7 +454,9 @@ import hashlib, pathlib
 h = hashlib.sha256()
 for pat in ("runs/track-b/*/status.json", "runs/track-b/*/warmstart.json",
             "runs/track-b/*/eval_temperature.json", "runs/track-b/*/filtered_pool.json",
-            "runs/track-b/*/steps.jsonl"):
+            "runs/track-b/*/steps.jsonl", "runs/track-b/*/pool.jsonl",
+            "runs/track-b/*/episodes.jsonl", "runs/track-b/*/candidates.jsonl",
+            "runs/track-b/*/evals.jsonl", "runs/track-b/*/clock.json"):
     for p in sorted(pathlib.Path(".").glob(pat)):
         st = p.stat()
         h.update(f"{p}:{st.st_size}:{st.st_mtime_ns}\n".encode())

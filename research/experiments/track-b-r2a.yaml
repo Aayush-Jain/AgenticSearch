@@ -20,14 +20,18 @@ setup:
   rl: 8 questions x 4 team attempts per step at temperature 1.0, learning rate 5e-6, ART GRPO
   checkpoint_eval: every 20 steps on opendev ckpt100, 1 sample at R0's temperature, TB-swarm, max_agents 4
   estimate: R1 3-6 GPU h; R2a about 11 min per step, 190-215 steps in the first 50 h block (R0 measures this)
-deviations: []
+deviations:
+  - >-
+    Dedicated A100 rental inventory was out of stock at launch time, so R1 and R2a run across ~18-20 h Google Colab
+    A100 sessions controlled from the MacBook Air via ops/colab/colab_rl.sh (--max-steps 100, then --max-steps 200)
+    with step-safe Google Drive checkpoint sync (ops/colab/vm/drive_sync.sh). configs/trackb.yaml is unchanged.
 phases:
   - name: R1 warm start
     variants: [TB-swarm-warm, TB-swarm]
-    launch: ops/trackb/air/trackb.sh warmstart r1
-  - name: R2a RL, first block
+    launch: ops/colab/colab_rl.sh warmstart r1
+  - name: R2a RL, first block (Colab sessions 3-4)
     variants: [TB-swarm]
-    launch: ops/trackb/air/trackb.sh rl r2a --max-steps 200
+    launch: ops/colab/colab_rl.sh rl r2a --max-steps 200
 comparisons: []
 decision_rule: >-
   Stop R2a when the least-squares slope of ckpt100 Recall@10 over the last 4 checkpoint evaluations is under 0.005
