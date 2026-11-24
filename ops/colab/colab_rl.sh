@@ -283,11 +283,13 @@ case "$cmd" in
       set -euo pipefail
       ROOT="$PWD"
       source ops/trackb/gpu/box.env
-      ops/colab/vm/drive_sync.sh install-rclone || true
-      ops/colab/vm/drive_sync.sh restore-all
-      ops/trackb/gpu/bootstrap.sh
-      ops/colab/vm/drive_sync.sh cache-save
-      ops/colab/vm/drive_sync.sh state-save
+      if [[ ! -f logs/trackb/bootstrap.json ]]; then
+        ops/colab/vm/drive_sync.sh install-rclone || true
+        ops/colab/vm/drive_sync.sh restore-all
+        ops/trackb/gpu/bootstrap.sh
+        ops/colab/vm/drive_sync.sh cache-save
+        ops/colab/vm/drive_sync.sh state-save
+      fi
       ops/trackb/gpu/run.sh up
       if [[ ! -s runs/track-b/r0/pool.jsonl ]]; then
         echo "[session-r0] running smoke + Drive wipe/restore verification..."

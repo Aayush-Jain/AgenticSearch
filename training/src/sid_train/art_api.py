@@ -87,42 +87,63 @@ class Policy:
             await close()
 
 
+_CUDART_PTH_CODE = """\
+import importlib.abc, importlib.machinery, pathlib, sys
+
+def _wrap_find_loaded(orig):
+    def _find(lib_name: str):
+        try:
+            with open("/proc/self/maps") as f:
+                for line in f:
+                    if lib_name in line and "_stub.so" not in line and "/stubs/" not in line and "/" in line:
+                        path = line[line.index("/") :].strip()
+                        filename = path.split("/")[-1]
+                        if filename.rpartition(".so")[0].startswith(lib_name):
+                            return path
+        except OSError:
+            pass
+        if lib_name == "libcudart":
+            sp = pathlib.Path(__file__).resolve().parent
+            for p in (*sorted(sp.glob("nvidia/*/lib/libcudart.so.*")), pathlib.Path("/usr/local/cuda/lib64/libcudart.so")):
+                if p.exists() and "stub" not in p.name:
+                    return str(p)
+        return orig(lib_name)
+    return _find
+
+class _SidCudartHook(importlib.abc.MetaPathFinder):
+    def find_spec(self, fullname, path, target=None):
+        if fullname == "vllm.utils.system_utils":
+            if self in sys.meta_path:
+                sys.meta_path.remove(self)
+            spec = importlib.machinery.PathFinder.find_spec(fullname, path)
+            if spec and spec.loader and hasattr(spec.loader, "exec_module"):
+                orig_exec = spec.loader.exec_module
+                def _exec(mod):
+                    orig_exec(mod)
+                    if hasattr(mod, "find_loaded_library"):
+                        mod.find_loaded_library = _wrap_find_loaded(mod.find_loaded_library)
+                spec.loader.exec_module = _exec
+            return spec
+        return None
+
+sys.meta_path.insert(0, _SidCudartHook())
+"""
+
+
 def _patch_vllm_cudart() -> None:
-    """Ensure ART's managed vLLM child loads real libcudart before tilelang's libcudart_stub.so (CUDA 13)."""
+    """Install a .pth hook in ART's managed vLLM venv so find_loaded_library skips tilelang's libcudart_stub.so."""
     try:
         from art import vllm_runtime as vr
     except ImportError:
         return
-    if getattr(vr, "_sid_cudart_patched", False):
+    runtime_bin = vr.ensure_vllm_runtime()
+    rdir = vr._runtime_dir_from_bin(Path(runtime_bin))
+    if rdir is None:
         return
-    orig = vr._vllm_runtime_subprocess_env
-
-    def _wrapped(runtime_command: list[str] | None = None) -> dict[str, str]:
-        env = orig(runtime_command)
-        candidates: list[Path] = []
-        if runtime_command:
-            rdir = vr._runtime_dir_from_bin(Path(runtime_command[0]))
-            if rdir is not None:
-                candidates.extend(
-                    sorted((rdir / ".venv" / "lib").glob("python*/site-packages/nvidia/*/lib/libcudart.so.*"))
-                )
-        candidates.extend(
-            [
-                Path("/usr/local/cuda/lib64/libcudart.so"),
-                Path("/usr/local/cuda/lib64/libcudart.so.13"),
-                Path("/usr/local/cuda/lib64/libcudart.so.12"),
-            ]
-        )
-        so = next((str(p) for p in candidates if p.exists() and "stub" not in p.name), None)
-        if so:
-            prev = env.get("LD_PRELOAD", "")
-            if so not in prev.split(":"):
-                env["LD_PRELOAD"] = f"{so}:{prev}" if prev else so
-            env.setdefault("VLLM_CUDART_SO_PATH", so)
-        return env
-
-    vr._vllm_runtime_subprocess_env = _wrapped
-    vr._sid_cudart_patched = True
+    for sp in (rdir / ".venv" / "lib").glob("python*/site-packages"):
+        if sp.is_dir():
+            (sp / "_sid_cudart_fix.py").write_text(_CUDART_PTH_CODE, encoding="utf-8")
+            (sp / "_sid_cudart_fix.pth").write_text("import _sid_cudart_fix\n", encoding="utf-8")
 
 
 async def open_policy(
