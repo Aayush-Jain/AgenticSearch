@@ -47,6 +47,8 @@ class PolicyProxy:
             body = {**body, "model": self.target}
         if self.temperature is not None:
             body = {**body, "temperature": self.temperature}
+        if body.get("logprobs"):
+            body = {**body, "return_token_ids": True}
         return body
 
     async def __call__(self, scope: Scope, receive: Any, send: Any) -> None:
@@ -90,6 +92,17 @@ class PolicyProxy:
                 r = await self._client.post(f"{self.upstream}/chat/completions", json=request, headers=self._headers())
             except httpx.HTTPError as exc:
                 return 502, json.dumps({"error": repr(exc)}).encode()
+            if r.status_code == 200:
+                try:
+                    resp_data = r.json()
+                    prompt_ids = resp_data.get("prompt_token_ids")
+                    if prompt_ids is not None and isinstance(resp_data.get("choices"), list):
+                        for ch in resp_data["choices"]:
+                            if isinstance(ch, dict) and "prompt_token_ids" not in ch:
+                                ch["prompt_token_ids"] = prompt_ids
+                        return r.status_code, json.dumps(resp_data).encode()
+                except ValueError:
+                    pass
             return r.status_code, r.content
         return 404, b'{"error": "not found"}'
 

@@ -62,3 +62,28 @@ async def test_proxy_maps_the_alias_and_overrides_temperature_only_for_evaluatio
                     {"model": "other", "temperature": 0.7}]  # fmt: skip
     assert (await proxy.handle("GET", "/nope", b""))[0] == 404
     await proxy.aclose()
+
+
+async def test_proxy_requests_token_ids_for_logprobs_and_copies_prompt_token_ids_to_choices():
+    seen: list[dict] = []
+
+    def upstream(request: httpx.Request) -> httpx.Response:
+        seen.append(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={
+                "prompt_token_ids": [10, 11, 12],
+                "choices": [{"index": 0, "message": {"role": "assistant", "content": "hi"}, "token_ids": [20, 21]}],
+            },
+        )
+
+    proxy = PolicyProxy("http://vllm:8000/v1", "tb-policy")
+    proxy._client = httpx.AsyncClient(transport=httpx.MockTransport(upstream))
+    proxy.point("tb-r2a@0")
+    status, payload = await proxy.handle(
+        "POST", "/v1/chat/completions", json.dumps({"model": "tb-policy", "logprobs": True}).encode()
+    )
+    assert status == 200 and seen == [{"model": "tb-r2a@0", "logprobs": True, "return_token_ids": True}]
+    out = json.loads(payload)
+    assert out["choices"][0]["prompt_token_ids"] == [10, 11, 12] and out["choices"][0]["token_ids"] == [20, 21]
+    await proxy.aclose()
