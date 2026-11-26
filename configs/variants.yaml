@@ -140,6 +140,16 @@ variants:
       collab: {enabled: false}
       spawn: {enabled: false, max_agents: 4}
 
+  TB-width3:
+    kind: team
+    description: width control (n=3); 3 independent raw-question searchers (no team tools), RRF over their reports
+    team:
+      start: replicate
+      n_agents: 3
+      agent_profile: qwen4b-tb-searcher
+      collab: {enabled: false}
+      spawn: {enabled: false, max_agents: 3}
+
   TB-single:
     kind: team
     description: one raw-question searcher (no team tools)

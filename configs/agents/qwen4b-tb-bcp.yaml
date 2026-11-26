@@ -1,0 +1,110 @@
+# Track B -> BrowseComp-Plus transfer check: Qwen3-4B-Instruct-2507 + tb-r2a@80 LoRA over bcp-v1.
+# Keeps the exact tool names/schemas tb-r2a@80 was trained on (search, read, fork, message, wait,
+# list_agents, report_helpful_ids) while lifting the 100-word wiki18 caps to BCP full-document scale
+# (16k context, 15 turns, id#start:end range reads up to 10,000 chars).
+description: Track B swarm (fork, message, wait) adapted to BrowseComp-Plus full-document scale (16k context, 15 turns)
+loop: generic
+endpoint:
+  base_url: "${TB_LLM_BASE_URL:-http://127.0.0.1:8300/v1}"
+  model: "${TB_POLICY_MODEL:-tb-policy}"
+doc_view: sid
+tool_format: openai
+objective: recall@10
+prompts:
+  system: team/sid_system.md
+  fork_brief: team/sid_fork_brief.md
+  fresh_brief: team/sid_fresh_brief.md
+  inbox: team/inbox.md
+sampling:
+  temperature: "${TB_TEMPERATURE:-0.7}"
+  top_p: 1.0
+  max_tokens: 1024
+turns:
+  max_turns: 15
+  child_max_turns: 15
+  turns_remaining: "[{{remaining}} of {{max}} turns left]"
+  last_turn: "[This is your last turn: call {{report}} now with the ids of the helpful documents.]"
+  truncated_turn_ends: true
+report:
+  mode: tool
+  max_ids: 20
+  force_prompt: "[Your context window is full: call {{report}} now with the ids of the helpful documents.]"
+search:
+  default_limit: 10
+  max_limit: 30
+  snippet_size: 50
+  max_snippet_size: 400
+  read_max_chars: 10000
+context_limit_tokens: 16384
+tools:
+  search:
+    name: search
+    description: Keyword (BM25) search over the collection. Runs every query in the list.
+    parameters:
+      type: object
+      properties:
+        queries: {type: array, items: {type: string}, minItems: 1, maxItems: 4}
+        limit: {type: integer, description: Results per query (default 10).}
+        snippet_size: {type: integer, description: Snippet window in tokens (default 50).}
+      required: [queries]
+    args: {queries: queries, limit: limit, snippet_size: snippet_size}
+    examples: ['{"queries": ["1998 olympic swimmer gold medal", "youngest swimmer olympics"], "limit": 10}']
+  read:
+    name: read
+    description: Read documents by id, or a character range as id#start:end (at most 10,000 characters each).
+    parameters:
+      type: object
+      properties:
+        ids: {type: array, items: {type: string}, minItems: 1}
+      required: [ids]
+    args: {ids: ids}
+    examples: ['{"ids": ["048213", "771905#1200:4800"]}']
+  spawn:
+    name: fork
+    description: Start teammates that continue from your current context. Give each a name and the task it should cover.
+    parameters:
+      type: object
+      properties:
+        agents:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items:
+            type: object
+            properties:
+              name: {type: string}
+              task: {type: string}
+            required: [name, task]
+      required: [agents]
+    args: {list: agents, label: name, task: task}
+  message:
+    name: message
+    description: Send a note to teammates by name, or to "all". It arrives with their next tool result.
+    parameters:
+      type: object
+      properties:
+        to: {type: array, items: {type: string}}
+        text: {type: string}
+      required: [to, text]
+    args: {to: to, text: text}
+  wait:
+    name: wait
+    description: Pause until a teammate's note arrives.
+    parameters:
+      type: object
+      properties:
+        timeout_s: {type: number}
+    args: {timeout: timeout_s}
+  list:
+    name: list_agents
+    description: List the teammates with their status and task.
+    parameters: {type: object, properties: {}}
+  report:
+    name: report_helpful_ids
+    description: Finish by reporting the ids of the helpful documents, most useful first. An empty list means nothing useful was found.
+    parameters:
+      type: object
+      properties:
+        ids: {type: array, items: {type: string}}
+      required: [ids]
+    args: {ids: ids}

@@ -7,11 +7,11 @@ __pycache__/
 *.egg-info/
 
 # Large or licensed artifacts: never commit
-models/
-tools/
-data/
-runs/
-logs/
+/models/
+/tools/
+/data/
+/runs/
+/logs/
 
 # Track B: the Air's GPU connection settings and Colab Drive rclone auth
 ops/trackb/air/remote.env

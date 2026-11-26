@@ -90,10 +90,14 @@ async def _eval(cfg: TrackB, args: argparse.Namespace) -> None:
     qs = questions(cfg["dev_dataset"], args.slice)
     temperature = eval_temperature(cfg) if args.temperature is None else args.temperature
     clock = Clock(args.arm)
+    variant = args.variant or arm.variant
+    max_agents = args.max_agents or arm.max_agents
+    v_part = f"-{variant}" if args.variant else ""
+    a_part = f"-a{max_agents}" if args.max_agents and args.max_agents != arm.max_agents else ""
     async with live_policy(cfg, args.arm, arm.model) as live:
         for sample in range(args.samples):
-            tag = f"extra-{args.slice}-s{args.step:04d}-t{temperature:g}-r{sample}"
-            row = await run_eval(live, cfg, args.arm, args.variant or arm.variant, arm.max_agents, qs, temperature, args.step,
+            tag = f"extra-{args.slice}{v_part}{a_part}-s{args.step:04d}-t{temperature:g}-r{sample}"
+            row = await run_eval(live, cfg, args.arm, variant, max_agents, qs, temperature, args.step,
                                  tag, source_of(cfg["dev_dataset"]))  # fmt: skip
             append_jsonl(arm_dir(args.arm) / "evals.jsonl", row | {"slice": args.slice, "gpu_hours": clock.hours})
             print(json.dumps(row))
@@ -120,6 +124,7 @@ def main(argv: list[str] | None = None) -> None:
     ev.add_argument("--samples", type=int, default=1)
     ev.add_argument("--temperature", type=float)
     ev.add_argument("--variant", help="evaluate under another variant (e.g. TB-nomsg with R2a's policy)")
+    ev.add_argument("--max-agents", type=int, help="override max_agents for extra variant evaluations")
     mf = sub.add_parser("manifest")
     mf.add_argument("--arm", required=True)
     pp = sub.add_parser("pull-plan")

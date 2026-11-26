@@ -22,16 +22,25 @@ setup:
   estimate: R1 3-6 GPU h; R2a about 11 min per step, 190-215 steps in the first 50 h block (R0 measures this)
 deviations:
   - >-
-    Dedicated A100 rental inventory was out of stock at launch time, so R1 and R2a run across ~18-20 h Google Colab
-    A100 sessions controlled from the MacBook Air via ops/colab/colab_rl.sh (--max-steps 100, then --max-steps 200)
-    with step-safe Google Drive checkpoint sync (ops/colab/vm/drive_sync.sh). configs/trackb.yaml is unchanged.
+    Dedicated A100 rental inventory was out of stock at launch time, so R1 and R2a run on Google Colab A100-80GB VMs
+    (COLAB_HIGH_MEM=1, matched hardware across arms) controlled from the MacBook Air via ops/colab/colab_rl.sh
+    (--max-steps 100) with step-safe Google Drive checkpoint sync (ops/colab/vm/drive_sync.sh).
+    configs/trackb.yaml is unchanged.
+  - >-
+    At step 44 on A100-80GB, 32 concurrent 4-agent swarms hit 95.3% KV cache under the 40GB-sized vLLM cap (0.45) and
+    triggered an upstream ART 0.5.24 preemption race in art_vllm_runtime.policy_spans (_append_absolute_prompt_spans).
+    Added a preemption-span rebase guard in art_api.py's runtime .pth hook and set SID_VLLM_GPU_MEM_UTIL=0.60 on 80GB
+    GPUs (~49 GB vLLM / ~33 GB trainer headroom) via box.env, keeping configs/trackb.yaml unchanged.
+  - >-
+    Paused after step 100 per user instruction once checkpoint-evaluation slope turned negative at steps 98-100
+    (stop_suggested: true), after peaking at step 80 (0.5617 Recall@10 / 0.4799 nDCG@10).
 phases:
   - name: R1 warm start
     variants: [TB-swarm-warm, TB-swarm]
     launch: ops/colab/colab_rl.sh warmstart r1
-  - name: R2a RL, first block (Colab sessions 3-4)
+  - name: R2a RL, 100-step block
     variants: [TB-swarm]
-    launch: ops/colab/colab_rl.sh rl r2a --max-steps 200
+    launch: ops/colab/colab_rl.sh rl r2a --max-steps 100
 comparisons: []
 decision_rule: >-
   Stop R2a when the least-squares slope of ckpt100 Recall@10 over the last 4 checkpoint evaluations is under 0.005
@@ -40,5 +49,15 @@ decision_rule: >-
   and messages fall toward zero (collapse into independent agents fused by RRF). "Decent" is judged against R0's
   reference rows (track-b-r0) on the same questions and backend; each runtime decision and its reason are added to
   deviations when made. The checkpoint R3 uses is chosen by matched GPU hours with R2b and R2c.
-verdict: null
-findings: []
+verdict: >-
+  Shared team-reward GRPO transforms an untrained Qwen3-4B swarm that barely forks (0.2942 Recall@10, 1.24 agents,
+  0.08 messages on ckpt100) into a self-organising 4-agent team that peaks at step 80 with 0.5617 Recall@10 / 0.4799
+  nDCG@10 (+0.2675 over untrained TB-swarm, 95% CI [+0.2008, +0.3358], 49 wins / 3 losses; +0.1392 over untrained
+  TB-coord, [+0.0867, +0.1958], 32/4; and +0.0517 over RL-trained central coordinator tb-r2c@80 at matched 6.5 GPU h,
+  [+0.0092, +0.0942], 17/5). Policy entropy compression after step 80 reduces search turns (58.6k -> 42.7k tokens),
+  triggering the stop rule at steps 98-100 (0.5117 -> 0.4842).
+findings:
+  - "R1 warm start (0.77 GPU h): 320 fork-hinted positive-reward episodes (mean 2.04 forks, hint stripped, 1,485 conversations, 1 SFT epoch) raised ckpt100 Recall@10 from 0.2942 (R0) to 0.3642 at step 1 (2.00 agents, 1.00 fork, 0.59 messages)."
+  - "ckpt100 trajectory (n=100, T=0.7, 0 infra failures): step 1 0.3642 / 0.3316 -> step 20 0.5200 / 0.4485 -> step 40 0.5383 / 0.4325 -> step 43 0.5492 / 0.4578 -> step 60 0.5367 / 0.4518 -> step 80 peak 0.5617 / 0.4799 (3.79 agents, 2.79 forks, 1.22 messages, 58.6k tokens, 6.50 RL GPU h; 2Wiki 0.7593, HotpotQA 0.7241, MuSiQue 0.3333)."
+  - "No collapse into silent RRF: across steps 20-80, forks rose to ~2.8-3.0 per team and peer messages rose from 0.08 (R0) to 1.22-1.45 per team, outperforming both untrained 4-agent width control TB-width (0.2992) and RL-trained central coordinator tb-r2c@80 (0.5100) at matched GPU hours."
+  - "Steps 98-100 (0.5117 -> 0.4842, slope_per_20 = -0.0242, stop_suggested: true): entropy fell from ~0.078 to ~0.021, causing agents to report 1-2 turns earlier (tokens_mean 80.4k -> 58.6k -> 42.7k); tb-r2a@80 is verified locally and on Google Drive as R2a's best checkpoint."

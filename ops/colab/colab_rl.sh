@@ -52,7 +52,7 @@ DIR=/content/AgenticSearch
 COLAB=$(command -v colab || echo "$HOME/.local/bin/colab")
 TRAIN=(uv run --project training --frozen sid-train)
 EVAL=(uv run --project evaluation --frozen sid-eval)
-TB_ARMS=(r1 r2a r2b r2c-warm r2c)
+TB_ARMS=(r1 r2a r2b r2c-warm r2c r2s)
 mkdir -p logs/colab-rl
 
 SSH_CONFIG="$ROOT/logs/colab-rl/ssh_config"
@@ -312,6 +312,22 @@ case "$cmd" in
       echo "[session-r0] R0 COMPLETE AND SYNCED TO GOOGLE DRIVE"
     '
     echo "follow: ops/colab/colab_rl.sh follow session-r0" ;;
+  session-r2a)
+    max_steps=${1:-200}
+    detach_tb session-r2a bash -c "
+      set -euo pipefail
+      ROOT=\"\$PWD\"
+      source ops/trackb/gpu/box.env
+      ops/colab/vm/drive_sync.sh install-rclone || true
+      ops/colab/vm/drive_sync.sh restore-all
+      if [[ ! -x training/.venv/bin/sid-train ]] || ! training/.venv/bin/python -c 'import art, torch; assert torch.cuda.is_available()' 2>/dev/null; then
+        ops/trackb/gpu/bootstrap.sh
+      fi
+      ops/trackb/gpu/run.sh up
+      ops/colab/vm/stage_with_sync.sh r2a \"\$SID_TRAIN\" rl --arm r2a --max-steps $max_steps
+      echo \"[session-r2a] R2A BLOCK COMPLETE AND SYNCED TO GOOGLE DRIVE\"
+    "
+    echo "follow: ops/colab/colab_rl.sh follow session-r2a" ;;
   pull-drive)
     ensure_mac_rclone
     mkdir -p runs/track-b logs/trackb

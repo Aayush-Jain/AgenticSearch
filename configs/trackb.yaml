@@ -100,3 +100,8 @@ arms:
     model: tb-r2c              # continues from r2c-warm's checkpoint
     variant: TB-coord
     max_agents: 3
+  r2s:
+    kind: rl
+    model: tb-r2s              # single-agent RL control (starts from base Qwen3-4B via --no-warm-start)
+    variant: TB-single
+    max_agents: 1

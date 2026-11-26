@@ -392,7 +392,7 @@ state_save() {
     while IFS=$'\t' read -r model retain_csv safe_csv; do
       [[ -n ${model:-} ]] || continue
       local mroot="runs/track-b/art/$project/models/$model"
-      sync_dir_up "$b" "$mroot" "state/$mroot" "checkpoints/**" "*.tmp"
+      sync_dir_up "$b" "$mroot" "state/$mroot" "checkpoints/**" "logs/**" "trajectories/**" "*.tmp"
       IFS=',' read -r -a retain_steps <<< "$retain_csv"
       for s in "${retain_steps[@]}"; do
         [[ -n $s && -d "$mroot/checkpoints/$s" ]] || continue

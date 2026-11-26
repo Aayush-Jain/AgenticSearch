@@ -18,6 +18,7 @@ from __future__ import annotations
 
 import importlib.metadata
 import logging
+import os
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from dataclasses import dataclass
@@ -118,6 +119,44 @@ def _wrap_policy_context(orig):
             return {}
     return _ctx
 
+def _wrap_append_prompt_spans(orig, mod):
+    cached_field = getattr(mod, "_CACHED_PROMPT_POLICY_SPAN_FIELD", "_cached_prompt_policy_span")
+    can_merge = getattr(mod, "_can_merge_spans", lambda a, b: False)
+    def _append(accumulated, step_spans):
+        saved = [dict(x) for x in accumulated]
+        try:
+            return orig(accumulated, step_spans)
+        except RuntimeError:
+            accumulated[:] = saved
+            for span in step_spans:
+                current = dict(span)
+                cached_prompt = bool(current.pop(cached_field, False))
+                if cached_prompt and accumulated:
+                    continue
+                start = int(current["start_token"])
+                end = int(current["end_token"])
+                if end <= start:
+                    continue
+                if start <= 1:
+                    accumulated.clear()
+                else:
+                    while accumulated and int(accumulated[-1]["start_token"]) >= start:
+                        accumulated.pop()
+                    if accumulated and int(accumulated[-1]["end_token"]) > start:
+                        accumulated[-1]["end_token"] = start
+                cursor = int(accumulated[-1]["end_token"]) if accumulated else 1
+                if start > cursor:
+                    bridge = dict(current, start_token=cursor, end_token=start)
+                    if accumulated and can_merge(accumulated[-1], bridge):
+                        accumulated[-1]["end_token"] = start
+                    else:
+                        accumulated.append(bridge)
+                if accumulated and can_merge(accumulated[-1], current):
+                    accumulated[-1]["end_token"] = end
+                else:
+                    accumulated.append(current)
+    return _append
+
 class _SidCudartHook(importlib.abc.MetaPathFinder):
     def __init__(self):
         self._targets = {"vllm.utils.system_utils", "art_vllm_runtime.policy_spans"}
@@ -134,8 +173,11 @@ class _SidCudartHook(importlib.abc.MetaPathFinder):
                     orig_exec(mod)
                     if fullname == "vllm.utils.system_utils" and hasattr(mod, "find_loaded_library"):
                         mod.find_loaded_library = _wrap_find_loaded(mod.find_loaded_library)
-                    elif fullname == "art_vllm_runtime.policy_spans" and hasattr(mod, "_policy_context_from_runner"):
-                        mod._policy_context_from_runner = _wrap_policy_context(mod._policy_context_from_runner)
+                    elif fullname == "art_vllm_runtime.policy_spans":
+                        if hasattr(mod, "_policy_context_from_runner"):
+                            mod._policy_context_from_runner = _wrap_policy_context(mod._policy_context_from_runner)
+                        if hasattr(mod, "_append_absolute_prompt_spans"):
+                            mod._append_absolute_prompt_spans = _wrap_append_prompt_spans(mod._append_absolute_prompt_spans, mod)
                 spec.loader.exec_module = _exec
             return spec
         return None
@@ -189,6 +231,8 @@ async def open_policy(
 
     backend = LocalBackend(path=str(ART_DIR))
     engine = dict(cfg["engine"])
+    gpu_mem_util = float(os.environ.get("SID_VLLM_GPU_MEM_UTIL") or engine["gpu_memory_utilization"])
+    log.info("opening policy %s (gpu_memory_utilization=%.2f)", model_name, gpu_mem_util)
     model = art.TrainableModel(
         name=model_name,
         run_name=model_name,
@@ -200,7 +244,7 @@ async def open_policy(
             "init_args": {"max_seq_length": int(engine["max_model_len"])},
             "engine_args": {
                 "max_model_len": int(engine["max_model_len"]),
-                "gpu_memory_utilization": float(engine["gpu_memory_utilization"]),
+                "gpu_memory_utilization": gpu_mem_util,
                 "max_lora_rank": int(cfg["lora"]["rank"]),
             },
         },

@@ -1,0 +1,54 @@
+title: "Track B R2b - team-reward RL of a decentralised Qwen3-4B swarm with forking only (no messaging, TB-nomsg)"
+arm: r2b
+hypotheses: [H1, H3, H5]
+rationale: >-
+  No-messaging ablation of R2a (which peaked at 0.5617 Recall@10 / 0.4799 nDCG@10 at step 80 on ckpt100, beating central
+  coordinator R2c@80's 0.5100 / 0.4379 by +0.0517 Recall@10). R2b clones R1's warm-start checkpoint (tb-r2a@1 via ART
+  fork_from) and runs the exact same decentralised swarm architecture, reward, training pool, and 4-agent cap as R2a,
+  except message and wait are removed (TB-nomsg): teammates inherit the forker's context at fork time and then search
+  independently without mid-flight peer communication. Comparing R2a vs R2b vs R2c cleanly separates emergent
+  context-forking from live peer-to-peer messaging.
+constraints:
+  - Open data only (opentrain, opendev over wiki18-v1); no BrowseComp-Plus.
+  - Records hold qids and numbers only.
+  - GPU launch (100-step R2b block) approved by the user (2026-11-26 09:23 IST).
+  - Warm starts are never redone or deleted; the box deletes only checkpoints the Air has verified.
+  - configs/trackb.yaml is frozen per arm.
+setup:
+  base_model: "Qwen/Qwen3-4B-Instruct-2507, LoRA rank 32 / alpha 64"
+  warm_start: "forked directly from R1's tb-r2a@1 checkpoint (fork_from model=tb-r2a, arm=r1) -> tb-r2b@1"
+  rl: "8 questions x 4 team attempts per step at temperature 1.0, learning rate 5e-6, ART GRPO, max_steps 100"
+  checkpoint_eval: "steps 1, 20, 40, 60, 80, 100 on opendev ckpt100 (100 questions), 1 sample at T=0.7, TB-nomsg, max_agents 4"
+deviations:
+  - >-
+    Runs on the same matched Google Colab NVIDIA A100-SXM4-80GB hardware as R0, R1, R2a, and R2c, with step-safe Google
+    Drive checkpoint sync (ops/colab/vm/drive_sync.sh) and SID_VLLM_GPU_MEM_UTIL=0.60 (~49 GB vLLM / ~33 GB trainer).
+    configs/trackb.yaml is unchanged.
+  - >-
+    Colab reclaimed the first A100-80GB VM cleanly after step 63 synced to Google Drive; re-provisioned a fresh A100-80GB
+    VM, restored tb-r2b@63 from Google Drive with zero lost steps (running a resume sanity check at step 63), and
+    completed steps 64 -> 100 cleanly (0 infra drops across all 100 steps; all 7 evaluated checkpoints sha256-verified).
+phases:
+  - name: R2b RL, 100-step block (steps 1 -> 100, forked from R1)
+    variants: [TB-nomsg]
+    launch: sid-train rl --arm r2b --max-steps 100
+comparisons: []
+decision_rule: >-
+  Compare R2b's ckpt100 trajectory (steps 1, 20, 40, 60, 80, 100) directly against R2a (with messaging: peak 0.5617 at
+  step 80), R2c (central coordinator: peak 0.5100 at step 80), and R0's untrained baselines (TB-swarm 0.2942, TB-width
+  0.2992, TB-coord 0.4225) at matched steps and matched GPU hours.
+verdict: >-
+  Decentralised context-forking without peer messaging (R2b, TB-nomsg) sets the all-time Track B high: tb-r2b@60 reaches
+  0.6125 Recall@10 / 0.5377 nDCG@10 on ckpt100 (3.00 agents, 2.00 forks, 0 messages, 61.7k tokens, 3.20 RL GPU h),
+  significantly outperforming both RL-trained central coordinator tb-r2c@80 (0.5100 / 0.4379: +0.1025 Recall@10, 95% CI
+  [+0.0550, +0.1517], 25 wins / 4 losses) and messaging swarm tb-r2a@80 (0.5617 / 0.4799: +0.0508 Recall@10, 95% CI
+  [+0.0042, +0.0983], 17 wins / 9 losses; +0.0578 nDCG@10, [+0.0192, +0.0988], 35/21), as well as untrained 4x width
+  TB-width (+0.3133 Recall@10, 56 wins / 0 losses) and single-agent TB-single (+0.3658 Recall@10, 64 wins / 0 losses).
+  Unlike R2a and R2c (which degrade to ~0.485 at step 100), R2b remains above 0.58-0.61 from step 60 through step 100
+  (tb-r2b@100: 0.6025 / 0.5122 at 6.12 RL GPU h and 41.5k tokens), isolating mid-flight context-forking as the core
+  mechanism behind decentralised multi-agent gains at 4B scale.
+findings:
+  - "ckpt100 trajectory (n=100, T=0.7, 0 infra failures across all 7 evals and all 99 GRPO steps): step 1 0.3667 / 0.3456 (1.91 agents) -> step 20 0.5508 / 0.4781 (2.71 agents) -> step 40 0.4825 / 0.4538 (1.08 agents) -> step 60 peak 0.6125 / 0.5377 (3.00 agents, 3.20 RL GPU h; 2Wiki 0.8056, HotpotQA 0.7931, MuSiQue 0.3750) -> step 63 0.5783 / 0.5058 (3.07 agents) -> step 80 0.5808 / 0.5133 (3.07 agents, 4.75 RL GPU h; 2Wiki 0.8426) -> step 100 0.6025 / 0.5122 (3.10 agents, 41.5k tokens, 6.12 RL GPU h; 2Wiki 0.8426, HotpotQA 0.7586, MuSiQue 0.3523)."
+  - "Prune-then-regrow forking dynamics: between steps 20 and 40, GRPO pruned redundant uncoordinated forks (forks_mean 1.71 -> 0.08) while sharpening single-searcher bridge extraction (0.4825 Recall@10 / 0.4538 nDCG@10 with 1.08 agents); between steps 40 and 60, GRPO re-grew targeted context-forking to 2.00 forks (3.00 agents) and held ~2.0-2.1 forks steadily through step 100."
+  - "Why TB-nomsg (R2b) beats TB-swarm (R2a) at 4B scale: removing message and wait eliminates mid-flight coordination noise and waiting turns while preserving full trajectory inheritance at fork time, yielding +0.0508 Recall@10 ([+0.0042, +0.0983], 17/9) at peak (R2b@60 vs R2a@80) and preventing late-training collapse at step 100 (+0.1183 Recall@10 over R2a@100, [+0.0625, +0.1742], 30/7)."
+  - "Decentralised spawning vs central coordination: R2b@60 beats R2c@80 across every benchmark subset on ckpt100 - 2Wiki +0.1204 ([+0.0370, +0.2037], 7/1), HotpotQA +0.1552 ([+0.0345, +0.2759], 10/2), and MuSiQue +0.0568 ([+0.0076, +0.1098], 8/1) - and at matched ~6.1-6.5 RL GPU h (R2b@100 0.6025 vs R2c@80 0.5100) maintains a +0.0925 Recall@10 lead."

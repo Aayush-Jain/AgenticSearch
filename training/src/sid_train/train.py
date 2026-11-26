@@ -146,11 +146,13 @@ async def one_step(live: Live, cfg: TrackB, arm: Arm, step: int, pool: list[Any]
     rl = cfg["rl"]
     t0 = time.time()
     live.proxy.point(live.policy.served_name(), temperature=None)
-    qs = step_questions(pool, step + 1, int(rl["questions_per_step"]))
+    n_skip = len(read_jsonl(arm_dir(arm.name) / "skipped_steps.jsonl"))
+    qs = step_questions(pool, step + 1 + n_skip, int(rl["questions_per_step"]))
+    prefix = f"track-b/{arm.name}/s{step + 1:04d}" + (f"-r{n_skip}" if n_skip else "")
     groups = await asyncio.gather(
         *(
             live.rollouts.group(
-                f"track-b/{arm.name}/s{step + 1:04d}", q.qid, q.text, q.qrels, int(rl["attempts"]), arm.variant, arm.max_agents, k, mw
+                prefix, q.qid, q.text, q.qrels, int(rl["attempts"]), arm.variant, arm.max_agents, k, mw
             )  # fmt: skip
             for q in qs
         )
