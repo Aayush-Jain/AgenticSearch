@@ -1,7 +1,7 @@
 [project]
 name = "sid-contracts"
 version = "0.1.0"
-description = "Schema-versioned contracts shared by the SID search swarm services"
+description = "Schema-versioned contracts shared by the AgenticSearch swarm services"
 requires-python = ">=3.12"
 dependencies = ["pydantic>=2.7,<3"]
 

@@ -1,9 +1,9 @@
 """What a generic-loop agent sees of the corpus.
 
 ``native``: corpus ids are shown as-is (SearchSwarm sees them as URLs); snippets are BM25 windows
-picked by sid-sdk's selector; reads return the document text.
+picked by the snippet selector; reads return the document text.
 
-``sid``: the sid-sdk document layer. One ``DocumentCache`` family per team (shared six-digit
+``sid``: the windowed document cache layer. One ``DocumentCache`` family per team (shared six-digit
 model-facing ids, minted from a team-seeded ``IdStream``), one forked cache per agent (its own seen
 ledger, so text already shown renders as ``[seen: "#a:b"]``), ranged reads ``id#start:end``.
 The minting order is persisted, so a recovered team re-mints exactly the same ids.

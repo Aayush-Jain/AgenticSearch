@@ -1,6 +1,6 @@
-# Qwen3-4B-Instruct-2507 in the SID-2 peer protocol. Uses the coordinator server (:8001), so it runs
-# next to T-Search; for exercising the generic loop and the sid-sdk document layer end to end.
-description: Qwen3-4B-Instruct (the coordinator server) in the SID-2 peer protocol; a quick generic-loop check without swapping models
+# Qwen3-4B-Instruct-2507 in the peer-forking protocol. Uses the coordinator server (:8001), so it runs
+# next to T-Search; for exercising the generic loop and the windowed document layer end to end.
+description: Qwen3-4B-Instruct (the coordinator server) in the peer-forking protocol; a quick generic-loop check without swapping models
 loop: generic
 endpoint:
   base_url: http://127.0.0.1:8001/v1   # the coordinator llama-server: not slot-pinned

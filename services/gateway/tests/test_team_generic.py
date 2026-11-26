@@ -1,4 +1,4 @@
-"""The generic loop (sid-sdk document view and SearchSwarm's native protocol) and team scheduling."""
+"""The generic loop (windowed document view and SearchSwarm's native protocol) and team scheduling."""
 
 from __future__ import annotations
 

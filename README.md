@@ -1,4 +1,4 @@
-# SID Search Swarm — Stage 1
+# AgenticSearch — Multi-Agent Retrieval Swarms (Stage 1)
 
 Fully local retrieval stack: a LangGraph orchestrator fans one question out to T-Search agents
 through a single gateway, fuses their rankings with RRF, and (for the D variants) lets a Qwen
@@ -123,7 +123,7 @@ on the rest of dev; the held-out slice is never used for tuning.
 | E-D1 | as D1, with the agents sharing a mailbox | question + focus |
 | F | one T-Search root with team tools; it spawns peers and messages them; RRF over every report | raw question; children get a focus brief |
 | F-tree | the root spawns children and gets their rankings back from the spawn call; the root's ranking is final | as F |
-| F-ss | SearchSwarm-30B-A3B in the SID-2 peer protocol (sid-sdk document view, fork/message/wait/report) | raw question; forked children |
+| F-ss | SearchSwarm-30B-A3B in the peer-forking protocol (windowed document view, fork/message/wait/report) | raw question; forked children |
 | F-ss-tree | SearchSwarm-30B-A3B in its native main/sub-agent protocol (`call_sub_agent`, `<report>`, `<answer>`) | raw question |
 | F-ws-tree | WideSeek-R1-4B in its native lead/subagent protocol: the lead only calls `create_sub_agents` (up to 10 per call, over up to 10 turns); subagents `search` and `access` | raw question; subagents get the lead's subtask |
 
@@ -173,7 +173,7 @@ six-digit ids, snippet windows, already-seen masking, ranged reads), tool format
 `configs/prompts/team/`, sampling, turn messages, report mode (tool or text, padding, forced final
 prompt) and context limit. An agent that reaches its context limit has its newest tool output cut to
 fit and gets one forced call to report or answer, so a long rollout is not lost. Trying another
-model is a new profile plus a serving profile, not a code change. `qwen4b-generic` runs the SID-2 protocol on the coordinator model, which is a quick check of
+model is a new profile plus a serving profile, not a code change. `qwen4b-generic` runs the peer-forking protocol on the coordinator model, which is a quick check of
 the generic loop without swapping models:
 `--variants F-ss --set agent_profile=qwen4b-generic`.
 

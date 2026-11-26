@@ -175,7 +175,7 @@ Total after pilot-d phase 1: about 15 h, ending around midday Sunday. In practic
 **The three trained arms** (all start from Qwen3-4B-Instruct-2507 and train on the same data and reward):
 - **R2a, decentralised swarm with messaging (the proposed architecture):**
   - The query goes to one root agent. Any agent can fork teammates, giving each a name and a task. A forked agent starts from a copy of the forker's conversation plus its task. The cap is 4 agents including the root.
-  - Tools, as in SID-2 and the existing [configs/agents/qwen4b-generic.yaml](configs/agents/qwen4b-generic.yaml): `search`, `read`, `fork`, `message`, `wait`, `list_agents`, `report_helpful_ids`.
+  - Tools, matching the existing [configs/agents/qwen4b-generic.yaml](configs/agents/qwen4b-generic.yaml): `search`, `read`, `fork`, `message`, `wait`, `list_agents`, `report_helpful_ids`.
   - Agents don't report to their parent. Each one ends with `report_helpful_ids`, and the harness fuses every non-empty report with RRF (k=60, top 10).
   - Starts from R2a's warm start.
 - **R2b, decentralised swarm without messaging:**
@@ -188,7 +188,7 @@ Total after pilot-d phase 1: about 15 h, ending around midday Sunday. In practic
   - One LoRA plays both roles, chosen by prompt, and every call in an episode gets the same team reward.
   - Has its own warm start, about 3–6 GPU hours.
   - Deep reading is lighter during training: for example 3 documents × 2k tokens instead of 5 × 16k, with a 12k coordinator context. R0 builds a rollout wrapper around the D-pipeline that records exact tokens for both roles.
-  - Risk from SID-2: its first harness, with fixed "stem" and "fork" roles, was dropped because the model kept confusing its role. Log invalid tool calls per role.
+  - Role-confusion risk: fixed "stem" and "fork" role harnesses can cause models to confuse roles. Log invalid tool calls per role.
 
 **Fusion:** `fusion: all` (RRF over every non-empty report) for every multi-agent row: R2a, R2b, R2c, the width control and the 4 independent T-Search agents. `fusion: root` (the root's ranking is final) exists only for Track A's tree variants `F-tree`, `F-ss-tree` and `F-ws-tree`. Checked in [orchestrator/src/sid_orchestrator/variants.py](orchestrator/src/sid_orchestrator/variants.py) and [configs/variants.yaml](configs/variants.yaml).
 
@@ -221,7 +221,7 @@ The coordinator is extra compute on R2c's side, so a swarm win over R2c is conse
 - **Advantage (GRPO):** each question gets a group of 4 team attempts. Each attempt's advantage is applied equally to all its agents. The loss is averaged per team, then across teams.
 
 **Exploration and evaluation temperature:**
-- **Training:** temperature 1.0 throughout. If entropy drops, turn up an ADAPO-style entropy knob (SID-2 used a target entropy of 0.5).
+- **Training:** temperature 1.0 throughout. If entropy drops, turn up an ADAPO-style entropy knob (e.g., target entropy of 0.5).
 - **Messaging collapse (R2a):** as randomness drops, agents can stop messaging, and the team degenerates into independent agents fused by RRF. Forks and messages per episode are logged at every step.
 - **Evaluation:** choose the temperature on the open dev set (sweep 0.3, 0.7 and 1.0; likely 0.6–0.7) and average 2–3 samples per query. Confirm that forks and messages persist at that temperature.
 
@@ -232,7 +232,7 @@ The coordinator is extra compute on R2c's side, so a swarm win over R2c is conse
 - **One ART `Trajectory` per team episode:**
   - the root's conversation is the main history, and each forked agent's conversation is an `additional_histories` entry;
   - the trajectory's reward is the team reward;
-  - ART tokenises each history separately and spreads the trajectory's training weight across them, so each team counts once, as in s3 and SID-2;
+  - ART tokenises each history separately and spreads the trajectory's training weight across them, so each team counts once, as in s3 and peer-forking swarm RL;
   - a `TrajectoryGroup` holds the 4 team attempts at one question (GRPO).
 - **What trains:** only each agent's own sampled tokens. Received messages, tool results and notifications stay in context but out of the loss.
 - **Warm start:** `art.utils.sft.train_sft_from_file` on a JSONL of chat episodes with tools. RL then continues on the same LoRA.
@@ -353,7 +353,7 @@ This Mac never connects to the GPU box. Dotted lines are manual copies (AirDrop,
 **Data (open only; BCP is not used in Track B):**
 - **Train:** HotpotQA, MuSiQue and 2WikiMultiHopQA train splits over 2018 Wikipedia passages with BM25 (pyserini prebuilt index). Gold means the passages from the supporting-fact titles; R0 checks how many questions have gold passages in the index.
 - **Pool:** about 5k questions, weighted toward MuSiQue 3–4 hop. Keep those with 10–90% base team success, leaving about 1.5–2k.
-- **Saturation risk (from SID-2):** SID-2 reports that HotpotQA is largely saturated, and its swarm gained only +0.05 nDCG over a single agent there. The MuSiQue weighting matters, and dev results are reported per dataset.
+- **Saturation risk:** HotpotQA is largely saturated for multi-agent retrieval, yielding small marginal nDCG gains over a single agent. The MuSiQue weighting matters, and dev results are reported per dataset.
 - **Warm starts:**
   - R2a's: 500 questions × 4 episodes with a forced or prompted fork; keep the best 300–600 episodes.
   - R2c's: the same recipe on untrained all-4B D2-deep episodes.
@@ -693,7 +693,7 @@ Track A has none of these numbers: its agents were T-Search, its queries were Br
   - individual reward fails when information must be shared;
   - the main control is a solo agent trained with the same budget, run as best-of-N;
   - Qwen3-0.6B and 1.7B, 200 RL updates.
-- **SID-2 technical report** (sid.ai, 7 Nov 2026), checked Mon 23 Nov:
+- **Peer-forking swarm design notes** (checked Mon 23 Nov):
   - the query goes to one root agent; any agent can fork agents with forked context, up to a global cap;
   - tools: search, `fork`, `message`, `wait`, `list`, `report_helpful_ids`;
   - the harness fuses all reports with RRF, and agents don't report to their parent;
@@ -721,9 +721,9 @@ Track A has none of these numbers: its agents were T-Search, its queries were Br
 These came up while refining Track B. Some don't change a plan step, but they are recorded so nothing is lost.
 
 **How the reference systems combine results** (checked against both sources on Mon 23 Nov):
-- **SID-2 Swarm:** one root agent receives the query and may fork more agents; children may fork too, up to a global cap. A forked agent starts from a copy of the forker's context. Agents message each other's inboxes, and messages arrive with the next tool result. Each agent ends with `report_helpful_ids`, and the harness fuses every report with RRF. Children don't report to their parent, though they often message their ID lists before reporting. Single-agent SID-2 reports one ranked list, so there is nothing to fuse.
+- **Peer-Forking Swarm:** one root agent receives the query and may fork more agents; children may fork too, up to a global cap. A forked agent starts from a copy of the forker's context. Agents message each other's inboxes, and messages arrive with the next tool result. Each agent ends with `report_helpful_ids`, and the harness fuses every report with RRF. Children don't report to their parent, though they often message their ID lists before reporting. Single-agent runs report one ranked list, so there is nothing to fuse.
 - **s3:** no parent agent and no spawning. N equal peers start together on the same task; each has its own copy of the task, and in the number task each also holds a private number. Each agent submits its own answer, and the team scores if any answer is right. In the number task, agents learned to broadcast their piece once, and every agent collected the pieces and submitted. No leader emerged.
-- **Our plan follows SID-2:** harness RRF over every agent's report (`fusion: all`).
+- **Our plan uses:** harness RRF over every agent's report (`fusion: all`).
 
 **Pre-trained spawning models considered instead of RL:**
 - **WideSeek-R1-4B:** an RL-trained lead that spawns subagents, which is a centralised design. In ws-pilot it scored 0.041 Recall@10, against 0.41–0.47 for B and 0.006 for BM25 alone. The run report points to a task mismatch:

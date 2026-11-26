@@ -1,7 +1,7 @@
 [project]
 name = "sid-train"
 version = "0.1.0"
-description = "Track B: team-reward RL (GRPO, OpenPipe ART) of Qwen3-4B swarms over the SID-2 gateway, on wiki18"
+description = "Track B: team-reward RL (GRPO, OpenPipe ART) of Qwen3-4B swarms over the team gateway, on wiki18"
 requires-python = ">=3.12,<3.13"
 # OpenPipe ART is deliberately not a dependency: it pins CUDA torch builds that only the PyTorch
 # index serves, so it cannot be in this lock. ops/trackb/gpu/bootstrap.sh installs

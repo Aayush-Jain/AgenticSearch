@@ -82,7 +82,7 @@ variants:
 
   F-ss:
     kind: team
-    description: SearchSwarm-30B-A3B in the SID-2 peer protocol (sid-sdk document view, fork/message/wait/report)
+    description: SearchSwarm-30B-A3B in the peer-forking protocol (windowed document view, fork/message/wait/report)
     team:
       start: root
       agent_profile: searchswarm-sid

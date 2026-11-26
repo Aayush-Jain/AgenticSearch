@@ -4,7 +4,7 @@ Tool names, schemas and argument mapping, prompts, tool-call format (OpenAI ``to
 text fallback, or Hermes text blocks with results returned as one ``<tool_response>`` user
 message), sampling, turn rules (turns-remaining notes, last-turn message, truncated turn ends the
 agent), report format (a report tool, or a final ``<answer>``/``<report>`` block whose ids are
-extracted), force prompts, context limits and the document view (``native`` or sid-sdk) are all
+extracted), force prompts, context limits and the document view (``native`` or windowed cache) are all
 profile settings. Spawned children start fresh (a brief) or forked (a copy of the parent's
 transcript and seen ledger).
 """
