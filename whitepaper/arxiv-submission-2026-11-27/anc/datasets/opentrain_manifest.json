@@ -1,0 +1,69 @@
+{
+  "name": "opentrain",
+  "split": "train",
+  "corpus": {
+    "corpus_id": "wiki18-v1",
+    "version": "pyserini:lucene-inverted.wikipedia-dpr-100w.20260508.deb4c7b:md5=1ef94a97f2ac418577d1e6a9ecf44806",
+    "doc_count": 21015324,
+    "index_fingerprint": "1f3e35d5c5300d87eb4ed7e6b85fc26577168cf57a8ad24cb4ee31ebe0e3dee8",
+    "registry_sha256": "4598418f7a172125a5f0eb10cfc7ed2a0d0384e83ff03c0af7b0ceaa092901db",
+    "titles_sha256": "bc324a36782b94a00e682ce4c11ea85c3170fc85c1648f669fef44d098aba337"
+  },
+  "sources": {
+    "musique": {
+      "repo": "bdsaglam/musique@22873a405dd809893b22ada0b499299fb612d2df",
+      "files": [
+        "musique_ans_v1.0_train.jsonl"
+      ],
+      "license": "CC BY 4.0",
+      "candidates": 19938,
+      "kept": 2500,
+      "dropped": {
+        "title_missing": 4076,
+        "low_overlap": 754
+      },
+      "examined": 7330
+    },
+    "2wiki": {
+      "repo": "framolfese/2WikiMultihopQA@fe713bfbd1afbca1a65246741a75890405d56a3a",
+      "files": [
+        "data/train-00000-of-00002.parquet",
+        "data/train-00001-of-00002.parquet"
+      ],
+      "license": "Apache-2.0",
+      "candidates": 167454,
+      "kept": 1500,
+      "dropped": {
+        "title_missing": 2499,
+        "low_overlap": 13
+      },
+      "examined": 4012
+    },
+    "hotpot": {
+      "repo": "hotpotqa/hotpot_qa@1908d6afbbead072334abe2965f91bd2709910ab",
+      "files": [
+        "distractor/train-00000-of-00002.parquet",
+        "distractor/train-00001-of-00002.parquet"
+      ],
+      "license": "CC BY-SA 4.0",
+      "candidates": 90447,
+      "kept": 1000,
+      "dropped": {
+        "title_missing": 427,
+        "low_overlap": 24
+      },
+      "examined": 1451
+    }
+  },
+  "gold_rule": {
+    "min_overlap": 0.5,
+    "max_passages_per_title": 300
+  },
+  "seed": 20261123,
+  "n_queries": 5000,
+  "files": {
+    "meta.jsonl": "e357ddee14583327fcf8eb9e3de091b42056776091da9d9e944ad1f25e41c3d1",
+    "qrels.txt": "6d798257b28f05a600995fb510f4099064cc0f6c3808c0de53485a9d407718c0",
+    "queries.jsonl": "6b685c3ac14f7973d229fe8d4650111e970b29ebfa9ac3f2dad37718c7423316"
+  }
+}

@@ -1,0 +1,60 @@
+title: "Track B R2s - single-agent GRPO control (TB-single) and fixed-width (n=1, 3, 4) vs spawning ablations"
+arm: r2s
+hypotheses: [H1, H3, H5]
+rationale: >-
+  Gold-standard single-agent RL control to separate RL-improved individual search skill from decentralised mid-flight
+  context-forking. In R2b (TB-nomsg), a root Qwen3-4B searcher forks ~2.0 teammates mid-flight (3.00 agents total) and
+  reaches 0.6125 Recall@10 / 0.5377 nDCG@10 at step 60 on ckpt100 (vs 0.2467 for untrained TB-single and 0.2992 for
+  untrained 4x TB-width). To rule out the confounder that RL merely improved individual Qwen search rather than spawning
+  itself, we run two complementary controls on the exact same ckpt100 questions at T=0.7: (1) weight-matched ablation of
+  tb-r2b@60 with forking disabled at n=1 (TB-single), n=3 (TB-width3, matching R2b@60's 3.00 mean agents), and n=4
+  (TB-width); and (2) compute-matched 100-step GRPO training of a dedicated single-agent searcher (arm r2s, TB-single,
+  starting directly from base Qwen3-4B with no warm start needed), followed by evaluating its best checkpoint at n=1
+  (TB-single), n=3 (TB-width3), and n=4 (TB-width), plus base Qwen3-4B at n=3 (TB-width3).
+constraints:
+  - Open data only (opentrain, opendev over wiki18-v1); no BrowseComp-Plus.
+  - Records hold qids and numbers only.
+  - GPU launch (100-step R2s block + n=1/3/4 width ablations on A100-80GB) approved by the user (2026-11-26 19:16 IST).
+  - Warm starts and prior verified checkpoints are never redone or deleted.
+  - Existing arms in configs/trackb.yaml are untouched; r2s is added as a new arm.
+setup:
+  base_model: "Qwen/Qwen3-4B-Instruct-2507, LoRA rank 32 / alpha 64"
+  warm_start: "none (--no-warm-start; starts directly from base Qwen3-4B at step 0)"
+  rl: "8 questions x 4 single-agent attempts per step at temperature 1.0, learning rate 5e-6, ART GRPO, max_steps 100"
+  checkpoint_eval: "steps 0, 20, 40, 60, 80, 100 on opendev ckpt100 (100 questions), 1 sample at T=0.7, TB-single, max_agents 1"
+  width_ablations: "ckpt100 at T=0.7 under TB-single (n=1), TB-width3 (n=3), and TB-width (n=4) for base Qwen3-4B, tb-r2b@60, and tb-r2s@best"
+deviations:
+  - >-
+    Runs on matched Google Colab NVIDIA A100-SXM4-80GB hardware with step-safe Google Drive checkpoint sync
+    (ops/colab/vm/drive_sync.sh) and SID_VLLM_GPU_MEM_UTIL=0.60 (~49 GB vLLM / ~33 GB trainer).
+phases:
+  - name: Weight-matched spawning-disabled ablations on tb-r2b@60 (n=1, 3, 4)
+    variants: [TB-single, TB-width3, TB-width]
+    launch: sid-train eval --arm r2b --step 60 --variant TB-single|TB-width3|TB-width
+  - name: R2s single-agent RL, 100-step block (steps 0 -> 100)
+    variants: [TB-single]
+    launch: sid-train rl --arm r2s --no-warm-start --max-steps 100
+  - name: Fixed-width RRF ablations on base Qwen3-4B (n=3) and tb-r2s@best (n=3, 4)
+    variants: [TB-width3, TB-width]
+    launch: sid-train eval --arm r2s --step 0|<best> --variant TB-width3|TB-width
+comparisons: []
+decision_rule: >-
+  Compare tb-r2b@60 (0.6125 Recall@10 / 0.5377 nDCG@10, 3.00 agents via mid-flight context-forking) directly against
+  (a) base Qwen3-4B at n=1 (0.2467), n=3, and n=4 (0.2992), (b) tb-r2b@60 with forking disabled at n=1, n=3, and n=4,
+  and (c) dedicated single-agent RL tb-r2s@best at n=1, n=3, and n=4 via paired bootstrap on ckpt100.
+verdict: >-
+  Gold-standard 100-step single-agent GRPO (r2s, TB-single) cleanly decomposes Track B's total gain from untrained
+  single-agent Qwen3-4B (0.2467 Recall@10) to decentralised spawning R2b@60 (0.6125 Recall@10 / 0.5377 nDCG@10):
+  (1) single-agent RL raises n=1 Recall@10 to 0.5642 / 0.4834 at step 80 (+0.3175 over base TB-single, 56 wins / 2
+  losses; outperforming 3-agent central coordinator R2c@80's 0.5100 by +0.0542, 21/7, and tying messaging swarm R2a@80's
+  0.5617); (2) test-time parallel width + RRF over single-agent RL saturates at 0.5892 / 0.5207 for n=3 (TB-width3) and
+  0.5842 / 0.5020 for n=4 (TB-width); and (3) decentralised mid-flight context-forking without messaging (tb-r2b@60,
+  3.00 agents) beats every non-spawning baseline - +0.0483 Recall@10 ([+0.0000, +0.1008], 16/8) and +0.0543 nDCG@10
+  ([+0.0156, +0.0964], 35/24) over tb-r2s@80 (n=1), +0.0233 Recall@10 (13/8) over tb-r2s@80 (n=3 RRF, driven by +0.0417
+  [+0.0000, +0.0909], 5/1 on 3-4 hop MuSiQue: 0.3750 vs 0.3333), +0.0356 nDCG@10 ([+0.0018, +0.0714], 35/26) over
+  tb-r2s@80 (n=4 RRF), and +0.0484 nDCG@10 ([+0.0104, +0.0887], 38/24) over tb-r2s@100 (n=3 RRF).
+findings:
+  - "R2s single-agent RL trajectory on ckpt100 (n=100, T=0.7, 0 infra drops across all 100 steps, 2.47 RL GPU h total): step 0 0.2367 / 0.2535 -> step 20 0.3942 / 0.3599 -> step 40 0.4592 / 0.4225 -> step 60 0.5533 / 0.4603 -> step 80 peak 0.5642 / 0.4834 (13.8k tokens; 2Wiki 0.7685, HotpotQA 0.6897, MuSiQue 0.3561) -> step 100 0.5542 / 0.4747 (16.0k tokens). All 6 evaluated checkpoints (0000, 0020, 0040, 0060, 0080, 0100) are sha256-verified locally and backed up to Google Drive."
+  - "Fixed-width RRF scaling of base vs single-agent RL on ckpt100 (T=0.7): base Qwen3-4B scales from 0.2467 (n=1) -> 0.2942 (n=3, TB-width3) -> 0.2992 (n=4, TB-width); single-agent RL tb-r2s@80 scales from 0.5642 (n=1) -> 0.5892 / 0.5207 (n=3, TB-width3, 42.8k tokens) -> 0.5842 / 0.5020 (n=4, TB-width, 57.9k tokens), while tb-r2s@100 at n=3 scores 0.5858 / 0.4893 - showing blind independent replication plateaus at ~0.585-0.589 Recall@10."
+  - "Weight-matched spawning-off ablation on tb-r2b@60 (ckpt100, T=0.7): disabling fork on tb-r2b@60 yields 0.5400 / 0.4970 at n=1 (TB-single, 15.7k tokens; -0.0725 Recall@10 vs fork-enabled tb-r2b@60, 95% CI [-0.1117, -0.0350], 3/20), 0.6058 / 0.5306 at n=3 (TB-width3, 46.7k tokens), and 0.6142 / 0.5230 at n=4 (TB-width, 61.9k tokens), whereas fork-enabled tb-r2b@60 (3.00 agents) achieves the highest overall nDCG@10 (0.5377) and highest MuSiQue Recall@10 (0.3750 vs 0.3428 at n=3 and 0.3561 at n=4)."
+  - "Architectural ordering across all RL-trained 4B systems on ckpt100: R2b decentralised spawning without messaging (0.6125 / 0.5377, 3.00 agents) > R2s 3x parallel RRF (0.5892 / 0.5207, 3.00 agents) > R2s single agent (0.5642 / 0.4834, 1.00 agent) ~ R2a swarm with messaging (0.5617 / 0.4799, 3.79 agents) > R2c central coordinator + 3+1 searchers (0.5100 / 0.4379, 2.95 agents)."

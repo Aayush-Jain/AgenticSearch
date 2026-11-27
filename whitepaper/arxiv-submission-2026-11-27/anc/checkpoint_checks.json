@@ -1,0 +1,652 @@
+[
+  {
+    "model": "tb-r2a",
+    "step": 0,
+    "files": 7,
+    "bytes": 275749604,
+    "reference": "manifest.json",
+    "expected": "1c9247202025f857b74c4d750f19804b6536f63e92d0fe84c532f99a52e592de",
+    "actual": "1c9247202025f857b74c4d750f19804b6536f63e92d0fe84c532f99a52e592de",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 1,
+    "files": 7,
+    "bytes": 275749604,
+    "reference": "manifest.json",
+    "expected": "12a248408b99d89c39edfb210a3242dd06f67ca3034e59a2168f4093f8787377",
+    "actual": "12a248408b99d89c39edfb210a3242dd06f67ca3034e59a2168f4093f8787377",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 5,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "6bbc9ff94a87be186f8636cc22fe1df1ed6c4db80ff21fdd906b47c9853cc2ad",
+    "actual": "6bbc9ff94a87be186f8636cc22fe1df1ed6c4db80ff21fdd906b47c9853cc2ad",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 9,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "bc8e67e5c2ee799cfda6379d86ed9c14bb32f1851f905d90fd58533e0293c3de",
+    "actual": "bc8e67e5c2ee799cfda6379d86ed9c14bb32f1851f905d90fd58533e0293c3de",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 12,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "65d2140c65d2a71c5f786629b8ecf1e124a07e62013d508546db79c1fb3bae31",
+    "actual": "65d2140c65d2a71c5f786629b8ecf1e124a07e62013d508546db79c1fb3bae31",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 13,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "6f0e304844b6b5929a323dd53f25e3215d90c68b55e8750eda0924c614124078",
+    "actual": "6f0e304844b6b5929a323dd53f25e3215d90c68b55e8750eda0924c614124078",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 15,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "1f649cfe4d3585d424a961f29ec1656e6c3877feb1ad12652a0d7ed01a4798f2",
+    "actual": "1f649cfe4d3585d424a961f29ec1656e6c3877feb1ad12652a0d7ed01a4798f2",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 19,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "644ea6655af998cdae9ff8cefef07af5b2357a2a412e43b53332c502e833862e",
+    "actual": "644ea6655af998cdae9ff8cefef07af5b2357a2a412e43b53332c502e833862e",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 20,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "084e6db2b7b7bb35a51e6795837e53e3381ddca2fd6ecb6aaaa8f86378df5aaf",
+    "actual": "084e6db2b7b7bb35a51e6795837e53e3381ddca2fd6ecb6aaaa8f86378df5aaf",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 21,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "47bac7a26d3959b3a35151ac2ac26b9fd715111f94424f41337478ab8ac4c196",
+    "actual": "47bac7a26d3959b3a35151ac2ac26b9fd715111f94424f41337478ab8ac4c196",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 25,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "5ec21a9be190b9547c3363b76a43a88f4030846c5c12c7bc443800b898a6a417",
+    "actual": "5ec21a9be190b9547c3363b76a43a88f4030846c5c12c7bc443800b898a6a417",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 26,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "ab8c5117a12930a47f68fd6406e4fb11b2883331596a6b84852136fe81eb1e7b",
+    "actual": "ab8c5117a12930a47f68fd6406e4fb11b2883331596a6b84852136fe81eb1e7b",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 29,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "7bb0e249a5fb2cddfb6486c0b1ff6bd2fb0192d1fca588dd01cf4ae1d7cea331",
+    "actual": "7bb0e249a5fb2cddfb6486c0b1ff6bd2fb0192d1fca588dd01cf4ae1d7cea331",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 31,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "0e1aa2e67afbb71aa6b528bea98127151f9c0cae92343470881bee19f622198b",
+    "actual": "0e1aa2e67afbb71aa6b528bea98127151f9c0cae92343470881bee19f622198b",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 32,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "cdb7b76168fa386f774ac34f284c384f06dfb39af05d07159353e6060d68bb63",
+    "actual": "cdb7b76168fa386f774ac34f284c384f06dfb39af05d07159353e6060d68bb63",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 34,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "4dcfd29ccb2ca4e41b60f0d2843f85d9a60681ec042981377599ac086f68fb3f",
+    "actual": "4dcfd29ccb2ca4e41b60f0d2843f85d9a60681ec042981377599ac086f68fb3f",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 36,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "27d19da79ef2e776502edb00e25633d68c93612b77624cfa2c49cc0a77830f81",
+    "actual": "27d19da79ef2e776502edb00e25633d68c93612b77624cfa2c49cc0a77830f81",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 37,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "61d6a41dd2aad75e191adfcb6dcc4c438fb9562f9848b8bf6b073ad77cbe04ea",
+    "actual": "61d6a41dd2aad75e191adfcb6dcc4c438fb9562f9848b8bf6b073ad77cbe04ea",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 39,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "cac90e8de458ebc71691aa1535c12324d7472128398a644083dfd5af2b773fdb",
+    "actual": "cac90e8de458ebc71691aa1535c12324d7472128398a644083dfd5af2b773fdb",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 40,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "56553afc06cbe416f6072d5c442dc7a5377d6e3a48719dbfd8be54e698ef70cc",
+    "actual": "56553afc06cbe416f6072d5c442dc7a5377d6e3a48719dbfd8be54e698ef70cc",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 42,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "213ee3a2ce13527e8c0abc82638268a6268aee2d2d6f70df91aa9fcaad63f53a",
+    "actual": "213ee3a2ce13527e8c0abc82638268a6268aee2d2d6f70df91aa9fcaad63f53a",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 43,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "52d824d401c2611c805285ba651b194bce4d826d2be376354989685ae728fd29",
+    "actual": "52d824d401c2611c805285ba651b194bce4d826d2be376354989685ae728fd29",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 44,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "7783f433aba623d49b7d8de36d211ba41955dbf03a866226cf34d0d823931c8a",
+    "actual": "7783f433aba623d49b7d8de36d211ba41955dbf03a866226cf34d0d823931c8a",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 46,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "c6a6ddc8b3aabee06a010d77f00bd9df2e718d906ace947e410e5f2461708849",
+    "actual": "c6a6ddc8b3aabee06a010d77f00bd9df2e718d906ace947e410e5f2461708849",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 48,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "f73f2a9bb1187163048bfa311bcfc18bf1b48f0412f4f75b5d99b96011dd7564",
+    "actual": "f73f2a9bb1187163048bfa311bcfc18bf1b48f0412f4f75b5d99b96011dd7564",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 50,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "7217d550670bb4cf4d535fbb1ecaa6e0b76720647f250c0b8193c52c3053841c",
+    "actual": "7217d550670bb4cf4d535fbb1ecaa6e0b76720647f250c0b8193c52c3053841c",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 52,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "9091f5116ab1e3c5ca93f28f8a8fbf2e20e9e8ef2b5b5f265da7772e6dd436fc",
+    "actual": "9091f5116ab1e3c5ca93f28f8a8fbf2e20e9e8ef2b5b5f265da7772e6dd436fc",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 54,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "0b2243699c02fe121156939faefaaa7e933d82ced427a6fcc75943dbe6682636",
+    "actual": "0b2243699c02fe121156939faefaaa7e933d82ced427a6fcc75943dbe6682636",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 56,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "4d13772fefe4801a4ce5499a6812ed6e760457701e7ac9180ce43b74c6ec647f",
+    "actual": "4d13772fefe4801a4ce5499a6812ed6e760457701e7ac9180ce43b74c6ec647f",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 58,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "18e596fe6707f014979d31fd01ab9024046f4ffb50338ad919765a57e8f76cc0",
+    "actual": "18e596fe6707f014979d31fd01ab9024046f4ffb50338ad919765a57e8f76cc0",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 60,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "b57cad9c438afdb211f7d01d6b64f17eaa764e803554215f6164ff02d336092a",
+    "actual": "b57cad9c438afdb211f7d01d6b64f17eaa764e803554215f6164ff02d336092a",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 62,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "0f23afeeed487e51cd716f51aa4564c9014d1c1c5d90cce6b910244722b0901e",
+    "actual": "0f23afeeed487e51cd716f51aa4564c9014d1c1c5d90cce6b910244722b0901e",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 63,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "15f6758c0c710b3475f1a69e57d6d695df01b106d2008b2875bae0d04393bfca",
+    "actual": "15f6758c0c710b3475f1a69e57d6d695df01b106d2008b2875bae0d04393bfca",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 66,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "373bbb378a8750b13737a58bcb21e3b84162ff751b7c43f2503f546710146bd0",
+    "actual": "373bbb378a8750b13737a58bcb21e3b84162ff751b7c43f2503f546710146bd0",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 67,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "60a33198fa9466a6a98d908fd89ffaf5b348dc653bcaa9554eedd4fed0d668e6",
+    "actual": "60a33198fa9466a6a98d908fd89ffaf5b348dc653bcaa9554eedd4fed0d668e6",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 71,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "636e47e96a9a1a9df2b1f0317dc2cd613ab021fc2b04c44c18dbe8f7b4454da9",
+    "actual": "636e47e96a9a1a9df2b1f0317dc2cd613ab021fc2b04c44c18dbe8f7b4454da9",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 72,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "6f62c5c93427f6caf8b147b3159e37d5293d9fcd88e52b9aa642edd697e1b785",
+    "actual": "6f62c5c93427f6caf8b147b3159e37d5293d9fcd88e52b9aa642edd697e1b785",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 75,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "43e6231f74e313de3107398b5162d3b7a59bfcb84d58bd42d350ff2a5cd2a7ac",
+    "actual": "43e6231f74e313de3107398b5162d3b7a59bfcb84d58bd42d350ff2a5cd2a7ac",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 76,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "f2f34e7013c41141551e2e7803c77f4473350417810f7180bf0e91be75c1df11",
+    "actual": "f2f34e7013c41141551e2e7803c77f4473350417810f7180bf0e91be75c1df11",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 78,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "f811aaf316ebfe415660dc31f496fa025fdb26b77a68339b3db16edcd7772334",
+    "actual": "f811aaf316ebfe415660dc31f496fa025fdb26b77a68339b3db16edcd7772334",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 79,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "1ea0cdd3895c02cda62fb9f0a9dc44e51a260a84529d25429b05f7abedb43871",
+    "actual": "1ea0cdd3895c02cda62fb9f0a9dc44e51a260a84529d25429b05f7abedb43871",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 80,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "020f5d2a3a64bc542af4cd86445df4b6c3eecd6616dac9efe0ef3ff9308b7e4b",
+    "actual": "020f5d2a3a64bc542af4cd86445df4b6c3eecd6616dac9efe0ef3ff9308b7e4b",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 82,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "verified.json (historical local receipt)",
+    "expected": "3486c020c3f57256f15751253c9566d63ae099e49939db0501d2c44a16868078",
+    "actual": "3486c020c3f57256f15751253c9566d63ae099e49939db0501d2c44a16868078",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 98,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "8d4aed6ab708bee0d342da420607903708a4106e77ed24cde11c893012e2afd4",
+    "actual": "8d4aed6ab708bee0d342da420607903708a4106e77ed24cde11c893012e2afd4",
+    "match": true
+  },
+  {
+    "model": "tb-r2a",
+    "step": 100,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "3c946707f5818290e83339ea8d657eef79126f8bc341c978b2052f1891258d1a",
+    "actual": "3c946707f5818290e83339ea8d657eef79126f8bc341c978b2052f1891258d1a",
+    "match": true
+  },
+  {
+    "model": "tb-r2b",
+    "step": 1,
+    "files": 7,
+    "bytes": 275749604,
+    "reference": "manifest.json",
+    "expected": "12a248408b99d89c39edfb210a3242dd06f67ca3034e59a2168f4093f8787377",
+    "actual": "12a248408b99d89c39edfb210a3242dd06f67ca3034e59a2168f4093f8787377",
+    "match": true
+  },
+  {
+    "model": "tb-r2b",
+    "step": 20,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "261439dcd39072631d54b12659c5dbe9216bf2bd7f530f1e87752fbd203454f8",
+    "actual": "261439dcd39072631d54b12659c5dbe9216bf2bd7f530f1e87752fbd203454f8",
+    "match": true
+  },
+  {
+    "model": "tb-r2b",
+    "step": 40,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "8fb1cd9c48b154e9cc4d03f72d0f1f00f223e5451ce6fbbea28189a2bd83e111",
+    "actual": "8fb1cd9c48b154e9cc4d03f72d0f1f00f223e5451ce6fbbea28189a2bd83e111",
+    "match": true
+  },
+  {
+    "model": "tb-r2b",
+    "step": 60,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "5fba855e5aaabb4e529e32e31b95605e04069d872c0eb72c177521e8e428b7d6",
+    "actual": "5fba855e5aaabb4e529e32e31b95605e04069d872c0eb72c177521e8e428b7d6",
+    "match": true
+  },
+  {
+    "model": "tb-r2b",
+    "step": 63,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "de103b4d0a4a209990544f13f0920eda405235a6076e8006b40b3191f1f4f01f",
+    "actual": "de103b4d0a4a209990544f13f0920eda405235a6076e8006b40b3191f1f4f01f",
+    "match": true
+  },
+  {
+    "model": "tb-r2b",
+    "step": 80,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "0db60e93cc2d4907b871b616316642e10c483e3a0a31f3819e417062f3f83667",
+    "actual": "0db60e93cc2d4907b871b616316642e10c483e3a0a31f3819e417062f3f83667",
+    "match": true
+  },
+  {
+    "model": "tb-r2b",
+    "step": 100,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "b5d988d0857c874a0efad6251919a64b2af16c7ee876795f1626bd6292944272",
+    "actual": "b5d988d0857c874a0efad6251919a64b2af16c7ee876795f1626bd6292944272",
+    "match": true
+  },
+  {
+    "model": "tb-r2c",
+    "step": 0,
+    "files": 7,
+    "bytes": 275749604,
+    "reference": "manifest.json",
+    "expected": "efb385ed09144a33143b3c4e5214a21a336f1f126c46f24342afc10e6ab56194",
+    "actual": "efb385ed09144a33143b3c4e5214a21a336f1f126c46f24342afc10e6ab56194",
+    "match": true
+  },
+  {
+    "model": "tb-r2c",
+    "step": 1,
+    "files": 7,
+    "bytes": 275749604,
+    "reference": "manifest.json",
+    "expected": "11fec222d00acdff9571526cdf18151e41d35de2c6da94c835d42099d49e71db",
+    "actual": "11fec222d00acdff9571526cdf18151e41d35de2c6da94c835d42099d49e71db",
+    "match": true
+  },
+  {
+    "model": "tb-r2c",
+    "step": 20,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "6291b2f31a7920ec8e0c1c891e829e0ab715ef6a2eed280bef8c1f2e4f5eebe4",
+    "actual": "6291b2f31a7920ec8e0c1c891e829e0ab715ef6a2eed280bef8c1f2e4f5eebe4",
+    "match": true
+  },
+  {
+    "model": "tb-r2c",
+    "step": 40,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "4e435f9f89fee55df0d6e277289835c1aa746f1627e14c211093ebce9b526e17",
+    "actual": "4e435f9f89fee55df0d6e277289835c1aa746f1627e14c211093ebce9b526e17",
+    "match": true
+  },
+  {
+    "model": "tb-r2c",
+    "step": 60,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "2a91904c03e03e58c66218e4d11fe06f547ebca11527295291fc973a278e654f",
+    "actual": "2a91904c03e03e58c66218e4d11fe06f547ebca11527295291fc973a278e654f",
+    "match": true
+  },
+  {
+    "model": "tb-r2c",
+    "step": 80,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "b34564b06059c7511cbe1907432e768bc0135d4407296342c7231459c7147a0b",
+    "actual": "b34564b06059c7511cbe1907432e768bc0135d4407296342c7231459c7147a0b",
+    "match": true
+  },
+  {
+    "model": "tb-r2c",
+    "step": 100,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "59c5d6ea73087e545452a1514842a2bafba4ca514d4b84480aaab70435c7b526",
+    "actual": "59c5d6ea73087e545452a1514842a2bafba4ca514d4b84480aaab70435c7b526",
+    "match": true
+  },
+  {
+    "model": "tb-r2s",
+    "step": 0,
+    "files": 7,
+    "bytes": 275749604,
+    "reference": "manifest.json",
+    "expected": "210aad788ee18bfc8d0206c33a8fc34dc3b187f10c02f272558327843cf4d002",
+    "actual": "210aad788ee18bfc8d0206c33a8fc34dc3b187f10c02f272558327843cf4d002",
+    "match": true
+  },
+  {
+    "model": "tb-r2s",
+    "step": 20,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "6e06bed59ee60e25f809b69c7cf1b4efd2a7684675c8db3ecea2dc7188980934",
+    "actual": "6e06bed59ee60e25f809b69c7cf1b4efd2a7684675c8db3ecea2dc7188980934",
+    "match": true
+  },
+  {
+    "model": "tb-r2s",
+    "step": 40,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "57733e385664158243b85f1ec8655ec6870bc7cc462cbd5f86445f4b1245709b",
+    "actual": "57733e385664158243b85f1ec8655ec6870bc7cc462cbd5f86445f4b1245709b",
+    "match": true
+  },
+  {
+    "model": "tb-r2s",
+    "step": 60,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "030539886236f6eb3a18c362b91ef416fb22416ffc9d24c3e2afef77110b3687",
+    "actual": "030539886236f6eb3a18c362b91ef416fb22416ffc9d24c3e2afef77110b3687",
+    "match": true
+  },
+  {
+    "model": "tb-r2s",
+    "step": 80,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "f399b5b77088578ea94c52f9b7586d42f1af49b2ff2b57336127cb2fc92886d9",
+    "actual": "f399b5b77088578ea94c52f9b7586d42f1af49b2ff2b57336127cb2fc92886d9",
+    "match": true
+  },
+  {
+    "model": "tb-r2s",
+    "step": 100,
+    "files": 7,
+    "bytes": 275749605,
+    "reference": "manifest.json",
+    "expected": "73645d4a0d83174a0a695a991ddb7e10aaf6f56db7dc8ab6a958282cca39c7df",
+    "actual": "73645d4a0d83174a0a695a991ddb7e10aaf6f56db7dc8ab6a958282cca39c7df",
+    "match": true
+  }
+]

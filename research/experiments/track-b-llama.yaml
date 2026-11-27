@@ -1,0 +1,40 @@
+title: "Track B 4B rows on llama.cpp, for comparisons with the T-Search rows (Colab A100)"
+experiments: ["track-b-ll-*"]
+hypotheses: [H1, H3, H5]
+rationale: >-
+  The T-Search rows run on llama.cpp, so the 4B rows they are compared with are scored on the same backend and the
+  same questions: the final R2a, R2b and R2c checkpoints (rows 1-3) at least, and the untrained swarm (row 6) for
+  the gap the training closes. ops/colab/vm/rows.sh serves the f16 Qwen3-4B base with each LoRA converted to GGUF
+  (serving/lora_to_gguf.sh) and runs each row once per sample as track-b-ll-<label>-s<k>; labels carry the
+  checkpoint step. The GPU's R3 (vLLM, 500 questions) stays the primary result for H1, H3 and H5; these scores
+  only make the T-Search comparisons backend-matched.
+constraints:
+  - Open data only (opendev); no BrowseComp-Plus on the Colab VM.
+  - Records hold qids and numbers only.
+  - Each launch needs the user's go; R2A_STEP, R2B_STEP and R2C_STEP are R3's steps.
+setup:
+  machine: Google Colab A100 80 GB, driven by ops/colab/colab.sh
+  slice: the T-Search rows' slice (opendev ckpt100 until the question-count decision)
+  samples: 1 per row
+  policy: f16 Qwen3-4B-Instruct-2507 at the GPU box's base_revision, LoRA as a GGUF adapter, llama.cpp b12521 CUDA, 16 slots x 16,384
+  coordinator: the same base with R2c's LoRA (or none) on its own server, 4 slots x 16,384
+  temperature: R0's choice for searchers and coordinator, coordinator unseeded
+  rows: the R3 rows 1-10 (track-b-r3.yaml), selected with --rows; rows 1-3 and 6 are the ones the T-Search comparisons need
+deviations:
+  - llama.cpp f16 GGUF instead of vLLM bf16; scores are compared within this backend, not with R3's.
+  - Colab A100 CUDA build instead of a local CPU/Metal build, for throughput; same llama.cpp tag.
+phases:
+  - name: Final checkpoints and the untrained swarm
+    variants: [TB-swarm, TB-nomsg, TB-coord]
+    launch: R2A_STEP=<s> R2B_STEP=<s> R2C_STEP=<s> ops/colab/colab.sh rows --rows 1,2,3,6 --slice ckpt100
+comparisons:
+  # Rows with a trained checkpoint are added once the steps are fixed (their ids contain the step), e.g.
+  # track-b-ll-r2a-<s>-s1:TB-swarm vs track-b-ll-r2c-<s>-s1:TB-coord and vs track-b-ll-r2b-<s>-s1:TB-nomsg.
+  - track-b-ll-swarm-s1:TB-swarm vs track-b-ll-single-s1:TB-single
+  - track-b-ll-swarm-s1:TB-swarm vs track-b-ll-width-s1:TB-width
+decision_rule: >-
+  Consistency check, not a new test: R2a vs R2c and R2a vs R2b point the same way as in R3 (vLLM), and R2a beats
+  the untrained swarm. If llama.cpp reverses an R3 direction with a CI excluding zero, the T-Search comparisons are
+  reported with that caveat. Hypothesis verdicts come from R3.
+verdict: null
+findings: []

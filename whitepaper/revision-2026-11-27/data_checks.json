@@ -1,0 +1,78 @@
+{
+  "file_hashes": [
+    {
+      "path": "data/eval/opentrain/meta.jsonl",
+      "expected": "e357ddee14583327fcf8eb9e3de091b42056776091da9d9e944ad1f25e41c3d1",
+      "actual": "e357ddee14583327fcf8eb9e3de091b42056776091da9d9e944ad1f25e41c3d1",
+      "match": true
+    },
+    {
+      "path": "data/eval/opentrain/qrels.txt",
+      "expected": "6d798257b28f05a600995fb510f4099064cc0f6c3808c0de53485a9d407718c0",
+      "actual": "6d798257b28f05a600995fb510f4099064cc0f6c3808c0de53485a9d407718c0",
+      "match": true
+    },
+    {
+      "path": "data/eval/opentrain/queries.jsonl",
+      "expected": "6b685c3ac14f7973d229fe8d4650111e970b29ebfa9ac3f2dad37718c7423316",
+      "actual": "6b685c3ac14f7973d229fe8d4650111e970b29ebfa9ac3f2dad37718c7423316",
+      "match": true
+    },
+    {
+      "path": "data/eval/opendev/meta.jsonl",
+      "expected": "85fd46341250ef0817a76b94f7ef95f974663f05e72cb8d863f4c3e7eee29773",
+      "actual": "85fd46341250ef0817a76b94f7ef95f974663f05e72cb8d863f4c3e7eee29773",
+      "match": true
+    },
+    {
+      "path": "data/eval/opendev/qrels.txt",
+      "expected": "f6f03b8c345679e1411c803b5882c15469b26c3de92f720c44a08dd323af8dec",
+      "actual": "f6f03b8c345679e1411c803b5882c15469b26c3de92f720c44a08dd323af8dec",
+      "match": true
+    },
+    {
+      "path": "data/eval/opendev/queries.jsonl",
+      "expected": "4d489ecbcd6853ddcdd339d55cba975c5dd1a89926c569d9065e3ad7f697cbd5",
+      "actual": "4d489ecbcd6853ddcdd339d55cba975c5dd1a89926c569d9065e3ad7f697cbd5",
+      "match": true
+    },
+    {
+      "path": "data/wiki18/registry.tsv",
+      "expected": "4598418f7a172125a5f0eb10cfc7ed2a0d0384e83ff03c0af7b0ceaa092901db",
+      "actual": "4598418f7a172125a5f0eb10cfc7ed2a0d0384e83ff03c0af7b0ceaa092901db",
+      "match": true
+    },
+    {
+      "path": "data/wiki18/titles.tsv",
+      "expected": "bc324a36782b94a00e682ce4c11ea85c3170fc85c1648f669fef44d098aba337",
+      "actual": "bc324a36782b94a00e682ce4c11ea85c3170fc85c1648f669fef44d098aba337",
+      "match": true
+    }
+  ],
+  "split": {
+    "train_n": 5000,
+    "dev_n": 500,
+    "qid_overlap": 0,
+    "normalized_exact_query_overlap": 0,
+    "ckpt100_source_counts": {
+      "hotpot": 29,
+      "2wiki": 27,
+      "musique": 44
+    },
+    "ckpt100_hop_counts": {
+      "2": 82,
+      "4": 7,
+      "3": 11
+    },
+    "dev_remainder_n": 400,
+    "pool_filter": {
+      "examined": 5000,
+      "kept": 1449,
+      "rule": {
+        "success_recall": 0.5,
+        "min_rate": 0.1,
+        "max_rate": 0.9
+      }
+    }
+  }
+}

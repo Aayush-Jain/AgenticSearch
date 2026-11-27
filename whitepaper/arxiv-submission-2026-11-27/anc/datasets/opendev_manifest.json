@@ -1,0 +1,67 @@
+{
+  "name": "opendev",
+  "split": "dev",
+  "corpus": {
+    "corpus_id": "wiki18-v1",
+    "version": "pyserini:lucene-inverted.wikipedia-dpr-100w.20260508.deb4c7b:md5=1ef94a97f2ac418577d1e6a9ecf44806",
+    "doc_count": 21015324,
+    "index_fingerprint": "1f3e35d5c5300d87eb4ed7e6b85fc26577168cf57a8ad24cb4ee31ebe0e3dee8",
+    "registry_sha256": "4598418f7a172125a5f0eb10cfc7ed2a0d0384e83ff03c0af7b0ceaa092901db",
+    "titles_sha256": "bc324a36782b94a00e682ce4c11ea85c3170fc85c1648f669fef44d098aba337"
+  },
+  "sources": {
+    "musique": {
+      "repo": "bdsaglam/musique@22873a405dd809893b22ada0b499299fb612d2df",
+      "files": [
+        "musique_ans_v1.0_dev.jsonl"
+      ],
+      "license": "CC BY 4.0",
+      "candidates": 2417,
+      "kept": 200,
+      "dropped": {
+        "title_missing": 198,
+        "low_overlap": 34
+      },
+      "examined": 432
+    },
+    "2wiki": {
+      "repo": "framolfese/2WikiMultihopQA@fe713bfbd1afbca1a65246741a75890405d56a3a",
+      "files": [
+        "data/validation-00000-of-00001.parquet"
+      ],
+      "license": "Apache-2.0",
+      "candidates": 12576,
+      "kept": 150,
+      "dropped": {
+        "title_missing": 179,
+        "low_overlap": 2
+      },
+      "examined": 331
+    },
+    "hotpot": {
+      "repo": "hotpotqa/hotpot_qa@1908d6afbbead072334abe2965f91bd2709910ab",
+      "files": [
+        "distractor/validation-00000-of-00001.parquet"
+      ],
+      "license": "CC BY-SA 4.0",
+      "candidates": 7405,
+      "kept": 150,
+      "dropped": {
+        "title_missing": 58,
+        "low_overlap": 4
+      },
+      "examined": 212
+    }
+  },
+  "gold_rule": {
+    "min_overlap": 0.5,
+    "max_passages_per_title": 300
+  },
+  "seed": 20261123,
+  "n_queries": 500,
+  "files": {
+    "meta.jsonl": "85fd46341250ef0817a76b94f7ef95f974663f05e72cb8d863f4c3e7eee29773",
+    "qrels.txt": "f6f03b8c345679e1411c803b5882c15469b26c3de92f720c44a08dd323af8dec",
+    "queries.jsonl": "4d489ecbcd6853ddcdd339d55cba975c5dd1a89926c569d9065e3ad7f697cbd5"
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "schema_version": "experiment_record.v1",
+  "id": "bcp-dev-v3",
+  "kind": "eval",
+  "status": "done",
+  "updated_at": "2026-11-22T15:32:41+00:00",
+  "dataset": {
+    "name": "bcp",
+    "slice": "dev:6-10",
+    "n": 5,
+    "ids_sha256": "560dfb29862a87783e8702144b706863272bf7da487fad261d87c2644f1e67a9",
+    "train_allowed": false
+  },
+  "design": {
+    "title": "D1 and D2 with the coord-v3 coordinator on dev queries 6-10",
+    "hypotheses": [
+      "H2"
+    ],
+    "rationale": "Validation of the revised coordinator prompts (coord-v3) before the planned 100-query run; compared with bcp-dev's B on the same 5 queries.",
+    "constraints": [
+      "BrowseComp-Plus is evaluation-only."
+    ],
+    "deviations": [
+      "The D1/D2 settings recorded here no longer match the current variant registry, so it cannot be resumed as-is."
+    ],
+    "phases": [
+      {
+        "name": "D1 and D2",
+        "variants": [
+          "D1",
+          "D2"
+        ],
+        "launch": "EXPERIMENT=bcp-dev-v3 SLICE=dev:6-10 VARIANTS=D1,D2 make bench-start (1 slot)"
+      }
+    ],
+    "comparisons": [
+      "D2 vs D1",
+      "D1 vs bcp-dev:B",
+      "D2 vs bcp-dev:B"
+    ],
+    "legacy": true,
+    "status": "done",
+    "verdict": "D1 0.633 vs D2 0.333 Recall@10 on 5 queries (5 queries: sanity check, not evidence). D2, whose assessor sees only 1,200 characters per document, scored below D1; this motivated D2-deep (deep reading of the fused documents before choosing the follow-up).",
+    "findings": [],
+    "setup": {
+      "slice": "dev:6-10 (5 queries, sha 560dfb29)",
+      "search_agents": "T-Search Q5_K_M, 1 slot",
+      "coordinator": "Qwen3-4B-Instruct-2507 Q8_0 (coord-v3 prompts)",
+      "deadline_s": 1800,
+      "max_agents": 3
+    }
+  },
+  "design_missing": false,
+  "legacy": true,
+  "setup": [
+    {
+      "variant": "D1",
+      "description": "Qwen plans up to max_agents foci; one T-Search agent per focus, RRF",
+      "kind": "planned",
+      "created_at": "2026-11-20T08:16:24.904917+00:00",
+      "config": {
+        "variant": "D1",
+        "corpus_id": "bcp-v1",
+        "profile": "reference",
+        "max_agents": 3,
+        "matched_agents": null,
+        "deadline_s": 1800.0,
+        "rrf_k": 60,
+        "fused_k": 10,
+        "max_attempts": 3,
+        "dedup_jaccard": 0.8,
+        "assess_evidence_docs": 5,
+        "assess_passages": 2,
+        "assess_passage_words": 100
+      },
+      "served_model": null,
+      "coordinator": {
+        "model": "qwen3-4b-instruct-2507",
+        "temperature": 0.0,
+        "seed": 0,
+        "prompts_hash": "3433df0fde17628c7a40339ba4772f44900c365af5dcb95c2026d05a510155fc"
+      },
+      "harness": {
+        "commit": "997a0ba1685d24ad840e3e2542b59952ff3fb362",
+        "profile": "reference",
+        "profile_hash": "f41d5032fcf446584dabd506de3d59b9b80e4ba7f0ac196bdb69e6b79c7823eb",
+        "config": {
+          "model": "t-tech/T-Search",
+          "temperature": 0.7,
+          "top_p": 1.0,
+          "max_tokens_per_turn": 16384,
+          "max_rounds": 5,
+          "budget_tokens": 32768,
+          "max_results": 10,
+          "hard_lock_ratio": 0.75,
+          "min_searches_before_save": 5,
+          "min_saved_per_save_call": 1,
+          "saved_soft_cap": 15,
+          "min_reason_len": 20,
+          "min_round_summary_len": 50,
+          "min_next_goal_len": 30,
+          "finalize_unresolved_reject_ratio": 0.5,
+          "finalize_short_ranking_threshold": 3,
+          "degenerate_zero_new_threshold": 5,
+          "free_text_guard_limit": 2,
+          "locked_search_streak_limit": 2,
+          "max_turns_per_round": 60,
+          "llm_timeout_s": 600.0
+        }
+      },
+      "serving": {
+        "llama_build": "b12521-6f311d7ad",
+        "slots": 1,
+        "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "agent_profile": null,
+        "team_relay": null
+      },
+      "retrieval": {
+        "backend": "pyserini-bm25",
+        "corpus_id": "bcp-v1",
+        "doc_count": 100195,
+        "snippet_max_tokens": 512,
+        "index_fingerprint": "9f25f64387e6ec6a107c8dcd843c5d0fe1a03804499979cdd0e2209ba80db4c0"
+      },
+      "hardware": {}
+    },
+    {
+      "variant": "D2",
+      "description": "D1 with one agent held back for an assessed follow-up focus",
+      "kind": "planned",
+      "created_at": "2026-11-20T09:35:14.261683+00:00",
+      "config": {
+        "variant": "D2",
+        "corpus_id": "bcp-v1",
+        "profile": "reference",
+        "max_agents": 3,
+        "matched_agents": null,
+        "deadline_s": 1800.0,
+        "rrf_k": 60,
+        "fused_k": 10,
+        "max_attempts": 3,
+        "dedup_jaccard": 0.8,
+        "assess_evidence_docs": 5,
+        "assess_passages": 2,
+        "assess_passage_words": 100
+      },
+      "served_model": null,
+      "coordinator": {
+        "model": "qwen3-4b-instruct-2507",
+        "temperature": 0.0,
+        "seed": 0,
+        "prompts_hash": "3433df0fde17628c7a40339ba4772f44900c365af5dcb95c2026d05a510155fc"
+      },
+      "harness": {
+        "commit": "997a0ba1685d24ad840e3e2542b59952ff3fb362",
+        "profile": "reference",
+        "profile_hash": "f41d5032fcf446584dabd506de3d59b9b80e4ba7f0ac196bdb69e6b79c7823eb",
+        "config": {
+          "model": "t-tech/T-Search",
+          "temperature": 0.7,
+          "top_p": 1.0,
+          "max_tokens_per_turn": 16384,
+          "max_rounds": 5,
+          "budget_tokens": 32768,
+          "max_results": 10,
+          "hard_lock_ratio": 0.75,
+          "min_searches_before_save": 5,
+          "min_saved_per_save_call": 1,
+          "saved_soft_cap": 15,
+          "min_reason_len": 20,
+          "min_round_summary_len": 50,
+          "min_next_goal_len": 30,
+          "finalize_unresolved_reject_ratio": 0.5,
+          "finalize_short_ranking_threshold": 3,
+          "degenerate_zero_new_threshold": 5,
+          "free_text_guard_limit": 2,
+          "locked_search_streak_limit": 2,
+          "max_turns_per_round": 60,
+          "llm_timeout_s": 600.0
+        }
+      },
+      "serving": {
+        "llama_build": "b12521-6f311d7ad",
+        "slots": 1,
+        "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "agent_profile": null,
+        "team_relay": null
+      },
+      "retrieval": {
+        "backend": "pyserini-bm25",
+        "corpus_id": "bcp-v1",
+        "doc_count": 100195,
+        "snippet_max_tokens": 512,
+        "index_fingerprint": "9f25f64387e6ec6a107c8dcd843c5d0fe1a03804499979cdd0e2209ba80db4c0"
+      },
+      "hardware": {}
+    }
+  ],
+  "results": [
+    {
+      "variant": "D1",
+      "n_queries": 5,
+      "n_present": 5,
+      "complete": true,
+      "recall10": 0.6333333333333333,
+      "recall10_ci": [
+        0.3,
+        0.8833333333333332
+      ],
+      "ndcg10": 0.6704582653896664,
+      "ndcg10_ci": [
+        0.332748985491553,
+        0.8810641396800977
+      ],
+      "recall20": null,
+      "gold_recall10": 0.8,
+      "trajectory_recall": 0.65,
+      "cost": {
+        "elapsed_ms_p50": 1419326.5631198883,
+        "elapsed_ms_p95": 2625599.5118141174,
+        "mean_n_agents": 2.2,
+        "mean_model_calls": 78,
+        "mean_search_calls": 131.6,
+        "mean_prompt_tokens": 1412689.4,
+        "mean_completion_tokens": 34970.8,
+        "mean_coordinator_tokens": 784.4,
+        "prefix_cache_rate": 0.826943417286206,
+        "recall@10_per_1m_tokens": 0.437250643437335
+      },
+      "reliability": {
+        "status": {
+          "ok": 5
+        },
+        "invalid_ids": 0,
+        "finalized_rate": 1.0,
+        "plan_fallback_rate": 0.0,
+        "followup_rate": 0.0,
+        "agent_count_hist": {
+          "1": 1,
+          "2": 2,
+          "3": 2
+        },
+        "termination_hist": {
+          "finalized": 11
+        }
+      },
+      "team": null,
+      "deep_reading": null
+    },
+    {
+      "variant": "D2",
+      "n_queries": 5,
+      "n_present": 5,
+      "complete": true,
+      "recall10": 0.3333333333333333,
+      "recall10_ci": [
+        0.0,
+        0.7333333333333333
+      ],
+      "ndcg10": 0.2378547905628902,
+      "ndcg10_ci": [
+        0.0,
+        0.5205741479323684
+      ],
+      "recall20": null,
+      "gold_recall10": 0.4,
+      "trajectory_recall": 0.4,
+      "cost": {
+        "elapsed_ms_p50": 1462624.9420642853,
+        "elapsed_ms_p95": 2714875.120162964,
+        "mean_n_agents": 2.4,
+        "mean_model_calls": 93.4,
+        "mean_search_calls": 162,
+        "mean_prompt_tokens": 1687735.6,
+        "mean_completion_tokens": 37749.8,
+        "mean_coordinator_tokens": 3609.6,
+        "prefix_cache_rate": 0.8386025631028935,
+        "recall@10_per_1m_tokens": 0.19277907421705184
+      },
+      "reliability": {
+        "status": {
+          "ok": 5
+        },
+        "invalid_ids": 0,
+        "finalized_rate": 1.0,
+        "plan_fallback_rate": 0.0,
+        "followup_rate": 1.0,
+        "agent_count_hist": {
+          "2": 3,
+          "3": 2
+        },
+        "termination_hist": {
+          "finalized": 12
+        }
+      },
+      "team": null,
+      "deep_reading": null
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "D2",
+      "b": "D1",
+      "metric": "recall@10",
+      "n": 5,
+      "mean_a": 0.3333333333333333,
+      "mean_b": 0.6333333333333333,
+      "diff": -0.3,
+      "ci_low": -0.6,
+      "ci_high": 0.0,
+      "wins": 0,
+      "losses": 2
+    },
+    {
+      "a": "D2",
+      "b": "D1",
+      "metric": "ndcg@10",
+      "n": 5,
+      "mean_a": 0.2378547905628902,
+      "mean_b": 0.6704582653896664,
+      "diff": -0.43260347482677625,
+      "ci_low": -0.7808745394407722,
+      "ci_high": -0.08433241021278019,
+      "wins": 0,
+      "losses": 4
+    },
+    {
+      "a": "D1",
+      "b": "bcp-dev:B",
+      "metric": "recall@10",
+      "n": 5,
+      "mean_a": 0.6333333333333333,
+      "mean_b": 0.5027777777777778,
+      "diff": 0.13055555555555554,
+      "ci_low": -0.05277777777777779,
+      "ci_high": 0.4,
+      "wins": 2,
+      "losses": 1
+    },
+    {
+      "a": "D1",
+      "b": "bcp-dev:B",
+      "metric": "ndcg@10",
+      "n": 5,
+      "mean_a": 0.6704582653896664,
+      "mean_b": 0.5152772016875036,
+      "diff": 0.15518106370216272,
+      "ci_low": -0.09802413708821382,
+      "ci_high": 0.5167619803614024,
+      "wins": 3,
+      "losses": 2
+    },
+    {
+      "a": "D2",
+      "b": "bcp-dev:B",
+      "metric": "recall@10",
+      "n": 5,
+      "mean_a": 0.3333333333333333,
+      "mean_b": 0.5027777777777778,
+      "diff": -0.16944444444444445,
+      "ci_low": -0.475,
+      "ci_high": 0.033333333333333305,
+      "wins": 1,
+      "losses": 3
+    },
+    {
+      "a": "D2",
+      "b": "bcp-dev:B",
+      "metric": "ndcg@10",
+      "n": 5,
+      "mean_a": 0.2378547905628902,
+      "mean_b": 0.5152772016875036,
+      "diff": -0.2774224111246134,
+      "ci_low": -0.6010636575440905,
+      "ci_high": -0.004123757480398116,
+      "wins": 1,
+      "losses": 4
+    }
+  ],
+  "per_query": [
+    {
+      "qid": "1217",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.75,
+      "ndcg10": 0.9363792118010481,
+      "n_agents": 2,
+      "followup": false,
+      "elapsed_s": 744.8,
+      "tokens": 1139830,
+      "termination": {
+        "finalized": 2
+      }
+    },
+    {
+      "qid": "976",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.75,
+      "ndcg10": 0.8318724637288826,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 2337.3,
+      "tokens": 2600202,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "356",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.8503449055347546,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 2697.7,
+      "tokens": 1598700,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "39",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.6666666666666666,
+      "ndcg10": 0.7336947458836465,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 1419.3,
+      "tokens": 736692,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "421",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 2,
+      "followup": false,
+      "elapsed_s": 1286.6,
+      "tokens": 1162877,
+      "termination": {
+        "finalized": 2
+      }
+    },
+    {
+      "qid": "1217",
+      "variant": "D2",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": true,
+      "elapsed_s": 2352.1,
+      "tokens": 2066979,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "976",
+      "variant": "D2",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": true,
+      "elapsed_s": 2805.6,
+      "tokens": 2560008,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "356",
+      "variant": "D2",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.48247555939075504,
+      "n_agents": 2,
+      "followup": true,
+      "elapsed_s": 1462.6,
+      "tokens": 1048588,
+      "termination": {
+        "finalized": 2
+      }
+    },
+    {
+      "qid": "39",
+      "variant": "D2",
+      "status": "ok",
+      "recall10": 0.6666666666666666,
+      "ndcg10": 0.7067983934236958,
+      "n_agents": 2,
+      "followup": true,
+      "elapsed_s": 1251.3,
+      "tokens": 1554951,
+      "termination": {
+        "finalized": 2
+      }
+    },
+    {
+      "qid": "421",
+      "variant": "D2",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 2,
+      "followup": true,
+      "elapsed_s": 1099.7,
+      "tokens": 1396901,
+      "termination": {
+        "finalized": 2
+      }
+    }
+  ],
+  "operations": {
+    "launcher": {
+      "state": "done",
+      "batch_limit": 5,
+      "total": 5,
+      "variants": "D1,D2",
+      "pid": 78951,
+      "updated": "2026-11-20 16:27:09"
+    },
+    "first_finished": "2026-11-20T08:28:49+00:00",
+    "last_finished": "2026-11-20T10:57:08+00:00",
+    "wall_hours": 2.47,
+    "query_hours": 4.85,
+    "log_counts": {
+      "errors": 0,
+      "batch_failures": 0,
+      "batch_retries": 0,
+      "service_restarts": 0
+    }
+  },
+  "provenance": {
+    "generated_at": "2026-11-22T15:32:41+00:00",
+    "code_sha256": [
+      "8231f5f708838dccb75355834bfd6c480775124f0da5b76b4343bbcdb0783845",
+      "bd98c252d9325d1b55d2189a4051f41c7877ab1ea840a2a8ca1aac11970b59ec"
+    ],
+    "manifest_sha256": {
+      "D1": "f6bb65f52471b687ca200d0cb14ec20a7bb0739990e66a2f97e41bda5c7689c6",
+      "D2": "5d54148863b7cb6167cae1d0d4c189fa23890b22eea84691ddd60dad451dffd3"
+    },
+    "summary_sha256": "d7514eece488efc687cb6cba0dcfe502a21473f7c1b133a9070d49251bd38fa7",
+    "serving_snapshot": null,
+    "notes": []
+  }
+}

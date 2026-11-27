@@ -1,0 +1,7 @@
+# Track A: focused directional pass on the 20-query pilot slice (3 T-Search slots, deadline 5400 s).
+# 1. pilot-d phase 1: D1 vs D2-deep, 3+1 agents (launched by hand; the queue waits for it).
+EXPERIMENT=pilot-d SLICE=pilot VARIANTS=D1,D2-deep BATCH=5 MAX_AGENTS=3 DEADLINE_S=5400 CONCURRENCY=1
+# 2. pilot-d phase 2: the controls on the same serving config; C reuses B's rollout as its first worker.
+EXPERIMENT=pilot-d SLICE=pilot VARIANTS=B,C,C-matched BATCH=5 MAX_AGENTS=3 DEADLINE_S=5400
+# 3. pilot-d4: D1 vs D2-deep with 4+1 agents (a new experiment: reuse_wave reads D1 from its own experiment).
+EXPERIMENT=pilot-d4 SLICE=pilot VARIANTS=D1,D2-deep BATCH=5 MAX_AGENTS=4 DEADLINE_S=5400 CONCURRENCY=1

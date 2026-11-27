@@ -1,0 +1,11 @@
+{
+  "local_manuscript_links_checked": 16,
+  "references": 17,
+  "result_table_rows_checked": 15,
+  "original_unchanged": true,
+  "tests": {
+    "passed": 206,
+    "skipped": 2
+  },
+  "new_model_runs": 0
+}

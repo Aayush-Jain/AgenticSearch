@@ -1,0 +1,17 @@
+Reproducing the numeric results
+
+For the included main results and confidence intervals, no model, repository, or GPU is needed. In this directory run:
+uv run --no-project --with numpy==2.5.5 python reproduce_scores.py
+
+This checks all 15 main-result rows and 24 paired metric contrasts against per_query_scores.csv, including all reported interval endpoints. Bootstrap uses 10,000 resamples, seed 20261127, sorted common query IDs. Source-level exports and all 40 aggregate evaluations are also included. IDs and scores contain no benchmark query or document text.
+
+Full historical audit
+
+The included audit.py is the original repository audit. To run it, place it at whitepaper/revision-2026-11-27/audit.py in AgenticSearch with the original baseline.json bookkeeping file, runs/track-b, prepared open data, and checkpoint copies. Those large/private artifacts are not included in this submission. See audit_environment.json for the recorded environment. Full audit command:
+uv run --no-project --with numpy==2.5.5 --with matplotlib==3.11.2 python whitepaper/revision-2026-11-27/audit.py
+
+The compact exports permit independent verification of aggregates and bootstrap intervals, not independent rescoring of ranked passages against qrels. No held-out or multi-seed result is asserted in this package.
+
+Dataset provenance and splits
+
+The datasets/ directory includes the original opentrain_manifest.json and opendev_manifest.json (source revisions, licenses, exclusion counts, corpus identity, and prepared-file hashes), plus opendev_slices.json with the exact dev500 and ckpt100 query IDs. These are metadata and identifiers, not the prepared questions, relevance files, or passage index. The source data/eval directories are local and gitignored; their contents are not implied to be available on GitHub.

@@ -1,0 +1,106 @@
+# SearchSwarm-30B-A3B in the peer-forking protocol: windowed document view (six-digit ids, snippet
+# windows, seen masking, ranged reads), fork/message/wait/list, and report_helpful_ids.
+description: SearchSwarm-30B-A3B peer team over the windowed document layer
+loop: generic
+endpoint:
+  model: SearchSwarm/SearchSwarm-30B-A3B
+doc_view: sid
+tool_format: openai               # llama-server parses <tool_call> blocks; the loop falls back to the text
+objective: recall@10
+prompts:
+  system: team/sid_system.md
+  fork_brief: team/sid_fork_brief.md
+  fresh_brief: team/sid_fresh_brief.md
+  inbox: team/inbox.md
+sampling:
+  temperature: 0.6
+  top_p: 0.95
+  presence_penalty: 1.1
+  max_tokens: 8192
+turns:
+  max_turns: 40
+  turns_remaining: "[{{remaining}} of {{max}} turns left]"
+  last_turn: "[This is your last turn: call {{report}} now with the ids of the helpful documents.]"
+  truncated_turn_ends: true
+report:
+  mode: tool
+  max_ids: 20
+  force_prompt: "[Your context window is full: call {{report}} now with the ids of the helpful documents.]"
+search:
+  default_limit: 10
+  max_limit: 30
+  snippet_size: 50
+  max_snippet_size: 400
+  read_max_chars: 10000
+context_limit_tokens: 65536
+tools:
+  search:
+    name: search
+    description: Keyword (BM25) search over the collection. Runs every query in the list.
+    parameters:
+      type: object
+      properties:
+        queries: {type: array, items: {type: string}, minItems: 1}
+        limit: {type: integer, description: Results per query (default 10).}
+        snippet_size: {type: integer, description: Snippet window in tokens (default 50).}
+      required: [queries]
+    args: {queries: queries, limit: limit, snippet_size: snippet_size}
+    examples: ['{"queries": ["1998 olympic swimmer gold medal", "youngest swimmer olympics"], "limit": 10}']
+  read:
+    name: read
+    description: Read documents by id, or a character range as id#start:end (at most 10,000 characters each).
+    parameters:
+      type: object
+      properties:
+        ids: {type: array, items: {type: string}, minItems: 1}
+      required: [ids]
+    args: {ids: ids}
+    examples: ['{"ids": ["048213", "771905#1200:4800"]}']
+  spawn:
+    name: fork
+    description: Start teammates that continue from your current context. Give each a name and the task it should cover.
+    parameters:
+      type: object
+      properties:
+        agents:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            properties:
+              name: {type: string}
+              task: {type: string}
+            required: [name, task]
+      required: [agents]
+    args: {list: agents, label: name, task: task}
+  message:
+    name: message
+    description: Send a note to teammates by name, or to "all". It arrives with their next tool result.
+    parameters:
+      type: object
+      properties:
+        to: {type: array, items: {type: string}}
+        text: {type: string}
+      required: [to, text]
+    args: {to: to, text: text}
+  wait:
+    name: wait
+    description: Pause until a teammate's note arrives.
+    parameters:
+      type: object
+      properties:
+        timeout_s: {type: number}
+    args: {timeout: timeout_s}
+  list:
+    name: list_agents
+    description: List the teammates with their status and task.
+    parameters: {type: object, properties: {}}
+  report:
+    name: report_helpful_ids
+    description: Finish by reporting the ids of the helpful documents, most useful first. An empty list means nothing useful was found.
+    parameters:
+      type: object
+      properties:
+        ids: {type: array, items: {type: string}}
+      required: [ids]
+    args: {ids: ids}

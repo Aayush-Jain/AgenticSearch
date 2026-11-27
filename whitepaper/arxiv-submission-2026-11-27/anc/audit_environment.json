@@ -1,0 +1,7 @@
+{
+  "python": "3.14.7 (main, Aug  7 2026, 02:15:30) [Clang 22.1.3 ]",
+  "numpy": "2.5.5",
+  "matplotlib": "3.11.2",
+  "bootstrap_seed": 20261127,
+  "bootstrap_resamples": 10000
+}

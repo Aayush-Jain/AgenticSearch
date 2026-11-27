@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-27",
+  "seed": 20261127,
+  "resamples": 10000,
+  "evaluations_checked": 40,
+  "evaluation_rows_checked": 4000,
+  "checkpoint_directories_rehashed": 65,
+  "dataset_files_rehashed": 8,
+  "original_unchanged": true,
+  "new_model_runs": 0,
+  "scope": "Aggregate verification from saved per-query scores; raw ranking replay unavailable in this checkout."
+}

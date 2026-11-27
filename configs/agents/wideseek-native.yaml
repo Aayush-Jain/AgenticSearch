@@ -1,0 +1,118 @@
+# WideSeek-R1-4B in its own protocol (RLinf/RLinf@1061a894, rlinf/agents/wideseek_r1: prompt.py,
+# tool_description.py, wideseek_r1.py; settings from examples/agent/wideseek_r1/config/base_eval.yaml).
+# The lead only delegates (create_sub_agents, at most 10 per call; it waits until all return) and
+# answers in plain text with \boxed{}; subagents search and access, then reply with a plain-text
+# summary. Hermes tool calls in the Qwen3 template, one <tool_response> per turn with the turn hint
+# inside it, thinking kept in the transcript. Differences from upstream: the web maps onto the local
+# corpus (doc ids as URLs, BM25 snippet windows), access returns the page's first 5,000 characters
+# rather than an LLM summary of them, a forced final turn replaces the failure at the turn or context
+# limit, and both prompts ask for cited URLs so the answer can be scored by retrieval recall.
+description: WideSeek-R1-4B, native lead-agent/subagent protocol over the local corpus
+loop: generic
+endpoint:
+  model: WideSeek-R1/WideSeek-R1-4b
+doc_view: native
+tool_format: hermes
+hermes_single_response: true
+root_tools: [spawn]
+prompts:
+  system: team/wideseek_planner.md
+  child_system: team/wideseek_worker.md
+  user: team/wideseek_task.md
+  fresh_brief: team/wideseek_subtask.md
+sampling:
+  temperature: 1.0
+  top_p: 1.0
+  max_tokens: 4096
+  stop: ["\n<tool_response>", "<tool_response>"]
+  extra: {top_k: 0, min_p: 0.0}
+turns:
+  max_turns: 10                   # max_planner_turns
+  child_max_turns: 20             # max_worker_turns
+  first_turn: "\n\nThis is your first turn to answer the question. You must finish your answer within {{max}} turns"
+  turns_remaining: "\n\nYour next answer will be on turn {{next}}. You MUST finish the entire answer by turn {{max}}."
+  notes_in_tool_response: true
+  truncated_turn_ends: false
+  nudge: "Continue: call a tool, or give your final answer."
+report:
+  mode: plain
+  max_ids: 20
+  # The lead never searches: after the ids its answer cites, the team ranking takes its subagents'
+  # cited, then opened, then seen documents. Subagents fall through to their own opened and seen ones.
+  pad: [child_cited, child_read, child_seen, read, seen]
+  force_prompt: >-
+    You have reached the turn limit. Do not create more sub-agents: give your final answer now, wrapped in
+    \boxed{}, followed by a line starting with "Sources:" that lists the URLs supporting it.
+  child_force_prompt: >-
+    You have reached the limit for this subtask. Do not call more tools: write your final summary now, citing
+    the URL behind each fact, and end with a line starting with "Sources:" that lists the supporting URLs.
+search:
+  format: wideseek
+  default_limit: 3                # tools.topk
+  max_limit: 9                    # "must be less than 10"
+  snippet_size: 100
+  max_snippet_size: 100
+  header: "# Search query:\n{{query}}\n# Result:\n"
+  joiner: "\n\n"
+  read_header: "# Access URL:\n{{id}}\n# Result:\n"
+  read_max_chars: 5000            # access_token
+  url_prefix: "https://corpus.local/doc/"  # trained on web URLs: it ignores bare ids and invents URLs to access
+context_limit_tokens: 32000       # runner.seq_length
+child_context_limit_tokens: 32000
+tools:
+  spawn:
+    name: create_sub_agents
+    description: Creates sub-agents that can perform specific tasks based on the input prompt. You can create multiple sub-agents concurrently within a single call, but you are limited to creating a maximum of ten sub-agents in any given call.
+    parameters:
+      type: object
+      properties:
+        sub_agents:
+          type: array
+          description: The sub-agents to create. Each sub-agent is created and executed in parallel; there is no order or sequence among them.
+          items:
+            type: object
+            properties:
+              prompt: {type: string, description: The specific details of the subtask that the sub-agent needs to complete.}
+            required: [prompt]
+      required: [sub_agents]
+    args: {list: sub_agents, task: prompt}
+    max_items: 10                 # max_workers_per_planner
+    result_template: "# Subtask {{index}}:\n{{task}}\n# Result:\n{{report}}"
+    failed_template: "# Subtask {{index}}:\n{{task}}\n# Result:\nThe current subagent exceeded its context window limit while executing this subtask, which caused the failure. Please retry."
+    result_joiner: "\n\n"
+  search:
+    name: search
+    description: This is a search tool. Enter search queries, and it will return a list of web pages along with their corresponding summary information. You may search multiple queries simultaneously in a single call, but you are limited to a maximum of five tool instances per call.
+    parameters:
+      type: object
+      properties:
+        queries:
+          type: array
+          description: The list of search queries. Each search tool is created and executed in parallel; there is no order or sequence among them.
+          items:
+            type: object
+            properties:
+              query: {type: string, description: question to be searched.}
+              count: {type: integer, description: "The number of results to return. Must be less than 10, and default is 3", default: 3}
+            required: [query]
+      required: [queries]
+    args: {queries: queries, query_item: query, limit_item: count}
+    max_items: 5                  # max_toolcall_per_worker
+  read:
+    name: access
+    description: This is a link-reading tool that opens webpages and retrieves information from them based on your intent. You may access multiple URLs simultaneously in a single call, but you are limited to a maximum of five tool instances per call.
+    parameters:
+      type: object
+      properties:
+        urls:
+          type: array
+          description: The list of URLs to access. Each access tool is created and executed in parallel; there is no order or sequence among them.
+          items:
+            type: object
+            properties:
+              url: {type: string, description: "Target link: should be a complete URL. Remember to only use the URLs provided by the search tool"}
+              info_to_extract: {type: string, description: The specific question or information to extract from this URL}
+            required: [url, info_to_extract]
+      required: [urls]
+    args: {ids: urls, id_item: url, goal_item: info_to_extract}
+    max_items: 5

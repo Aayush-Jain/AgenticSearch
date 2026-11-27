@@ -1,0 +1,72 @@
+# Hypotheses for the swarm paper. Each experiment design (research/experiments/<exp>.yaml) names the
+# hypotheses it tests; records and the index link back here. Metrics are on the evaluation slice named
+# by the experiment; on 20 queries, differences under 0.1 Recall@10 are read as ties.
+main:
+  id: H0
+  statement: >-
+    Complex multi-constraint queries need more search paths and evidence than one agent's context and budget
+    hold. A swarm (divided focus, a reader that checks evidence and sends follow-ups, later peers that fork and
+    message) finds more gold evidence than one agent, and more than the same number of independent agents, at
+    comparable compute.
+  metric: Recall@10 (primary), nDCG@10, R@10 per 1M tokens
+hypotheses:
+  - id: H1
+    statement: Decomposition beats independent sampling.
+    test: D1 vs C-matched (same agents per query) and D1 vs C.
+    metric: Recall@10, nDCG@10
+    prediction: D1 > C-matched by at least 0.1 R@10 on 20 queries.
+    refuted_if: D1 <= C-matched, or the gap is under 0.1 on 20 queries and does not grow on the held-out set.
+    status: >-
+      Not supported on the pilot (Track A, 2026-11-22). D1 vs C-matched at equal agents: +0.018 Recall@10 at 3 agents
+      ([-0.083, +0.113], 6/2) and +0.046 at 4 agents ([-0.037, +0.155], 5/3). Both are ties under the 0.1 rule, but
+      both point the same way. Not yet tested on more dev queries.
+    track_b_test: >-
+      R2a (trained swarm) vs the width control (TB-width: 4 independent base agents on the raw question, RRF) and its
+      equal-agent version (first k of the 4, k = R2a's agents on that query), R3 on 500 open dev questions (track-b-r3).
+    track_b_prediction: R2a > width control by at least 0.03 Recall@10 with a CI excluding zero.
+  - id: H2
+    statement: >-
+      A central coordinator with deep evidence reading and one follow-up agent (D2-deep) beats one agent (B) and
+      independent agents (C, C-matched).
+    test: D2-deep vs B, C, C-matched and D1 on the same queries and serving config (pilot-d); width in pilot-d4.
+    metric: Recall@10, nDCG@10, R@10 per 1M tokens
+    prediction: D2-deep > B, C and C-matched by at least 0.1 R@10 on 20 queries.
+    refuted_if: D2-deep ties or loses to C or C-matched.
+    status: >-
+      Holds against B only; by the refuted_if rule it fails on the pilot (Track A, 2026-11-22).
+      - vs B: Recall@10 +0.126 at 3+1 ([+0.022, +0.259]) and +0.152 at 4+1 ([+0.037, +0.292]).
+      - vs C and C-matched: Recall@10 +0.039 at 3+1; at 4+1, +0.065 vs C3 and +0.050 vs the C4 control (4 agents). All are ties under the rule.
+      - nDCG@10: +0.067 vs C4 (CI includes zero). The +0.106 vs C3 was partly an agent-count effect.
+      - Deep reading vs D1 mostly reorders: nDCG@10 +0.039 at 3+1 and +0.025 at 4+1, with Recall@10 changing on 2-3 queries.
+      - Width (4+1 vs 3+1) is a tie.
+      - Open: more dev queries to resolve the consistent 0.02-0.05 Recall@10 lead; an exact C5 needs a new experiment.
+  - id: H3
+    statement: Messaging adds unique relevant evidence.
+    test: E-D1 (next-turn delivery) vs D1.
+    metric: Recall@10, unique relevant documents found via messages
+    prediction: E-D1 > D1, with relevant documents that only messages surfaced.
+    refuted_if: E-D1 <= D1 and messages add no unique relevant documents.
+    track_b_test: >-
+      R2a (swarm RL with message and wait) vs R2b (the same swarm RL without them, forked from R2a's warm start) at
+      matched GPU hours, R3 on 500 open dev questions; plus relevant documents found only through a message (RL logs).
+    track_b_prediction: R2a > R2b by at least 0.03 Recall@10 with a CI excluding zero, the gap larger at the last matched checkpoint than at the midpoint.
+  - id: H4
+    statement: Self-organised spawning needs training; prompt-only models do not spawn.
+    test: F, F-tree, F-ss, F-ss-tree with T-Search, SearchSwarm and Qwen3-4B (smoke runs), ws-pilot.
+    metric: spawns per query, team Recall@10
+    prediction: No untrained model spawns peers on its own.
+    refuted_if: An untrained model spawns useful peers without being forced.
+    status: >-
+      Supported by smoke runs and ws-pilot: no untrained model spawned peers on its own. One F-ss-tree run spawned
+      2 children; WideSeek-R1-4B scored 0.041 Recall@10 on 11/20.
+  - id: H5
+    statement: >-
+      With the same model size, agent cap and RL budget, a decentralised swarm trained with a shared team reward
+      beats a central coordinator trained the same way, and the gap widens with training.
+    test: >-
+      Track B: R2a swarm RL vs R2c central-coordinator RL (3+1, all Qwen3-4B), each with its own warm start, at matched
+      GPU hours; R3 on 500 open dev questions (track-b-r3), checkpoint curves on ckpt100 (track-b-r2a, track-b-r2c).
+    metric: team Recall@10 (nDCG@10 logged), forks and messages per episode
+    prediction: R2a > R2c by 0.03-0.05 R@10 with a CI excluding zero, gap growing across checkpoints.
+    refuted_if: R2a <= R2c at matched hours, or the gap shrinks with training.
+    status: Not tested. Track B implementation approved Mon 23 Nov 2026; no GPU run launched yet.

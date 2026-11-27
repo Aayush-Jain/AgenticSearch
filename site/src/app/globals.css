@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+:root {
+  --bg-void: #000000;
+  --fg-primary: #f5f5f7;
+  --fg-muted: #86868b;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-void);
+  color: var(--fg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+/* Hide Lenis helper class scrollbars cleanly while keeping native accessibility */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}

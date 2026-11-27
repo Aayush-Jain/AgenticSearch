@@ -1,0 +1,754 @@
+{
+  "schema_version": "experiment_record.v1",
+  "id": "track-b-bcp-pilot-16k",
+  "kind": "eval",
+  "status": "done",
+  "updated_at": "2026-11-25T13:58:43+00:00",
+  "dataset": {
+    "name": "bcp",
+    "slice": "pilot",
+    "n": 20,
+    "ids_sha256": "8ae97353783255d8254110466f608b035f9d6b3212939a887ed54451949696dd",
+    "train_allowed": false
+  },
+  "design": {
+    "title": "Track B -> BrowseComp-Plus transfer check: tb-r2a@80 swarm on the 20-query Track A pilot slice",
+    "hypotheses": [
+      "H4",
+      "H5"
+    ],
+    "rationale": "Out-of-distribution transfer check requested after R2a reached its peak on open Wikipedia multi-hop QA at step 80 (tb-r2a@80: 0.5617 Recall@10 / 0.4799 nDCG@10 on ckpt100). Evaluates the trained Qwen3-4B rank-32 LoRA swarm (tb-r2a@80) zero-shot on the exact 20 BrowseComp-Plus pilot queries used in Track A (pilot-d, pilot-d4, ws-pilot), under both the frozen 5-turn/8k Track B passage profile (qwen4b-tb) and a 15-turn/16k full-document BCP profile (qwen4b-tb-bcp), and compares directly against the recorded Track A rows without re-running T-Search.",
+    "constraints": [
+      "BrowseComp-Plus is evaluation-only; decrypted queries and documents stay out of git and out of Google Drive.",
+      "Explicit user approval granted (2026-11-25 18:54 IST) to evaluate bcp pilot (20 queries) on the ephemeral Colab A100-80GB VM; Drive sync stays off and data/bcp + data/eval/bcp are wiped from the VM SSD after scoring.",
+      "Records hold query IDs and numbers only."
+    ],
+    "deviations": [
+      "User explicitly approved running the 20-query bcp pilot evaluation on the Google Colab A100-80GB VM (overriding the default no-BCP-on-Colab rule in AGENTS.md), with Google Drive sync disabled and ephemeral BCP files wiped immediately after scoring."
+    ],
+    "phases": [],
+    "comparisons": [
+      "track-b-bcp-pilot-16k:TB-swarm vs track-b-bcp-pilot-5t:TB-swarm",
+      "TB-swarm vs bcp-dev:A",
+      "TB-swarm vs ws-pilot:F-ws-tree",
+      "TB-swarm vs pilot-d:B",
+      "TB-swarm vs pilot-d4:C",
+      "TB-swarm vs pilot-d4:D1",
+      "TB-swarm vs pilot-d4:D2-deep"
+    ],
+    "legacy": false,
+    "status": null,
+    "verdict": "Swarm coordination mechanics transfer zero-shot to BrowseComp-Plus, but 4B Wikipedia passage RL does not transfer deep web retrieval quality. Under the as-trained 5-turn/8k profile (track-b-bcp-pilot-5t), tb-r2a@80 completes 20/20 queries cleanly with 3.25 agents, 2.25 forks and 0.80 messages per query (66.7k tokens), scoring 0.042 Recall@10 / 0.029 nDCG@10: above raw BM25 A (0.006) and tied with WideSeek-R1-4B (0.041 on 11/20), but far below 1x T-Search B (0.406 at 529k tokens) and 4+1 D2-deep (0.557 at 2.42M tokens). Lifting the cap to 15 turns and 16k context without retraining (track-b-bcp-pilot-16k) doubles search calls (16.25 vs 9.15) and tokens (144.0k) without improving trajectory recall (0.080 vs 0.082), dropping Recall@10 to 0.017.",
+    "findings": [
+      "As-trained 5-turn/8k swarm (track-b-bcp-pilot-5t, 20/20 ok, 0 invalid IDs): Recall@10 0.042 [0.015, 0.075], nDCG@10 0.029 [0.011, 0.050], Gold Recall@10 0.050, Trajectory Recall 0.082, 6/20 non-zero queries (qids 464, 587, 814, 898, 971, 1217; on qid 898 it reaches 0.200 where both B and D2-deep score 0.000).",
+      "Self-organised swarm behaviour transferred out-of-distribution: tb-r2a@80 spawned 4 agents on 15/20 queries (mean 3.25 agents, 2.25 forks, 0.80 messages sent at 88.9% delivery, 66.7k tokens/query, 28s median latency), whereas on long BCP web pages 40/65 agents (61.5%) hit the 8,192-token context limit early.",
+      "15-turn/16k BCP profile without retraining (track-b-bcp-pilot-16k, 20/20 ok, 0 invalid IDs): Recall@10 0.017 [0.000, 0.044], nDCG@10 0.021 [0.000, 0.055], Trajectory Recall 0.080, 2/20 non-zero queries (qids 464, 1095). Context-limit terminations fell from 61.5% to 25.0% (14/56 agents) and searches rose from 9.15 to 16.25 per query (144.0k tokens), but trajectory recall stayed flat at ~0.08 and extra uncalibrated turns diluted final reports (16k vs 5t: -0.026 Recall@10 [-0.063, +0.008], 2 wins / 5 losses).",
+      "Against Track A on the identical 20 pilot queries: tb-r2a@80 (5t, 0.042) beats BM25 A (0.006, 6 wins / 1 loss) and matches WideSeek-R1-4B F-ws-tree (0.041 on 11/20 queries at 62.9k tokens), confirming both 4B RL subagent models hit the same ~0.04 ceiling on BCP.",
+      "Against 35B MoE T-Search rows (pilot-d / pilot-d4): 5t trails 1x T-Search B by -0.363 Recall@10 ([-0.543, -0.189], 1 win / 11 losses; 66.7k vs 528.7k tokens), C4 by -0.465 (1/14; vs 2.30M tokens), D1 by -0.502 (1/14; vs 1.97M tokens), and D2-deep by -0.515 (1/15; vs 2.42M tokens). The bottleneck is candidate discovery: non-thinking Qwen3-4B uncovers gold BCP documents in only 8.2% of team trajectories vs 43.0% for 1x T-Search and 69.1% for C4."
+    ],
+    "experiments": [
+      "track-b-bcp-pilot*"
+    ],
+    "arm": null,
+    "setup": {
+      "slice": "bcp:pilot (20 queries, sha 8ae97353, same slice as pilot-d and pilot-d4)",
+      "policy": "Qwen/Qwen3-4B-Instruct-2507 + tb-r2a@80 LoRA (vLLM on NVIDIA A100-SXM4-80GB, temperature 0.7)",
+      "max_agents": 4,
+      "variants": [
+        "track-b-bcp-pilot-5t: TB-swarm (qwen4b-tb, 5 turns, 8k context, 2k-char reads)",
+        "track-b-bcp-pilot-16k: TB-swarm (qwen4b-tb-bcp, 15 turns, 16k context, 10k-char range reads)"
+      ]
+    },
+    "decision_rule": "Diagnostic transfer check on 20 queries (95% CIs about +-0.10): check whether Wikipedia RL training (tb-r2a@80) preserves self-organised forking and messaging on full web documents (unlike ws-pilot's 0.041) and how close a 4B parameter swarm comes to 32B/T-Search single and multi-agent rows (B 0.406, C4 0.508, D2-deep 0.557)."
+  },
+  "design_missing": false,
+  "legacy": false,
+  "setup": [
+    {
+      "variant": "TB-swarm",
+      "description": "R2a's architecture; one root that forks teammates (forked context) and messages them, cap 4 agents",
+      "kind": "team",
+      "created_at": "2026-11-25T13:55:03.515307+00:00",
+      "config": {
+        "variant": "TB-swarm",
+        "corpus_id": "bcp-v1",
+        "profile": "reference",
+        "max_agents": 4,
+        "matched_agents": null,
+        "deadline_s": null,
+        "rrf_k": 60,
+        "fused_k": 10,
+        "max_attempts": 3,
+        "dedup_jaccard": 0.8,
+        "assess_evidence_docs": 5,
+        "assess_evidence_chars": 1200,
+        "team": {
+          "start": "root",
+          "agent_profile": "qwen4b-tb-bcp",
+          "n_agents": null,
+          "collab": {
+            "enabled": true,
+            "delivery": "tool_result",
+            "sources": "model",
+            "share_on": [
+              "save",
+              "finalize"
+            ],
+            "max_message_chars": 1500,
+            "max_batch": 4,
+            "share_top_n": 5
+          },
+          "spawn": {
+            "enabled": true,
+            "style": "peer",
+            "context": "forked",
+            "max_agents": 4,
+            "max_depth": 2,
+            "max_children": 3,
+            "focus_dedup_jaccard": 0.8,
+            "min_turns_before_spawn": 0,
+            "min_deadline_left_s": 60.0,
+            "agent_no_progress_turns": 0,
+            "team_no_progress_turns": 0,
+            "agent_max_turns": 0,
+            "wait_timeout_s": 120.0,
+            "team_max_model_calls": 0,
+            "team_max_tokens": 0
+          },
+          "schedule": {
+            "mode": "free",
+            "max_turn_lead": 1,
+            "max_lead_s": 2.0,
+            "latency": {
+              "prefill_tok_s": 1000.0,
+              "decode_tok_s": 30.0,
+              "search_ms": 150.0
+            }
+          },
+          "fusion": "all"
+        },
+        "overrides": {
+          "agent_profile": "qwen4b-tb-bcp"
+        }
+      },
+      "served_model": null,
+      "coordinator": null,
+      "harness": {
+        "commit": "997a0ba1685d24ad840e3e2542b59952ff3fb362",
+        "profile": "reference",
+        "profile_hash": "f41d5032fcf446584dabd506de3d59b9b80e4ba7f0ac196bdb69e6b79c7823eb",
+        "config": {
+          "model": "t-tech/T-Search",
+          "temperature": 0.7,
+          "top_p": 1.0,
+          "max_tokens_per_turn": 16384,
+          "max_rounds": 5,
+          "budget_tokens": 32768,
+          "max_results": 10,
+          "hard_lock_ratio": 0.75,
+          "min_searches_before_save": 5,
+          "min_saved_per_save_call": 1,
+          "saved_soft_cap": 15,
+          "min_reason_len": 20,
+          "min_round_summary_len": 50,
+          "min_next_goal_len": 30,
+          "finalize_unresolved_reject_ratio": 0.5,
+          "finalize_short_ranking_threshold": 3,
+          "degenerate_zero_new_threshold": 5,
+          "free_text_guard_limit": 2,
+          "locked_search_streak_limit": 2,
+          "max_turns_per_round": 60,
+          "llm_timeout_s": 600.0
+        }
+      },
+      "serving": {
+        "llama_build": null,
+        "slots": 128,
+        "chat_template_sha256": null,
+        "agent_profile": {
+          "hash": "aac0ecced2dbf9746a03ff86b86c9b204ae39165d7367e722e0c2f372a65f03b",
+          "loop": "generic",
+          "model": "tb-r2a@80",
+          "base_url": "http://127.0.0.1:8300/v1",
+          "harness_profile": null,
+          "doc_view": "sid",
+          "tool_format": "openai",
+          "prompt_sha256": {
+            "team/sid_system.md": "eee7c13c5cf47eb372cd54a8f57564bb76afb753f84a8f9bbde2716a28103e36",
+            "team/sid_fork_brief.md": "6093e36f51020a034144ff4a9ff52526035c47d62288fa72cb578308822dfcdf",
+            "team/sid_fresh_brief.md": "dd8cfd32208e37fda7a40aa37d706758268c951983d2adf96fe6773750fb4a8e",
+            "team/inbox.md": "4629c567c6a1d6c88b294621f53a292d54a0ed57b2874eb785a105f20d5f3394"
+          }
+        },
+        "team_relay": false
+      },
+      "retrieval": {
+        "backend": "pyserini-bm25",
+        "corpus_id": "bcp-v1",
+        "doc_count": 100195,
+        "snippet_max_tokens": 512,
+        "index_fingerprint": "9f25f64387e6ec6a107c8dcd843c5d0fe1a03804499979cdd0e2209ba80db4c0"
+      },
+      "hardware": {
+        "machine": "x86_64",
+        "os": "Linux-6.6.159+-x86_64-with-glibc2.39",
+        "cpu": "",
+        "memory_bytes": 0
+      }
+    }
+  ],
+  "results": [
+    {
+      "variant": "TB-swarm",
+      "n_queries": 20,
+      "n_present": 20,
+      "complete": true,
+      "recall10": 0.016666666666666666,
+      "recall10_ci": [
+        0.0,
+        0.04444444444444444
+      ],
+      "ndcg10": 0.020705861792377045,
+      "ndcg10_ci": [
+        0.0,
+        0.05470272384862368
+      ],
+      "recall20": null,
+      "gold_recall10": 0.00625,
+      "trajectory_recall": 0.07964285714285714,
+      "cost": {
+        "elapsed_ms_p50": 41527.1018743515,
+        "elapsed_ms_p95": 61275.420355796814,
+        "mean_n_agents": 2.8,
+        "mean_model_calls": 18.4,
+        "mean_search_calls": 16.25,
+        "mean_prompt_tokens": 142874.1,
+        "mean_completion_tokens": 1150.3,
+        "mean_coordinator_tokens": 0,
+        "prefix_cache_rate": 0.0,
+        "recall@10_per_1m_tokens": 0.11572113243774435
+      },
+      "reliability": {
+        "status": {
+          "ok": 20
+        },
+        "invalid_ids": 0,
+        "finalized_rate": 1.0,
+        "plan_fallback_rate": 0.0,
+        "followup_rate": 0.0,
+        "agent_count_hist": {
+          "1": 8,
+          "4": 12
+        },
+        "termination_hist": {
+          "reported": 42,
+          "context_limit+forced_report": 14
+        }
+      },
+      "team": {
+        "mean_messages_sent": 0.6,
+        "mean_delivered_rate": 0.98,
+        "mean_uptake_rate": 0.5916666666666667,
+        "mean_useful_messages": 0,
+        "mean_spawns": 1.8,
+        "mean_spawn_refusals": 0.75,
+        "mean_child_unique_top10": 2.85,
+        "admission_violations": 0
+      },
+      "deep_reading": null
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "track-b-bcp-pilot-16k:TB-swarm",
+      "b": "track-b-bcp-pilot-5t:TB-swarm",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.016666666666666666,
+      "mean_b": 0.04242063492063492,
+      "diff": -0.025753968253968258,
+      "ci_low": -0.0626190476190476,
+      "ci_high": 0.007584325396825323,
+      "wins": 2,
+      "losses": 5
+    },
+    {
+      "a": "track-b-bcp-pilot-16k:TB-swarm",
+      "b": "track-b-bcp-pilot-5t:TB-swarm",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.020705861792377045,
+      "mean_b": 0.028988415271500135,
+      "diff": -0.008282553479123083,
+      "ci_low": -0.038504981233175466,
+      "ci_high": 0.024223065404819732,
+      "wins": 2,
+      "losses": 5
+    },
+    {
+      "a": "TB-swarm",
+      "b": "bcp-dev:A",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.016666666666666666,
+      "mean_b": 0.005555555555555555,
+      "diff": 0.01111111111111111,
+      "ci_low": 0.0,
+      "ci_high": 0.03333333333333333,
+      "wins": 1,
+      "losses": 0
+    },
+    {
+      "a": "TB-swarm",
+      "b": "bcp-dev:A",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.020705861792377045,
+      "mean_b": 0.01175227747072427,
+      "diff": 0.008953584321652776,
+      "ci_low": -0.013012247826650442,
+      "ci_high": 0.03987300079160877,
+      "wins": 1,
+      "losses": 1
+    },
+    {
+      "a": "TB-swarm",
+      "b": "ws-pilot:F-ws-tree",
+      "metric": "recall@10",
+      "n": 11,
+      "mean_a": 0.0,
+      "mean_b": 0.04126984126984127,
+      "diff": -0.04126984126984127,
+      "ci_low": -0.08744588744588744,
+      "ci_high": 0.0,
+      "wins": 0,
+      "losses": 3
+    },
+    {
+      "a": "TB-swarm",
+      "b": "ws-pilot:F-ws-tree",
+      "metric": "ndcg@10",
+      "n": 11,
+      "mean_a": 0.0,
+      "mean_b": 0.05321548738124846,
+      "diff": -0.05321548738124846,
+      "ci_low": -0.1233309837358604,
+      "ci_high": 0.0,
+      "wins": 0,
+      "losses": 3
+    },
+    {
+      "a": "TB-swarm",
+      "b": "pilot-d:B",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.016666666666666666,
+      "mean_b": 0.40591269841269834,
+      "diff": -0.3892460317460317,
+      "ci_low": -0.5618283730158731,
+      "ci_high": -0.21619047619047618,
+      "wins": 0,
+      "losses": 11
+    },
+    {
+      "a": "TB-swarm",
+      "b": "pilot-d:B",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.020705861792377045,
+      "mean_b": 0.4254940487679411,
+      "diff": -0.404788186975564,
+      "ci_low": -0.5860728378884841,
+      "ci_high": -0.22405120145674345,
+      "wins": 0,
+      "losses": 11
+    },
+    {
+      "a": "TB-swarm",
+      "b": "pilot-d4:C",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.016666666666666666,
+      "mean_b": 0.5079166666666668,
+      "diff": -0.49124999999999996,
+      "ci_low": -0.6607182539682539,
+      "ci_high": -0.313998015873016,
+      "wins": 0,
+      "losses": 14
+    },
+    {
+      "a": "TB-swarm",
+      "b": "pilot-d4:C",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.020705861792377045,
+      "mean_b": 0.4907380268292359,
+      "diff": -0.4700321650368588,
+      "ci_low": -0.6369232405936103,
+      "ci_high": -0.3006773715822346,
+      "wins": 0,
+      "losses": 14
+    },
+    {
+      "a": "TB-swarm",
+      "b": "pilot-d4:D1",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.016666666666666666,
+      "mean_b": 0.5440476190476191,
+      "diff": -0.5273809523809525,
+      "ci_low": -0.7035763888888888,
+      "ci_high": -0.3450793650793651,
+      "wins": 0,
+      "losses": 14
+    },
+    {
+      "a": "TB-swarm",
+      "b": "pilot-d4:D1",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.020705861792377045,
+      "mean_b": 0.532579756575568,
+      "diff": -0.5118738947831909,
+      "ci_low": -0.6819307010012768,
+      "ci_high": -0.3387463137538557,
+      "wins": 0,
+      "losses": 14
+    },
+    {
+      "a": "TB-swarm",
+      "b": "pilot-d4:D2-deep",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.016666666666666666,
+      "mean_b": 0.5574404761904762,
+      "diff": -0.5407738095238096,
+      "ci_low": -0.7163308531746032,
+      "ci_high": -0.35876785714285714,
+      "wins": 0,
+      "losses": 15
+    },
+    {
+      "a": "TB-swarm",
+      "b": "pilot-d4:D2-deep",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.020705861792377045,
+      "mean_b": 0.5575115205983454,
+      "diff": -0.5368056588059684,
+      "ci_low": -0.7118064251847468,
+      "ci_high": -0.3580742367751295,
+      "wins": 0,
+      "losses": 15
+    }
+  ],
+  "per_query": [
+    {
+      "qid": "1246",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 48.0,
+      "tokens": 147751,
+      "termination": {
+        "reported": 2,
+        "context_limit+forced_report": 2
+      }
+    },
+    {
+      "qid": "763",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 49.3,
+      "tokens": 107422,
+      "termination": {
+        "reported": 4
+      }
+    },
+    {
+      "qid": "1115",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 61.3,
+      "tokens": 250280,
+      "termination": {
+        "context_limit+forced_report": 3,
+        "reported": 1
+      }
+    },
+    {
+      "qid": "814",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 60.5,
+      "tokens": 311233,
+      "termination": {
+        "context_limit+forced_report": 2,
+        "reported": 2
+      }
+    },
+    {
+      "qid": "1128",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 14.4,
+      "tokens": 42971,
+      "termination": {
+        "reported": 1
+      }
+    },
+    {
+      "qid": "1217",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 55.6,
+      "tokens": 213400,
+      "termination": {
+        "reported": 3,
+        "context_limit+forced_report": 1
+      }
+    },
+    {
+      "qid": "976",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 42.4,
+      "tokens": 174207,
+      "termination": {
+        "reported": 4
+      }
+    },
+    {
+      "qid": "356",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 22.7,
+      "tokens": 25828,
+      "termination": {
+        "reported": 1
+      }
+    },
+    {
+      "qid": "39",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 37.4,
+      "tokens": 73593,
+      "termination": {
+        "reported": 1
+      }
+    },
+    {
+      "qid": "421",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 24.0,
+      "tokens": 67418,
+      "termination": {
+        "reported": 1
+      }
+    },
+    {
+      "qid": "898",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 45.1,
+      "tokens": 284531,
+      "termination": {
+        "reported": 4
+      }
+    },
+    {
+      "qid": "1095",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.1111111111111111,
+      "ndcg10": 0.14829723057014912,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 40.2,
+      "tokens": 200914,
+      "termination": {
+        "reported": 3,
+        "context_limit+forced_report": 1
+      }
+    },
+    {
+      "qid": "714",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 40.6,
+      "tokens": 63722,
+      "termination": {
+        "reported": 1
+      }
+    },
+    {
+      "qid": "587",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 48.8,
+      "tokens": 201008,
+      "termination": {
+        "reported": 4
+      }
+    },
+    {
+      "qid": "90",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 26.8,
+      "tokens": 99186,
+      "termination": {
+        "reported": 4
+      }
+    },
+    {
+      "qid": "464",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.2222222222222222,
+      "ndcg10": 0.2658200052773918,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 9.7,
+      "tokens": 18621,
+      "termination": {
+        "reported": 1
+      }
+    },
+    {
+      "qid": "971",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 37.4,
+      "tokens": 156507,
+      "termination": {
+        "reported": 3,
+        "context_limit+forced_report": 1
+      }
+    },
+    {
+      "qid": "85",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": false,
+      "elapsed_s": 61.5,
+      "tokens": 301578,
+      "termination": {
+        "reported": 1,
+        "context_limit+forced_report": 3
+      }
+    },
+    {
+      "qid": "1073",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 56.9,
+      "tokens": 109372,
+      "termination": {
+        "context_limit+forced_report": 1
+      }
+    },
+    {
+      "qid": "1053",
+      "variant": "TB-swarm",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 26.1,
+      "tokens": 30946,
+      "termination": {
+        "reported": 1
+      }
+    }
+  ],
+  "operations": {
+    "launcher": null,
+    "first_finished": "2026-11-25T13:55:51+00:00",
+    "last_finished": "2026-11-25T13:58:41+00:00",
+    "wall_hours": 0.05,
+    "query_hours": 0.22,
+    "log_counts": {}
+  },
+  "provenance": {
+    "generated_at": "2026-11-25T13:58:43+00:00",
+    "code_sha256": [
+      "0a0d2b266a5fa1f04c0626a9303fb0b89f946c7745154f7bb1b1e5eb2d812ddf"
+    ],
+    "manifest_sha256": {
+      "TB-swarm": "7ca3045e863b2a570ae0c8627e1536d683ef393def275e58a4e07ff4453a0484"
+    },
+    "summary_sha256": "ff8864a0f38a18b87b5eca9fc0832d535bc72355ede86d529843164182bd458b",
+    "serving_snapshot": null,
+    "notes": []
+  }
+}

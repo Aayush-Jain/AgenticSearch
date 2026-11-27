@@ -1,0 +1,2592 @@
+{
+  "schema_version": "experiment_record.v1",
+  "id": "pilot-d",
+  "kind": "eval",
+  "status": "done",
+  "updated_at": "2026-11-22T15:32:41+00:00",
+  "dataset": {
+    "name": "bcp",
+    "slice": "pilot",
+    "n": 20,
+    "ids_sha256": "8ae97353783255d8254110466f608b035f9d6b3212939a887ed54451949696dd",
+    "train_allowed": false
+  },
+  "design": {
+    "title": "D2-deep vs D1 (3+1 agents), with B, C and C-matched on the same serving config",
+    "hypotheses": [
+      "H1",
+      "H2"
+    ],
+    "rationale": "Directional test of the central-coordinator design before spending on more runs. D2-deep keeps D1's decomposition (Qwen3-4B plans up to 3 foci, one T-Search agent each, RRF), then the coordinator splits the question into clues, reads the top 5 fused documents in 1,000-word chunks, and launches at most one follow-up agent. Phase 2 runs the controls (one agent B; three independent agents C; C cut to D1's agent count, C-matched) on the same queries, serving config and deadline, so every comparison is paired and fair.",
+    "constraints": [
+      "BrowseComp-Plus is evaluation-only; decrypted queries stay out of git and out of any tuning prompts.",
+      "B/C/D harness unchanged (t-search-harness@997a0ba); variants from configs/variants.yaml.",
+      "Records hold query IDs and numbers only."
+    ],
+    "deviations": [
+      "Deadline 5400 s and 3 slots; bcp-dev used 1800 s and 1 slot.",
+      "D2-deep reuses D1's first wave on the same query, so it uses up to 4 agents against C's 3 (unequal compute).",
+      "serving.json was captured on 2026-11-22 at 09:03 from the llama-server processes that served both phases (started 2026-11-21 14:26)."
+    ],
+    "phases": [
+      {
+        "name": "phase 1: D1 vs D2-deep",
+        "variants": [
+          "D1",
+          "D2-deep"
+        ],
+        "launch": "EXPERIMENT=pilot-d SLICE=pilot VARIANTS=D1,D2-deep BATCH=5 MAX_AGENTS=3 DEADLINE_S=5400 CONCURRENCY=1 make bench-start",
+        "started": "2026-11-21 15:51 IST",
+        "finished": "2026-11-21 21:03 IST"
+      },
+      {
+        "name": "phase 2: controls",
+        "variants": [
+          "B",
+          "C",
+          "C-matched"
+        ],
+        "launch": "queued by ops/stage1_queue.sh (ops/queues/track-a.queue) - EXPERIMENT=pilot-d SLICE=pilot VARIANTS=B,C,C-matched BATCH=5 MAX_AGENTS=3 DEADLINE_S=5400",
+        "started": "2026-11-21 21:03 IST",
+        "finished": "2026-11-22 01:56 IST"
+      }
+    ],
+    "comparisons": [
+      "D2-deep vs D1",
+      "D2-deep vs B",
+      "D2-deep vs C",
+      "D2-deep vs C-matched",
+      "D1 vs C-matched",
+      "D1 vs C",
+      "C vs B",
+      "B vs bcp-dev:B",
+      "D2-deep vs bcp-dev:B"
+    ],
+    "legacy": false,
+    "status": null,
+    "verdict": "Several agents beat one, but coordination does not yet beat independent agents. D2-deep beats B by 0.126 Recall@10 (95% CI [+0.022, +0.259], 8 wins / 1 loss). D2-deep vs C and C-matched (+0.039) and D1 vs C-matched (+0.018) are ties under the decision rule. So H2 is a yes against one agent only, and H1 is not supported at 3 agents on 20 queries. On both metrics the order is B < C <= D1 < D2-deep, but the steps from C upward are within noise.",
+    "findings": [
+      "Recall@10 / nDCG@10 (20/20 each, no failures): B 0.406 / 0.425, C 0.493 / 0.452, C-matched 0.493 / 0.434, D1 0.511 / 0.470, D2-deep 0.532 / 0.509. Queries with zero recall: B 9, C 8, D1 6, D2-deep 6.",
+      "D2-deep vs D1 (phase 1) is a tie: Recall@10 +0.022 ([-0.008, +0.069], 2/1); nDCG@10 +0.039 ([-0.001, +0.092], 6/2). Per query, the follow-up changed Recall@10 on 3 queries (2 up, 1 down) and only reordered gold already in the top 10 on 5 more. Deep reading mostly improves ranking, not coverage.",
+      "nDCG@10 gaps are larger than the Recall@10 gaps: D2-deep vs C-matched +0.074 ([-0.035, +0.191], 10/3), vs C +0.057 (9/4), vs B +0.083 (9/4).",
+      "C vs B: +0.087 Recall@10 ([-0.008, +0.210], 6/2), borderline. C-matched equals C on Recall@10 because D1 used 3 agents on 19 of 20 queries; it drops one agent on one query only.",
+      "Cost per query: B 1 agent / 0.53M tokens, C 3 / 1.70M, D1 2.95 / 1.67M, D2-deep 3.85 / 2.12M. Recall@10 per 1M tokens: B 0.77, C 0.29, D1 0.31, D2-deep 0.25. D2-deep adds about 324 s per query to D1's 904 s; it launched a follow-up on 18/20 queries and read 7.4 clues, 18.7 chunks and 5 documents per query (5% of clues unsupported, no read failures).",
+      "Run-to-run noise: this B rerun scores 0.062 below bcp-dev's B on the same queries ([-0.227, +0.096], 5/6; bcp-dev used 1 slot and an 1800 s deadline). Single-run gaps under about 0.06 are not meaningful here.",
+      "Next: pilot-d4 tests width (4+1). Equal-agent controls (C4, C5) and more dev queries are needed before any claim that coordination beats independent agents."
+    ],
+    "setup": {
+      "slice": "pilot (20 queries; identical to bcp-dev dev:20, sha 8ae97353)",
+      "search_agents": "T-Search Q5_K_M (35B MoE, about 3B active), 3 slots x 65,536 context, MTP on, KV f16",
+      "coordinator": "Qwen3-4B-Instruct-2507 Q8_0, temperature 0, seed 0",
+      "retrieval": "BM25 (pyserini) over BCP, 100,195 docs, 512-token snippets",
+      "deadline_s": 5400,
+      "max_agents": 3,
+      "batch": 5
+    },
+    "decision_rule": "Gaps under 0.1 Recall@10 on 20 queries are ties. H2 is a directional yes if D2-deep beats B, C and C-matched by at least 0.1; H1 if D1 beats C-matched by at least 0.1. Report tokens and R@10 per 1M tokens alongside, since D2-deep uses up to 4 agents."
+  },
+  "design_missing": false,
+  "legacy": false,
+  "setup": [
+    {
+      "variant": "B",
+      "description": "one T-Search agent on the raw question",
+      "kind": "single",
+      "created_at": "2026-11-21T15:33:58.389175+00:00",
+      "config": {
+        "variant": "B",
+        "corpus_id": "bcp-v1",
+        "profile": "reference",
+        "max_agents": 3,
+        "matched_agents": null,
+        "deadline_s": 5400.0,
+        "rrf_k": 60,
+        "fused_k": 10,
+        "max_attempts": 3,
+        "dedup_jaccard": 0.8,
+        "assess_evidence_docs": 5,
+        "assess_evidence_chars": 1200
+      },
+      "served_model": {
+        "role": "tsearch",
+        "repo": "t-tech/T-Search-GGUF",
+        "revision": "5e5a39987b20533c6bf09ca10d3c0c6e81eae067",
+        "file": "T-Search-Q5_K_M.gguf",
+        "sha256": "57e9bbd451bdd06e20d2bd1affb8d9319cf1ff807086d64ff31dfe5b72102ea7",
+        "quantization": "Q5_K_M"
+      },
+      "coordinator": null,
+      "harness": {
+        "commit": "997a0ba1685d24ad840e3e2542b59952ff3fb362",
+        "profile": "reference",
+        "profile_hash": "f41d5032fcf446584dabd506de3d59b9b80e4ba7f0ac196bdb69e6b79c7823eb",
+        "config": {
+          "model": "t-tech/T-Search",
+          "temperature": 0.7,
+          "top_p": 1.0,
+          "max_tokens_per_turn": 16384,
+          "max_rounds": 5,
+          "budget_tokens": 32768,
+          "max_results": 10,
+          "hard_lock_ratio": 0.75,
+          "min_searches_before_save": 5,
+          "min_saved_per_save_call": 1,
+          "saved_soft_cap": 15,
+          "min_reason_len": 20,
+          "min_round_summary_len": 50,
+          "min_next_goal_len": 30,
+          "finalize_unresolved_reject_ratio": 0.5,
+          "finalize_short_ranking_threshold": 3,
+          "degenerate_zero_new_threshold": 5,
+          "free_text_guard_limit": 2,
+          "locked_search_streak_limit": 2,
+          "max_turns_per_round": 60,
+          "llm_timeout_s": 600.0
+        }
+      },
+      "serving": {
+        "llama_build": "b12521-6f311d7ad",
+        "slots": 3,
+        "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "agent_profile": null,
+        "team_relay": null
+      },
+      "retrieval": {
+        "backend": "pyserini-bm25",
+        "corpus_id": "bcp-v1",
+        "doc_count": 100195,
+        "snippet_max_tokens": 512,
+        "index_fingerprint": "9f25f64387e6ec6a107c8dcd843c5d0fe1a03804499979cdd0e2209ba80db4c0"
+      },
+      "hardware": {}
+    },
+    {
+      "variant": "C",
+      "description": "max_agents independent raw-question T-Search agents, RRF; w0 is B's rollout",
+      "kind": "replicate",
+      "created_at": "2026-11-21T16:00:51.864316+00:00",
+      "config": {
+        "variant": "C",
+        "corpus_id": "bcp-v1",
+        "profile": "reference",
+        "max_agents": 3,
+        "matched_agents": null,
+        "deadline_s": 5400.0,
+        "rrf_k": 60,
+        "fused_k": 10,
+        "max_attempts": 3,
+        "dedup_jaccard": 0.8,
+        "assess_evidence_docs": 5,
+        "assess_evidence_chars": 1200,
+        "w0": "reused from B when B has a model-level result (same raw-question task, i.i.d. rollout)"
+      },
+      "served_model": {
+        "role": "tsearch",
+        "repo": "t-tech/T-Search-GGUF",
+        "revision": "5e5a39987b20533c6bf09ca10d3c0c6e81eae067",
+        "file": "T-Search-Q5_K_M.gguf",
+        "sha256": "57e9bbd451bdd06e20d2bd1affb8d9319cf1ff807086d64ff31dfe5b72102ea7",
+        "quantization": "Q5_K_M"
+      },
+      "coordinator": null,
+      "harness": {
+        "commit": "997a0ba1685d24ad840e3e2542b59952ff3fb362",
+        "profile": "reference",
+        "profile_hash": "f41d5032fcf446584dabd506de3d59b9b80e4ba7f0ac196bdb69e6b79c7823eb",
+        "config": {
+          "model": "t-tech/T-Search",
+          "temperature": 0.7,
+          "top_p": 1.0,
+          "max_tokens_per_turn": 16384,
+          "max_rounds": 5,
+          "budget_tokens": 32768,
+          "max_results": 10,
+          "hard_lock_ratio": 0.75,
+          "min_searches_before_save": 5,
+          "min_saved_per_save_call": 1,
+          "saved_soft_cap": 15,
+          "min_reason_len": 20,
+          "min_round_summary_len": 50,
+          "min_next_goal_len": 30,
+          "finalize_unresolved_reject_ratio": 0.5,
+          "finalize_short_ranking_threshold": 3,
+          "degenerate_zero_new_threshold": 5,
+          "free_text_guard_limit": 2,
+          "locked_search_streak_limit": 2,
+          "max_turns_per_round": 60,
+          "llm_timeout_s": 600.0
+        }
+      },
+      "serving": {
+        "llama_build": "b12521-6f311d7ad",
+        "slots": 3,
+        "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "agent_profile": null,
+        "team_relay": null
+      },
+      "retrieval": {
+        "backend": "pyserini-bm25",
+        "corpus_id": "bcp-v1",
+        "doc_count": 100195,
+        "snippet_max_tokens": 512,
+        "index_fingerprint": "9f25f64387e6ec6a107c8dcd843c5d0fe1a03804499979cdd0e2209ba80db4c0"
+      },
+      "hardware": {}
+    },
+    {
+      "variant": "C-matched",
+      "description": "C restricted to the number of agents D1 used on each query",
+      "kind": "matched",
+      "created_at": "2026-11-21T16:53:14.124780+00:00",
+      "config": {
+        "variant": "C-matched",
+        "corpus_id": "bcp-v1",
+        "profile": "reference",
+        "max_agents": 3,
+        "matched_agents": "per-query: number of agents used by D1",
+        "deadline_s": 5400.0,
+        "rrf_k": 60,
+        "fused_k": 10,
+        "max_attempts": 3,
+        "dedup_jaccard": 0.8,
+        "assess_evidence_docs": 5,
+        "assess_evidence_chars": 1200,
+        "mode": "derive",
+        "derived_from": "C: RRF over workers w0..w{k-1} (i.i.d. raw-question rollouts)"
+      },
+      "served_model": {
+        "role": "tsearch",
+        "repo": "t-tech/T-Search-GGUF",
+        "revision": "5e5a39987b20533c6bf09ca10d3c0c6e81eae067",
+        "file": "T-Search-Q5_K_M.gguf",
+        "sha256": "57e9bbd451bdd06e20d2bd1affb8d9319cf1ff807086d64ff31dfe5b72102ea7",
+        "quantization": "Q5_K_M"
+      },
+      "coordinator": null,
+      "harness": {
+        "commit": "997a0ba1685d24ad840e3e2542b59952ff3fb362",
+        "profile": "reference",
+        "profile_hash": "f41d5032fcf446584dabd506de3d59b9b80e4ba7f0ac196bdb69e6b79c7823eb",
+        "config": {
+          "model": "t-tech/T-Search",
+          "temperature": 0.7,
+          "top_p": 1.0,
+          "max_tokens_per_turn": 16384,
+          "max_rounds": 5,
+          "budget_tokens": 32768,
+          "max_results": 10,
+          "hard_lock_ratio": 0.75,
+          "min_searches_before_save": 5,
+          "min_saved_per_save_call": 1,
+          "saved_soft_cap": 15,
+          "min_reason_len": 20,
+          "min_round_summary_len": 50,
+          "min_next_goal_len": 30,
+          "finalize_unresolved_reject_ratio": 0.5,
+          "finalize_short_ranking_threshold": 3,
+          "degenerate_zero_new_threshold": 5,
+          "free_text_guard_limit": 2,
+          "locked_search_streak_limit": 2,
+          "max_turns_per_round": 60,
+          "llm_timeout_s": 600.0
+        }
+      },
+      "serving": {
+        "llama_build": "b12521-6f311d7ad",
+        "slots": 3,
+        "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "agent_profile": null,
+        "team_relay": null
+      },
+      "retrieval": {
+        "backend": "pyserini-bm25",
+        "corpus_id": "bcp-v1",
+        "doc_count": 100195,
+        "snippet_max_tokens": 512,
+        "index_fingerprint": "9f25f64387e6ec6a107c8dcd843c5d0fe1a03804499979cdd0e2209ba80db4c0"
+      },
+      "hardware": {}
+    },
+    {
+      "variant": "D1",
+      "description": "Qwen plans up to max_agents foci; one T-Search agent per focus, RRF",
+      "kind": "planned",
+      "created_at": "2026-11-21T08:58:24.507896+00:00",
+      "config": {
+        "variant": "D1",
+        "corpus_id": "bcp-v1",
+        "profile": "reference",
+        "max_agents": 3,
+        "matched_agents": null,
+        "deadline_s": 5400.0,
+        "rrf_k": 60,
+        "fused_k": 10,
+        "max_attempts": 3,
+        "dedup_jaccard": 0.8,
+        "assess_evidence_docs": 5,
+        "assess_evidence_chars": 1200
+      },
+      "served_model": {
+        "role": "tsearch",
+        "repo": "t-tech/T-Search-GGUF",
+        "revision": "5e5a39987b20533c6bf09ca10d3c0c6e81eae067",
+        "file": "T-Search-Q5_K_M.gguf",
+        "sha256": "57e9bbd451bdd06e20d2bd1affb8d9319cf1ff807086d64ff31dfe5b72102ea7",
+        "quantization": "Q5_K_M"
+      },
+      "coordinator": {
+        "model": "qwen3-4b-instruct-2507",
+        "temperature": 0.0,
+        "seed": 0,
+        "prompts_hash": "ba0a130ad3f609085a2d070a19e6f7d815dd1e9ecbbcdcd746d5da84f7b45401"
+      },
+      "harness": {
+        "commit": "997a0ba1685d24ad840e3e2542b59952ff3fb362",
+        "profile": "reference",
+        "profile_hash": "f41d5032fcf446584dabd506de3d59b9b80e4ba7f0ac196bdb69e6b79c7823eb",
+        "config": {
+          "model": "t-tech/T-Search",
+          "temperature": 0.7,
+          "top_p": 1.0,
+          "max_tokens_per_turn": 16384,
+          "max_rounds": 5,
+          "budget_tokens": 32768,
+          "max_results": 10,
+          "hard_lock_ratio": 0.75,
+          "min_searches_before_save": 5,
+          "min_saved_per_save_call": 1,
+          "saved_soft_cap": 15,
+          "min_reason_len": 20,
+          "min_round_summary_len": 50,
+          "min_next_goal_len": 30,
+          "finalize_unresolved_reject_ratio": 0.5,
+          "finalize_short_ranking_threshold": 3,
+          "degenerate_zero_new_threshold": 5,
+          "free_text_guard_limit": 2,
+          "locked_search_streak_limit": 2,
+          "max_turns_per_round": 60,
+          "llm_timeout_s": 600.0
+        }
+      },
+      "serving": {
+        "llama_build": "b12521-6f311d7ad",
+        "slots": 3,
+        "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "agent_profile": null,
+        "team_relay": null
+      },
+      "retrieval": {
+        "backend": "pyserini-bm25",
+        "corpus_id": "bcp-v1",
+        "doc_count": 100195,
+        "snippet_max_tokens": 512,
+        "index_fingerprint": "9f25f64387e6ec6a107c8dcd843c5d0fe1a03804499979cdd0e2209ba80db4c0"
+      },
+      "hardware": {}
+    },
+    {
+      "variant": "D2-deep",
+      "description": "D1's full first wave (reused from D1 on the same query), then one follow-up agent chosen by an assessor that splits the question into clues, reads the top 5 fused documents in 1,000-word chunks against them, and weighs the clue coverage with the agents' covered and unresolved concepts",
+      "kind": "planned",
+      "created_at": "2026-11-21T10:21:18.891105+00:00",
+      "config": {
+        "variant": "D2-deep",
+        "corpus_id": "bcp-v1",
+        "profile": "reference",
+        "max_agents": 3,
+        "matched_agents": null,
+        "deadline_s": 5400.0,
+        "rrf_k": 60,
+        "fused_k": 10,
+        "max_attempts": 3,
+        "dedup_jaccard": 0.8,
+        "assess_evidence_docs": 5,
+        "assess_evidence_chars": 1200,
+        "deep_assess": {
+          "docs": 5,
+          "doc_tokens": 16384,
+          "chunk_words": 1000,
+          "max_chunks": 8,
+          "parallel": 2
+        },
+        "first_wave": "plan and workers reused from D1 on the same query when its row is complete (deterministic planner, i.i.d. worker rollouts); otherwise planned and run here"
+      },
+      "served_model": {
+        "role": "tsearch",
+        "repo": "t-tech/T-Search-GGUF",
+        "revision": "5e5a39987b20533c6bf09ca10d3c0c6e81eae067",
+        "file": "T-Search-Q5_K_M.gguf",
+        "sha256": "57e9bbd451bdd06e20d2bd1affb8d9319cf1ff807086d64ff31dfe5b72102ea7",
+        "quantization": "Q5_K_M"
+      },
+      "coordinator": {
+        "model": "qwen3-4b-instruct-2507",
+        "temperature": 0.0,
+        "seed": 0,
+        "prompts_hash": "9a2ac2391a8ee864fdbccc546161b7682fa5737ba9487cb5364f8fdd358461a8"
+      },
+      "harness": {
+        "commit": "997a0ba1685d24ad840e3e2542b59952ff3fb362",
+        "profile": "reference",
+        "profile_hash": "f41d5032fcf446584dabd506de3d59b9b80e4ba7f0ac196bdb69e6b79c7823eb",
+        "config": {
+          "model": "t-tech/T-Search",
+          "temperature": 0.7,
+          "top_p": 1.0,
+          "max_tokens_per_turn": 16384,
+          "max_rounds": 5,
+          "budget_tokens": 32768,
+          "max_results": 10,
+          "hard_lock_ratio": 0.75,
+          "min_searches_before_save": 5,
+          "min_saved_per_save_call": 1,
+          "saved_soft_cap": 15,
+          "min_reason_len": 20,
+          "min_round_summary_len": 50,
+          "min_next_goal_len": 30,
+          "finalize_unresolved_reject_ratio": 0.5,
+          "finalize_short_ranking_threshold": 3,
+          "degenerate_zero_new_threshold": 5,
+          "free_text_guard_limit": 2,
+          "locked_search_streak_limit": 2,
+          "max_turns_per_round": 60,
+          "llm_timeout_s": 600.0
+        }
+      },
+      "serving": {
+        "llama_build": "b12521-6f311d7ad",
+        "slots": 3,
+        "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+        "agent_profile": null,
+        "team_relay": null
+      },
+      "retrieval": {
+        "backend": "pyserini-bm25",
+        "corpus_id": "bcp-v1",
+        "doc_count": 100195,
+        "snippet_max_tokens": 512,
+        "index_fingerprint": "9f25f64387e6ec6a107c8dcd843c5d0fe1a03804499979cdd0e2209ba80db4c0"
+      },
+      "hardware": {}
+    }
+  ],
+  "results": [
+    {
+      "variant": "B",
+      "n_queries": 20,
+      "n_present": 20,
+      "complete": true,
+      "recall10": 0.40591269841269845,
+      "recall10_ci": [
+        0.22972222222222222,
+        0.586111111111111
+      ],
+      "ndcg10": 0.4254940487679411,
+      "ndcg10_ci": [
+        0.23945423527053553,
+        0.6141455869247759
+      ],
+      "recall20": null,
+      "gold_recall10": 0.4758928571428571,
+      "trajectory_recall": 0.4299206349206349,
+      "cost": {
+        "elapsed_ms_p50": 510449.05400276184,
+        "elapsed_ms_p95": 997967.0428156855,
+        "mean_n_agents": 1,
+        "mean_model_calls": 28.5,
+        "mean_search_calls": 46.55,
+        "mean_prompt_tokens": 513979.25,
+        "mean_completion_tokens": 14675.35,
+        "mean_coordinator_tokens": 0,
+        "prefix_cache_rate": 0.8126130578228595,
+        "recall@10_per_1m_tokens": 0.767822125093962
+      },
+      "reliability": {
+        "status": {
+          "ok": 20
+        },
+        "invalid_ids": 0,
+        "finalized_rate": 1.0,
+        "plan_fallback_rate": 0.0,
+        "followup_rate": 0.0,
+        "agent_count_hist": {
+          "1": 20
+        },
+        "termination_hist": {
+          "finalized": 20
+        }
+      },
+      "team": null,
+      "deep_reading": null
+    },
+    {
+      "variant": "C",
+      "n_queries": 20,
+      "n_present": 20,
+      "complete": true,
+      "recall10": 0.49293650793650795,
+      "recall10_ci": [
+        0.30848809523809523,
+        0.6765119047619047
+      ],
+      "ndcg10": 0.45189438627114675,
+      "ndcg10_ci": [
+        0.2675494089182761,
+        0.6337016574990869
+      ],
+      "recall20": null,
+      "gold_recall10": 0.575,
+      "trajectory_recall": 0.5592857142857143,
+      "cost": {
+        "elapsed_ms_p50": 973290.5266284943,
+        "elapsed_ms_p95": 1867038.0168318748,
+        "mean_n_agents": 3,
+        "mean_model_calls": 91.75,
+        "mean_search_calls": 149.9,
+        "mean_prompt_tokens": 1656501.8,
+        "mean_completion_tokens": 47556.35,
+        "mean_coordinator_tokens": 0,
+        "prefix_cache_rate": 0.8173038508017317,
+        "recall@10_per_1m_tokens": 0.28927211664490904
+      },
+      "reliability": {
+        "status": {
+          "ok": 20
+        },
+        "invalid_ids": 0,
+        "finalized_rate": 1.0,
+        "plan_fallback_rate": 0.0,
+        "followup_rate": 0.0,
+        "agent_count_hist": {
+          "3": 20
+        },
+        "termination_hist": {
+          "finalized": 60
+        }
+      },
+      "team": null,
+      "deep_reading": null
+    },
+    {
+      "variant": "C-matched",
+      "n_queries": 20,
+      "n_present": 20,
+      "complete": true,
+      "recall10": 0.49293650793650795,
+      "recall10_ci": [
+        0.30848809523809523,
+        0.6765119047619047
+      ],
+      "ndcg10": 0.43444043276150346,
+      "ndcg10_ci": [
+        0.2582472778556544,
+        0.6095562868229217
+      ],
+      "recall20": null,
+      "gold_recall10": 0.575,
+      "trajectory_recall": 0.5592857142857143,
+      "cost": {
+        "elapsed_ms_p50": 1872037.135749939,
+        "elapsed_ms_p95": 4212891.681985918,
+        "mean_n_agents": 2.95,
+        "mean_model_calls": 89.9,
+        "mean_search_calls": 147.1,
+        "mean_prompt_tokens": 1624820.4,
+        "mean_completion_tokens": 47079.35,
+        "mean_coordinator_tokens": 0,
+        "prefix_cache_rate": 0.8175090305365443,
+        "recall@10_per_1m_tokens": 0.2948361634341461
+      },
+      "reliability": {
+        "status": {
+          "ok": 20
+        },
+        "invalid_ids": 0,
+        "finalized_rate": 1.0,
+        "plan_fallback_rate": 0.0,
+        "followup_rate": 0.0,
+        "agent_count_hist": {
+          "2": 1,
+          "3": 19
+        },
+        "termination_hist": {
+          "finalized": 59
+        }
+      },
+      "team": null,
+      "deep_reading": null
+    },
+    {
+      "variant": "D1",
+      "n_queries": 20,
+      "n_present": 20,
+      "complete": true,
+      "recall10": 0.510515873015873,
+      "recall10_ci": [
+        0.3144424603174603,
+        0.7017896825396824
+      ],
+      "ndcg10": 0.46965174538115784,
+      "ndcg10_ci": [
+        0.27856488944758556,
+        0.6586568249362043
+      ],
+      "recall20": null,
+      "gold_recall10": 0.6133928571428571,
+      "trajectory_recall": 0.5803968253968254,
+      "cost": {
+        "elapsed_ms_p50": 882192.9858922958,
+        "elapsed_ms_p95": 1445964.5595669746,
+        "mean_n_agents": 2.95,
+        "mean_model_calls": 89.6,
+        "mean_search_calls": 145.3,
+        "mean_prompt_tokens": 1627832.7,
+        "mean_completion_tokens": 46880.7,
+        "mean_coordinator_tokens": 641,
+        "prefix_cache_rate": 0.8180631830285754,
+        "recall@10_per_1m_tokens": 0.30472112229858533
+      },
+      "reliability": {
+        "status": {
+          "ok": 20
+        },
+        "invalid_ids": 0,
+        "finalized_rate": 1.0,
+        "plan_fallback_rate": 0.0,
+        "followup_rate": 0.0,
+        "agent_count_hist": {
+          "2": 1,
+          "3": 19
+        },
+        "termination_hist": {
+          "finalized": 59
+        }
+      },
+      "team": null,
+      "deep_reading": null
+    },
+    {
+      "variant": "D2-deep",
+      "n_queries": 20,
+      "n_present": 20,
+      "complete": true,
+      "recall10": 0.5323232323232323,
+      "recall10_ci": [
+        0.3344285714285714,
+        0.7259779942279941
+      ],
+      "ndcg10": 0.508846459281302,
+      "ndcg10_ci": [
+        0.31240627750787053,
+        0.6963838551403324
+      ],
+      "recall20": null,
+      "gold_recall10": 0.6071428571428571,
+      "trajectory_recall": 0.6122150072150072,
+      "cost": {
+        "elapsed_ms_p50": 307075.7728815079,
+        "elapsed_ms_p95": 597752.3301839828,
+        "mean_n_agents": 3.85,
+        "mean_model_calls": 114.75,
+        "mean_search_calls": 188.2,
+        "mean_prompt_tokens": 2059809.3,
+        "mean_completion_tokens": 59093.55,
+        "mean_coordinator_tokens": 38700.4,
+        "prefix_cache_rate": 0.8191129877896949,
+        "recall@10_per_1m_tokens": 0.24671970267157886
+      },
+      "reliability": {
+        "status": {
+          "ok": 20
+        },
+        "invalid_ids": 0,
+        "finalized_rate": 1.0,
+        "plan_fallback_rate": 0.0,
+        "followup_rate": 0.9,
+        "agent_count_hist": {
+          "3": 3,
+          "4": 17
+        },
+        "termination_hist": {
+          "finalized": 77
+        }
+      },
+      "team": null,
+      "deep_reading": {
+        "queries": 20,
+        "mean_clues": 7.4,
+        "mean_chunks_read": 18.7,
+        "mean_docs_read": 5.0,
+        "read_failures": 0,
+        "mean_unsupported_share": 0.05180555555555555
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "D2-deep",
+      "b": "D1",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.5323232323232324,
+      "mean_b": 0.510515873015873,
+      "diff": 0.021807359307359307,
+      "ci_low": -0.008333333333333333,
+      "ci_high": 0.06920995670995671,
+      "wins": 2,
+      "losses": 1
+    },
+    {
+      "a": "D2-deep",
+      "b": "D1",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.508846459281302,
+      "mean_b": 0.46965174538115784,
+      "diff": 0.03919471390014414,
+      "ci_low": -0.0014313686513673881,
+      "ci_high": 0.09200124462876762,
+      "wins": 6,
+      "losses": 2
+    },
+    {
+      "a": "D2-deep",
+      "b": "B",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.5323232323232324,
+      "mean_b": 0.40591269841269834,
+      "diff": 0.12641053391053392,
+      "ci_low": 0.021865079365079365,
+      "ci_high": 0.25908928571428563,
+      "wins": 8,
+      "losses": 1
+    },
+    {
+      "a": "D2-deep",
+      "b": "B",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.508846459281302,
+      "mean_b": 0.4254940487679411,
+      "diff": 0.08335241051336091,
+      "ci_low": -0.029443000702780903,
+      "ci_high": 0.2212022642693793,
+      "wins": 9,
+      "losses": 4
+    },
+    {
+      "a": "D2-deep",
+      "b": "C",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.5323232323232324,
+      "mean_b": 0.4929365079365079,
+      "diff": 0.039386724386724394,
+      "ci_low": -0.05071915584415586,
+      "ci_high": 0.12409595959595951,
+      "wins": 6,
+      "losses": 1
+    },
+    {
+      "a": "D2-deep",
+      "b": "C",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.508846459281302,
+      "mean_b": 0.45189438627114675,
+      "diff": 0.0569520730101552,
+      "ci_low": -0.0527594464863643,
+      "ci_high": 0.1765637462798476,
+      "wins": 9,
+      "losses": 4
+    },
+    {
+      "a": "D2-deep",
+      "b": "C-matched",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.5323232323232324,
+      "mean_b": 0.4929365079365079,
+      "diff": 0.039386724386724394,
+      "ci_low": -0.05071915584415586,
+      "ci_high": 0.12409595959595951,
+      "wins": 6,
+      "losses": 1
+    },
+    {
+      "a": "D2-deep",
+      "b": "C-matched",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.508846459281302,
+      "mean_b": 0.43444043276150335,
+      "diff": 0.07440602651979858,
+      "ci_low": -0.03501357195964849,
+      "ci_high": 0.19140361795465144,
+      "wins": 10,
+      "losses": 3
+    },
+    {
+      "a": "D1",
+      "b": "C-matched",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.510515873015873,
+      "mean_b": 0.4929365079365079,
+      "diff": 0.017579365079365087,
+      "ci_low": -0.08286011904761907,
+      "ci_high": 0.11341269841269841,
+      "wins": 6,
+      "losses": 2
+    },
+    {
+      "a": "D1",
+      "b": "C-matched",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.46965174538115784,
+      "mean_b": 0.43444043276150335,
+      "diff": 0.03521131261965442,
+      "ci_low": -0.09009866604628541,
+      "ci_high": 0.16353975315773855,
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "a": "D1",
+      "b": "C",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.510515873015873,
+      "mean_b": 0.4929365079365079,
+      "diff": 0.017579365079365087,
+      "ci_low": -0.08286011904761907,
+      "ci_high": 0.11341269841269841,
+      "wins": 6,
+      "losses": 2
+    },
+    {
+      "a": "D1",
+      "b": "C",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.46965174538115784,
+      "mean_b": 0.45189438627114675,
+      "diff": 0.01775735911001105,
+      "ci_low": -0.11960372266082897,
+      "ci_high": 0.15659729887314228,
+      "wins": 9,
+      "losses": 3
+    },
+    {
+      "a": "C",
+      "b": "B",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.4929365079365079,
+      "mean_b": 0.40591269841269834,
+      "diff": 0.08702380952380953,
+      "ci_low": -0.007976190476190479,
+      "ci_high": 0.20952777777777773,
+      "wins": 6,
+      "losses": 2
+    },
+    {
+      "a": "C",
+      "b": "B",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.45189438627114675,
+      "mean_b": 0.4254940487679411,
+      "diff": 0.026400337503205706,
+      "ci_low": -0.06081249043876279,
+      "ci_high": 0.1030572529944428,
+      "wins": 7,
+      "losses": 4
+    },
+    {
+      "a": "B",
+      "b": "bcp-dev:B",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.40591269841269834,
+      "mean_b": 0.4680753968253969,
+      "diff": -0.06216269841269841,
+      "ci_low": -0.22730902777777776,
+      "ci_high": 0.09613095238095237,
+      "wins": 5,
+      "losses": 6
+    },
+    {
+      "a": "B",
+      "b": "bcp-dev:B",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.4254940487679411,
+      "mean_b": 0.5028561088037699,
+      "diff": -0.07736206003582884,
+      "ci_low": -0.24907975154544967,
+      "ci_high": 0.09055169229347483,
+      "wins": 6,
+      "losses": 7
+    },
+    {
+      "a": "D2-deep",
+      "b": "bcp-dev:B",
+      "metric": "recall@10",
+      "n": 20,
+      "mean_a": 0.5323232323232324,
+      "mean_b": 0.4680753968253969,
+      "diff": 0.0642478354978355,
+      "ci_low": -0.07920932539682539,
+      "ci_high": 0.21244669913419909,
+      "wins": 8,
+      "losses": 4
+    },
+    {
+      "a": "D2-deep",
+      "b": "bcp-dev:B",
+      "metric": "ndcg@10",
+      "n": 20,
+      "mean_a": 0.508846459281302,
+      "mean_b": 0.5028561088037699,
+      "diff": 0.005990350477532075,
+      "ci_low": -0.14239031333148766,
+      "ci_high": 0.162367400672031,
+      "wins": 8,
+      "losses": 8
+    }
+  ],
+  "per_query": [
+    {
+      "qid": "1246",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 1260.3,
+      "tokens": 612435,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "763",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 533.9,
+      "tokens": 677600,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "1115",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.8571428571428571,
+      "ndcg10": 0.9083745556952363,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 283.5,
+      "tokens": 324193,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "814",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.7777777777777778,
+      "ndcg10": 0.8508957228074243,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 370.5,
+      "tokens": 400874,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "1128",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.14285714285714285,
+      "ndcg10": 0.10633668103022986,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 425.0,
+      "tokens": 580532,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "1217",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 542.1,
+      "tokens": 617373,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "976",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.75,
+      "ndcg10": 0.8318724637288826,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 577.0,
+      "tokens": 528081,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "356",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 512.7,
+      "tokens": 513255,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "39",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.6666666666666666,
+      "ndcg10": 0.6770498248116786,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 508.2,
+      "tokens": 809408,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "421",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 363.0,
+      "tokens": 543452,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "898",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 453.6,
+      "tokens": 737782,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "1095",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.8888888888888888,
+      "ndcg10": 0.9292442392789195,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 199.1,
+      "tokens": 112978,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "714",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 545.5,
+      "tokens": 591884,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "587",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.4,
+      "ndcg10": 0.45221360703148816,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 984.2,
+      "tokens": 792511,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "90",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 871.7,
+      "tokens": 576946,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "464",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.7777777777777778,
+      "ndcg10": 0.845519325279726,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 76.1,
+      "tokens": 41161,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "971",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.8571428571428571,
+      "ndcg10": 0.9083745556952363,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 262.4,
+      "tokens": 252059,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "85",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 550.6,
+      "tokens": 567618,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "1073",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 1.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 674.7,
+      "tokens": 629510,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "1053",
+      "variant": "B",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 1.0,
+      "n_agents": 1,
+      "followup": false,
+      "elapsed_s": 394.1,
+      "tokens": 663440,
+      "termination": {
+        "finalized": 1
+      }
+    },
+    {
+      "qid": "1246",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1589.7,
+      "tokens": 1813377,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "763",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1530.9,
+      "tokens": 1858757,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1115",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.8571428571428571,
+      "ndcg10": 0.9083745556952363,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 901.0,
+      "tokens": 1322763,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "814",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.8888888888888888,
+      "ndcg10": 0.9216514835285049,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 799.4,
+      "tokens": 1221622,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1128",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 752.8,
+      "tokens": 1834660,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1217",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 870.2,
+      "tokens": 1822034,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "976",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.5,
+      "ndcg10": 0.2476427880871277,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1892.2,
+      "tokens": 2165779,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "356",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.45749452618986164,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 920.5,
+      "tokens": 1567566,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "39",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.6666666666666666,
+      "ndcg10": 0.7637779542442369,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1277.2,
+      "tokens": 2827002,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "421",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1369.0,
+      "tokens": 1678714,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "898",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 732.4,
+      "tokens": 2220437,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1095",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 1.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1087.9,
+      "tokens": 938215,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "714",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.4,
+      "ndcg10": 0.2716774977597197,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 678.1,
+      "tokens": 1444204,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "587",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.8,
+      "ndcg10": 0.6690620354632857,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1735.4,
+      "tokens": 2587275,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "90",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1865.7,
+      "tokens": 1873613,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "464",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.8888888888888888,
+      "ndcg10": 0.9216514835285049,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 380.7,
+      "tokens": 361386,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "971",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.8571428571428571,
+      "ndcg10": 0.8936633189697701,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1000.8,
+      "tokens": 1405342,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "85",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1104.7,
+      "tokens": 1677433,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1073",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.9828920819566879,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 945.7,
+      "tokens": 1559189,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1053",
+      "variant": "C",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 1.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 717.6,
+      "tokens": 1901795,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1246",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 4419.9,
+      "tokens": 1813377,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "763",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 2064.6,
+      "tokens": 1858757,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1115",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.8571428571428571,
+      "ndcg10": 0.9083745556952363,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1299.3,
+      "tokens": 1322763,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "814",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.8888888888888888,
+      "ndcg10": 0.9216514835285049,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1486.5,
+      "tokens": 1221622,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1128",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1669.7,
+      "tokens": 1834660,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1217",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 2212.0,
+      "tokens": 1822034,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "976",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.5,
+      "ndcg10": 0.2476427880871277,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 2909.8,
+      "tokens": 2165779,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "356",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.45749452618986164,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1780.7,
+      "tokens": 1567566,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "39",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.6666666666666666,
+      "ndcg10": 0.7637779542442369,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 2650.9,
+      "tokens": 2827002,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "421",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1830.4,
+      "tokens": 1678714,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "898",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1913.7,
+      "tokens": 2220437,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1095",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 1.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1286.8,
+      "tokens": 938215,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "714",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.4,
+      "ndcg10": 0.2716774977597197,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1657.0,
+      "tokens": 1444204,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "587",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.8,
+      "ndcg10": 0.6690620354632857,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 4202.0,
+      "tokens": 2587275,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "90",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 2807.7,
+      "tokens": 1873613,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "464",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.8888888888888888,
+      "ndcg10": 0.9216514835285049,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 618.4,
+      "tokens": 361386,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "971",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.8571428571428571,
+      "ndcg10": 0.8936633189697701,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1812.6,
+      "tokens": 1405342,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "85",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 2156.1,
+      "tokens": 1677433,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1073",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.9828920819566879,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 2104.5,
+      "tokens": 1559189,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1053",
+      "variant": "C-matched",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.6509209298071326,
+      "n_agents": 2,
+      "followup": false,
+      "elapsed_s": 1111.6,
+      "tokens": 1258627,
+      "termination": {
+        "finalized": 2
+      }
+    },
+    {
+      "qid": "1246",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1482.0,
+      "tokens": 1839089,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "763",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 904.4,
+      "tokens": 1801869,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1115",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 1.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 634.7,
+      "tokens": 1289688,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "814",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.8888888888888888,
+      "ndcg10": 0.9216514835285049,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 751.8,
+      "tokens": 1919407,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1128",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.14285714285714285,
+      "ndcg10": 0.09162544430476362,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1201.1,
+      "tokens": 1951868,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1217",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.08333333333333333,
+      "ndcg10": 0.06362078819895171,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 898.4,
+      "tokens": 1831136,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "976",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.9828920819566879,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 626.0,
+      "tokens": 1453842,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "356",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.9197207891481876,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 761.3,
+      "tokens": 1646292,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "39",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.6666666666666666,
+      "ndcg10": 0.7713707099946514,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 771.7,
+      "tokens": 2233838,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "421",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1047.5,
+      "tokens": 1643373,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "898",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 866.0,
+      "tokens": 1958942,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1095",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 1.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 410.7,
+      "tokens": 784341,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "714",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.8,
+      "ndcg10": 0.786448942643397,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 540.3,
+      "tokens": 1006834,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "587",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.2,
+      "ndcg10": 0.13120507751234178,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1394.6,
+      "tokens": 2720824,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "90",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1444.1,
+      "tokens": 1948702,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "464",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.9842184869190973,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 238.2,
+      "tokens": 529174,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "971",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.42857142857142855,
+      "ndcg10": 0.28467595382911326,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 950.8,
+      "tokens": 1946177,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "85",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 900.5,
+      "tokens": 1741116,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1073",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 1.0,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 1067.7,
+      "tokens": 2036277,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1053",
+      "variant": "D1",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.45560514958746035,
+      "n_agents": 2,
+      "followup": false,
+      "elapsed_s": 527.9,
+      "tokens": 1211479,
+      "termination": {
+        "finalized": 2
+      }
+    },
+    {
+      "qid": "1246",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 596.5,
+      "tokens": 2505415,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "763",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 382.4,
+      "tokens": 2297476,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "1115",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 1.0,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 81.5,
+      "tokens": 1360627,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "814",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.8888888888888888,
+      "ndcg10": 0.9162750860008065,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 212.0,
+      "tokens": 2302856,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "1128",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.14285714285714285,
+      "ndcg10": 0.09162544430476362,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 59.5,
+      "tokens": 1951868,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "1217",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 465.2,
+      "tokens": 2521360,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "976",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.9828920819566879,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 141.0,
+      "tokens": 1736805,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "356",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.9197207891481876,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 354.6,
+      "tokens": 2206373,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "39",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.6666666666666666,
+      "ndcg10": 0.7767471075223498,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 323.6,
+      "tokens": 2927227,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "421",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 416.0,
+      "tokens": 2182014,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "898",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 360.1,
+      "tokens": 2663686,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "1095",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 1.0,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 169.6,
+      "tokens": 1038437,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "714",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.8,
+      "ndcg10": 0.830419897363192,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 153.1,
+      "tokens": 1162233,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "587",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.2,
+      "ndcg10": 0.14606834984270645,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 621.3,
+      "tokens": 3514737,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "90",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.09090909090909091,
+      "ndcg10": 0.06625422345438903,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 580.4,
+      "tokens": 2708652,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "464",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.9842184869190973,
+      "n_agents": 3,
+      "followup": false,
+      "elapsed_s": 17.6,
+      "tokens": 529174,
+      "termination": {
+        "finalized": 3
+      }
+    },
+    {
+      "qid": "971",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.8571428571428571,
+      "ndcg10": 0.6311530895302371,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 217.2,
+      "tokens": 2291657,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "85",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 0.0,
+      "ndcg10": 0.0,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 387.3,
+      "tokens": 2295477,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "1073",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 1.0,
+      "n_agents": 4,
+      "followup": true,
+      "elapsed_s": 187.1,
+      "tokens": 2418117,
+      "termination": {
+        "finalized": 4
+      }
+    },
+    {
+      "qid": "1053",
+      "variant": "D2-deep",
+      "status": "ok",
+      "recall10": 1.0,
+      "ndcg10": 0.8315546295836225,
+      "n_agents": 3,
+      "followup": true,
+      "elapsed_s": 290.6,
+      "tokens": 1763866,
+      "termination": {
+        "finalized": 3
+      }
+    }
+  ],
+  "operations": {
+    "launcher": {
+      "state": "done",
+      "batch_limit": 20,
+      "total": 20,
+      "variants": "B,C,C-matched",
+      "pid": 23729,
+      "updated": "2026-11-22 01:56:42"
+    },
+    "first_finished": "2026-11-21T09:23:06+00:00",
+    "last_finished": "2026-11-21T20:26:40+00:00",
+    "wall_hours": 11.06,
+    "query_hours": 27.21,
+    "log_counts": {
+      "errors": 0,
+      "batch_failures": 0,
+      "batch_retries": 0,
+      "service_restarts": 0
+    }
+  },
+  "provenance": {
+    "generated_at": "2026-11-22T15:32:41+00:00",
+    "code_sha256": [
+      "65036f61396dbff22eb48b71e7ac88cfbea4c62b99f0016610a65709b3dc1801",
+      "b3fb893532fbdb2e7991835bd0a84f58760b141480518b01952a83594bbd59e5"
+    ],
+    "manifest_sha256": {
+      "B": "303fb903c46a04a9eaa80f36a292bf1ca86a94a8bda782b721c00a299f83b325",
+      "C": "b1b2a704225bb11eed888e932821a100cdc6c4c8468fa5bd0c5de5329d2688f3",
+      "C-matched": "8e9f72b1384688a2c38a2574717f24438bc3e53b6d34cdb89bb11542aa996cbc",
+      "D1": "27c2a391a634df00be0c42c70468ac134f39ce1c03327f57d0ff32d74ce70524",
+      "D2-deep": "fd182a4407d38955eb74f3fde0ad8f66186e7e27116e07076186c513b29a450a"
+    },
+    "summary_sha256": "dd3a11e5f19bd94b599d622831345bbccff2af25ab5ccada6cf06380d6e0bdb0",
+    "serving_snapshot": {
+      "captured_at": "2026-11-22T09:03:54+0530",
+      "llama_server_args": [
+        "tools/llama.cpp/llama-server --model models/Qwen3-4B-Instruct-2507-Q8_0.gguf --alias qwen3-4b-instruct-2507 --host 127.0.0.1 --port 8001 --n-gpu-layers all --flash-attn on --fit off --parallel 2 --no-kv-unified --ctx-size 32768 --jinja --reasoning off --metrics --slots --no-webui --timeout 600",
+        "tools/llama.cpp/llama-server --model models/T-Search-Q5_K_M.gguf --alias t-tech/T-Search --host 127.0.0.1 --port 8000 --n-gpu-layers all --flash-attn on --fit off --parallel 3 --no-kv-unified --ctx-size 196608 --cache-type-k f16 --cache-type-v f16 --jinja --reasoning on --reasoning-format deepseek --spec-type draft-mtp --spec-draft-n-max 4 --spec-draft-p-min 0.0 --spec-draft-ngl all --metrics --slots --no-webui --timeout 3600"
+      ],
+      "props": {
+        "agents": {
+          "bos_token": ",",
+          "build_info": "b12521-6f311d7ad",
+          "chat_template_caps": {
+            "reasoning_effort_levels": [],
+            "reasoning_effort_rejected": [],
+            "supports_object_arguments": true,
+            "supports_parallel_tool_calls": true,
+            "supports_preserve_reasoning": false,
+            "supports_reasoning_effort": false,
+            "supports_string_content": true,
+            "supports_system_role": true,
+            "supports_tool_calls": true,
+            "supports_tools": true,
+            "supports_typed_content": true
+          },
+          "chat_template_sha256": "a4aee8afcf2e0711942cf848899be66016f8d14a889ff9ede07bca099c28f715",
+          "cors_proxy_enabled": false,
+          "default_generation_settings": {
+            "n_ctx": 65536,
+            "params": {
+              "adaptive_decay": 0.8999999761581421,
+              "adaptive_target": -1.0,
+              "backend_sampling": false,
+              "chat_format": "Content-only",
+              "dry_allowed_length": 2,
+              "dry_base": 1.75,
+              "dry_multiplier": 0.0,
+              "dry_penalty_last_n": 64,
+              "dynatemp_exponent": 1.0,
+              "dynatemp_range": 0.0,
+              "frequency_penalty": 0.0,
+              "generation_prompt": "",
+              "ignore_eos": false,
+              "lora": [],
+              "max_tokens": -1,
+              "min_keep": 0,
+              "min_p": 0.05000000074505806,
+              "mirostat": 0,
+              "mirostat_eta": 0.10000000149011612,
+              "mirostat_tau": 5.0,
+              "n_discard": 0,
+              "n_keep": 0,
+              "n_predict": -1,
+              "n_probs": 0,
+              "post_sampling_probs": false,
+              "presence_penalty": 0.0,
+              "reasoning_format": "none",
+              "reasoning_in_content": false,
+              "repeat_last_n": 64,
+              "repeat_penalty": 1.0,
+              "samplers": [
+                "penalties",
+                "dry",
+                "top_n_sigma",
+                "top_k",
+                "typ_p",
+                "top_p",
+                "min_p",
+                "xtc",
+                "temperature"
+              ],
+              "seed": 4294967295,
+              "speculative.types": "none",
+              "stream": false,
+              "temperature": 0.699999988079071,
+              "timings_per_token": false,
+              "top_k": 40,
+              "top_n_sigma": -1.0,
+              "top_p": 1.0,
+              "typical_p": 1.0,
+              "xtc_probability": 0.0,
+              "xtc_threshold": 0.10000000149011612
+            }
+          },
+          "endpoint_metrics": true,
+          "endpoint_props": false,
+          "endpoint_slots": true,
+          "eos_token": "<|im_end|>",
+          "is_sleeping": false,
+          "modalities": {
+            "audio": false,
+            "video": false,
+            "vision": false
+          },
+          "model_alias": "t-tech/T-Search",
+          "model_ftype": "Q5_K - Medium",
+          "model_path": "models/T-Search-Q5_K_M.gguf",
+          "total_slots": 3,
+          "ui": false,
+          "ui_settings": {}
+        },
+        "coordinator": {
+          "bos_token": ",",
+          "build_info": "b12521-6f311d7ad",
+          "chat_template_caps": {
+            "reasoning_effort_levels": [],
+            "reasoning_effort_rejected": [],
+            "supports_object_arguments": true,
+            "supports_parallel_tool_calls": true,
+            "supports_preserve_reasoning": false,
+            "supports_reasoning_effort": false,
+            "supports_string_content": true,
+            "supports_system_role": true,
+            "supports_tool_calls": true,
+            "supports_tools": true,
+            "supports_typed_content": false
+          },
+          "chat_template_sha256": "c979e0e71a3e21b8f208e6ab120d5cb29327885f29d2a8b18fda67a723798e18",
+          "cors_proxy_enabled": false,
+          "default_generation_settings": {
+            "n_ctx": 16384,
+            "params": {
+              "adaptive_decay": 0.8999999761581421,
+              "adaptive_target": -1.0,
+              "backend_sampling": false,
+              "chat_format": "Content-only",
+              "dry_allowed_length": 2,
+              "dry_base": 1.75,
+              "dry_multiplier": 0.0,
+              "dry_penalty_last_n": 64,
+              "dynatemp_exponent": 1.0,
+              "dynatemp_range": 0.0,
+              "frequency_penalty": 0.0,
+              "generation_prompt": "",
+              "ignore_eos": false,
+              "lora": [],
+              "max_tokens": -1,
+              "min_keep": 0,
+              "min_p": 0.05000000074505806,
+              "mirostat": 0,
+              "mirostat_eta": 0.10000000149011612,
+              "mirostat_tau": 5.0,
+              "n_discard": 0,
+              "n_keep": 0,
+              "n_predict": -1,
+              "n_probs": 0,
+              "post_sampling_probs": false,
+              "presence_penalty": 0.0,
+              "reasoning_format": "none",
+              "reasoning_in_content": false,
+              "repeat_last_n": 64,
+              "repeat_penalty": 1.0,
+              "samplers": [
+                "penalties",
+                "dry",
+                "top_n_sigma",
+                "top_k",
+                "typ_p",
+                "top_p",
+                "min_p",
+                "xtc",
+                "temperature"
+              ],
+              "seed": 4294967295,
+              "speculative.types": "none",
+              "stream": false,
+              "temperature": 0.800000011920929,
+              "timings_per_token": false,
+              "top_k": 40,
+              "top_n_sigma": -1.0,
+              "top_p": 0.949999988079071,
+              "typical_p": 1.0,
+              "xtc_probability": 0.0,
+              "xtc_threshold": 0.10000000149011612
+            }
+          },
+          "endpoint_metrics": true,
+          "endpoint_props": false,
+          "endpoint_slots": true,
+          "eos_token": "<|im_end|>",
+          "is_sleeping": false,
+          "modalities": {
+            "audio": false,
+            "video": false,
+            "vision": false
+          },
+          "model_alias": "qwen3-4b-instruct-2507",
+          "model_ftype": "Q8_0",
+          "model_path": "models/Qwen3-4B-Instruct-2507-Q8_0.gguf",
+          "total_slots": 2,
+          "ui": false,
+          "ui_settings": {}
+        }
+      }
+    },
+    "notes": []
+  }
+}

@@ -1,0 +1,20 @@
+arXiv submission files
+
+Author: Aayush Jain
+Affiliation used: Independent Researcher. Replace this if the work was conducted for an institution or company you should list.
+Suggested primary category: cs.IR
+
+Upload arxiv-source.zip. Its root contains main.tex and figures/, with numeric evidence in anc/. It does not contain the compiled manuscript PDF, logs, backups, personal file paths, or repository credentials. References are inlined in main.tex; no BibTeX build is needed. Use PDFLaTeX or XeLaTeX and inspect the PDF arXiv produces. The local reference PDF was built with Tectonic.
+
+The separate main.pdf is the review copy and should not be uploaded in place of the TeX source. Use submission_metadata.json when entering title, authors, and abstract. Choose your license in your own arXiv account and complete any endorsement requirement.
+
+The standalone ancillary reproduce_scores.py verifies the numerical table results and intervals without a GPU or raw benchmark text. The full audit.py additionally requires original repository artifacts not distributed here.
+
+The separate pending-work section has been removed. No unobserved held-out, multi-seed, or compute-matched result is represented as completed. The manuscript clearly defines its completed scope as a single-run, 100-query development study.
+
+The manuscript includes an AI-assistance disclosure. The author must review and take responsibility for the manuscript, author details, contents, and license. arXiv moderation and successful processing have not been performed by these tools.
+
+Preparation follows the official guidance at:
+https://info.arxiv.org/help/submit/index.html
+https://info.arxiv.org/help/submit_tex.html
+https://info.arxiv.org/help/moderation/index.html

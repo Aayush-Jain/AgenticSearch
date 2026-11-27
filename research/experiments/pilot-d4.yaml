@@ -1,0 +1,97 @@
+title: Width - D1 vs D2-deep with 4+1 agents
+hypotheses: [H2]
+rationale: >-
+  Does one more first-wave agent help the central-coordinator design? Same as pilot-d phase 1 but with up to 4
+  first-wave agents, plus D2-deep's optional follow-up (up to 5 T-Search agents). A new experiment because
+  D2-deep's reuse_wave reads D1 rows from its own experiment.
+constraints:
+  - BrowseComp-Plus is evaluation-only; decrypted queries stay out of git and out of any tuning prompts.
+  - B/C/D harness unchanged (t-search-harness@997a0ba); variants from configs/variants.yaml.
+  - Records hold query IDs and numbers only.
+setup:
+  slice: pilot (20 queries, sha 8ae97353)
+  search_agents: T-Search Q5_K_M, 3 slots x 65,536 context
+  coordinator: Qwen3-4B-Instruct-2507 Q8_0
+  deadline_s: 5400
+  max_agents: 4
+  batch: 5
+deviations:
+  - With 3 slots the 4th first-wave agent waits for a free slot; wall time rises, the quality budget does not change.
+  - Phase 1 has no equal-agent C; its comparison with pilot-d's C (3 agents) is unequal compute. Phase 2 adds the
+    controls.
+  - Phase 2 runs C with 4 independent raw-question agents (C4), because the experiment pins max_agents=4; a C5
+    launch was refused at 09:05 before any query ran. There are no B rows in this experiment, so every C worker is
+    a fresh rollout (in pilot-d, w0 was B's rollout). C4 is an exact equal-agent control for D1 (C-matched). For
+    D2-deep (4.65 agents on average) it is about 0.65 agents short; an exact C5 needs a new experiment with D1,
+    D2-deep and C at max_agents=5.
+  - serving.json was captured on 2026-11-22 at 09:03 from the llama-server processes that served every phase
+    (started 2026-11-21 14:26).
+phases:
+  - name: "D1 vs D2-deep, 4+1"
+    variants: [D1, D2-deep]
+    launch: queued by ops/stage1_queue.sh (ops/queues/track-a.queue) - EXPERIMENT=pilot-d4 SLICE=pilot VARIANTS=D1,D2-deep BATCH=5 MAX_AGENTS=4 DEADLINE_S=5400 CONCURRENCY=1
+    started: "2026-11-22 01:59 IST"
+    finished: "2026-11-22 08:59 IST"
+  - name: "phase 2: equal-agent controls (C4, C-matched)"
+    variants: [C, C-matched]
+    rationale: >-
+      Both pilots tie coordination with independent agents on Recall@10. pilot-d4's D2-deep leads C on nDCG@10, but
+      only at unequal agent counts (4.65 vs 3). C-matched cuts C4 to D1's per-query agent count, giving D1 an exact
+      equal-agent control; C4 is the nearest control for D2-deep.
+    launch: queued by ops/stage1_queue.sh (ops/queues/track-a-controls.queue) - EXPERIMENT=pilot-d4 SLICE=pilot VARIANTS=C,C-matched BATCH=5 MAX_AGENTS=4 DEADLINE_S=5400
+    started: "2026-11-22 09:05 IST"
+    finished: "2026-11-22 15:15 IST"
+comparisons:
+  - D2-deep vs D1
+  - D1 vs pilot-d:D1
+  - D2-deep vs pilot-d:D2-deep
+  - D2-deep vs pilot-d:C
+  - D2-deep vs pilot-d:C-matched
+  - D2-deep vs pilot-d:B
+  - D2-deep vs bcp-dev:B
+  - D1 vs C-matched
+  - D2-deep vs C
+  - C vs pilot-d:C
+decision_rule: >-
+  Gaps under 0.1 Recall@10 on 20 queries are ties. Width helps if pilot-d4 D2-deep beats pilot-d D2-deep by at
+  least 0.1; report tokens per query, since 4+1 costs more. Phase 2: coordination beats independent agents at
+  equal agents if D1 beats C-matched, or D2-deep beats C4, by at least 0.1 Recall@10.
+verdict: >-
+  Width does not help on 20 queries, and at equal agent counts coordination ties independent agents. D2-deep with
+  4+1 agents ties 3+1 (Recall@10 +0.025), and D1 with 4 agents ties D1 with 3 (+0.034), at 13-18% more tokens.
+  With equal agents, D1 vs C-matched is +0.046 Recall@10 and D2-deep vs C4 is +0.050. Both lead, but both are under
+  the 0.1 margin with CIs including zero. Deep reading gives a small, consistent ranking gain over D1 (nDCG@10
+  +0.025, CI excluding zero).
+findings:
+  - >-
+    Phase 2 controls (20/20 each, no failures): C4 0.508 / 0.491 Recall@10 / nDCG@10 (4 agents, 2.30M tokens per
+    query); C-matched 0.498 / 0.485 (3.70 agents, 2.06M tokens). D1 at the same agent counts reaches 0.544 / 0.533
+    with slightly fewer tokens (1.97M).
+  - >-
+    At equal agents, D1 vs C-matched: Recall@10 +0.046 ([-0.037, +0.155], 5 wins / 3 losses); nDCG@10 +0.047
+    ([-0.020, +0.146], 7/7). D2-deep vs C4 (4.65 vs 4 agents): Recall@10 +0.050 ([-0.048, +0.177], 5/2); nDCG@10
+    +0.067 ([-0.016, +0.186], 9/3). D2-deep's earlier nDCG@10 lead over pilot-d's 3-agent C (+0.106, CI excluding
+    zero) shrinks to +0.067 against C4, and its CI now includes zero. Part of that lead came from agent count.
+  - >-
+    More independent agents saturate: C4 vs pilot-d's C3 is +0.015 Recall@10 ([-0.011, +0.050]). Across both
+    pilots the coordinated variants lead their equal-agent controls by 0.02-0.05 Recall@10 and 0.05-0.07 nDCG@10,
+    consistently in direction but each within noise on 20 queries. More queries are needed to resolve gaps this size.
+  - >-
+    C4 wall time was about 2,000 s per query (4 fresh agents, 2 queries in flight on 3 slots).
+  - >-
+    Recall@10 / nDCG@10 (20/20 each, no failures): D1 0.544 / 0.533 (3.70 agents, 1.97M tokens per query);
+    D2-deep 0.557 / 0.558 (4.65 agents, 2.39M tokens). Queries with zero recall: D1 6, D2-deep 5.
+  - >-
+    D2-deep vs D1: Recall@10 +0.013 ([+0.000, +0.034], 2 wins / 0 losses); nDCG@10 +0.025 ([+0.005, +0.050], 7/1).
+    The follow-up raised Recall@10 on 2 queries and only reordered gold on 6 more. It ran on 19/20 queries;
+    reading covered 7.4 clues and 16.6 chunks per query, with 9% of clues unsupported and no read failures.
+  - >-
+    Width vs pilot-d (3 agents): D1 +0.034 Recall@10 ([-0.046, +0.131], 3/3); D2-deep +0.025 ([-0.053, +0.134],
+    4/4). Both are ties with even win/loss counts. The planner used 4 foci on 15/20 queries, 3 on 4 and 2 on 1.
+  - >-
+    Against pilot-d's controls, at unequal agent counts (4.65 vs 1 or 3): vs B, Recall@10 +0.152 ([+0.037,
+    +0.292], 8/0); vs C, +0.065 ([-0.028, +0.188], 6/2), a tie on recall. On nDCG@10 it beats C by +0.106
+    ([+0.006, +0.234], 10/3) and C-matched by +0.123 ([+0.021, +0.253], 11/3). An equal-agent C5 is needed before
+    reading the nDCG gap as a coordination effect.
+  - >-
+    Wall time with 3 slots: D1 990 s per query (904 s at 3 agents); D2-deep adds 270 s.

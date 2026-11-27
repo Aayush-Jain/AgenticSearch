@@ -1,0 +1,137 @@
+[
+  {
+    "arm": "r2a",
+    "logged_step_rows": 99,
+    "unique_steps": 99,
+    "step_range": [
+      2,
+      100
+    ],
+    "training_episode_rows": 52928,
+    "training_unique_qids": 800,
+    "dev_qid_overlap": 0,
+    "unique_run_ids": 3200,
+    "duplicate_run_id_rows": 49728,
+    "questions_per_logged_step": {
+      "8": 99
+    },
+    "episodes_per_logged_step": {
+      "32": 99
+    },
+    "infra_dropped_sum": 0,
+    "skipped_calls_sum": 0,
+    "flat_groups_sum": 394,
+    "step_wall_seconds_sum": 23670.6,
+    "last_step_gpu_hours": 7.7377,
+    "eval_gpu_hours": {
+      "1": 0.1388,
+      "20": 1.1944,
+      "40": 2.6648,
+      "43": 3.5385,
+      "60": 5.3948,
+      "80": 6.498,
+      "98": 7.5962,
+      "100": 7.7665
+    }
+  },
+  {
+    "arm": "r2b",
+    "logged_step_rows": 99,
+    "unique_steps": 99,
+    "step_range": [
+      2,
+      100
+    ],
+    "training_episode_rows": 3168,
+    "training_unique_qids": 792,
+    "dev_qid_overlap": 0,
+    "unique_run_ids": 3168,
+    "duplicate_run_id_rows": 0,
+    "questions_per_logged_step": {
+      "8": 99
+    },
+    "episodes_per_logged_step": {
+      "32": 99
+    },
+    "infra_dropped_sum": 0,
+    "skipped_calls_sum": 0,
+    "flat_groups_sum": 421,
+    "step_wall_seconds_sum": 19903.2,
+    "last_step_gpu_hours": 6.0645,
+    "eval_gpu_hours": {
+      "1": 0.1328,
+      "20": 1.2663,
+      "40": 2.263,
+      "60": 3.1972,
+      "63": 3.5667,
+      "80": 4.7464,
+      "100": 6.1165
+    }
+  },
+  {
+    "arm": "r2c",
+    "logged_step_rows": 100,
+    "unique_steps": 99,
+    "step_range": [
+      2,
+      100
+    ],
+    "training_episode_rows": 3200,
+    "training_unique_qids": 800,
+    "dev_qid_overlap": 0,
+    "unique_run_ids": 3200,
+    "duplicate_run_id_rows": 0,
+    "questions_per_logged_step": {
+      "8": 100
+    },
+    "episodes_per_logged_step": {
+      "32": 100
+    },
+    "infra_dropped_sum": 1,
+    "skipped_calls_sum": 0,
+    "flat_groups_sum": 443,
+    "step_wall_seconds_sum": 29851.4,
+    "last_step_gpu_hours": 8.5718,
+    "eval_gpu_hours": {
+      "1": 0.0878,
+      "20": 1.7516,
+      "40": 3.075,
+      "60": 4.6385,
+      "80": 6.4067,
+      "100": 8.6153
+    }
+  },
+  {
+    "arm": "r2s",
+    "logged_step_rows": 101,
+    "unique_steps": 100,
+    "step_range": [
+      1,
+      100
+    ],
+    "training_episode_rows": 3232,
+    "training_unique_qids": 808,
+    "dev_qid_overlap": 0,
+    "unique_run_ids": 3232,
+    "duplicate_run_id_rows": 0,
+    "questions_per_logged_step": {
+      "8": 101
+    },
+    "episodes_per_logged_step": {
+      "32": 101
+    },
+    "infra_dropped_sum": 0,
+    "skipped_calls_sum": 0,
+    "flat_groups_sum": 428,
+    "step_wall_seconds_sum": 8379.0,
+    "last_step_gpu_hours": 2.4483,
+    "eval_gpu_hours": {
+      "0": 0.051,
+      "20": 0.4946,
+      "40": 1.0032,
+      "60": 1.5085,
+      "80": 2.0181,
+      "100": 2.4717
+    }
+  }
+]

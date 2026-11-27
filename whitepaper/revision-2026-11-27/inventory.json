@@ -1,0 +1,4018 @@
+[
+  {
+    "path": "research/experiment_plan.md",
+    "bytes": 75434,
+    "sha256": "cf80028c87430cf685ef53bd56b6b181f6f34f534ec7204799be58b54fdca248"
+  },
+  {
+    "path": "research/experiments/astra-dev.yaml",
+    "bytes": 1503,
+    "sha256": "3311e0e3bba48c8653935dc06f56eb6ebfdfc59046e972a9167cbd0a5ff1128d"
+  },
+  {
+    "path": "research/experiments/bcp-dev-v3.yaml",
+    "bytes": 1128,
+    "sha256": "52bcf9072c7c3e9bab1f686c49b5d9196874b749504252ebacc30f6a88b83b4e"
+  },
+  {
+    "path": "research/experiments/bcp-dev.yaml",
+    "bytes": 1308,
+    "sha256": "57377ca8c2e2a0ca7ea7e54ed5b3c588537c1218e99872ed699f49e0f15324f1"
+  },
+  {
+    "path": "research/experiments/pilot-d.yaml",
+    "bytes": 4754,
+    "sha256": "5ee893a21567c49fff12f41d0322def7957809130efb53b9695be906979e9d0c"
+  },
+  {
+    "path": "research/experiments/pilot-d4.yaml",
+    "bytes": 6170,
+    "sha256": "8766c2d6f84645bec65a0dd24541e5e3ed98154ff36afe58595066808b56d0a6"
+  },
+  {
+    "path": "research/experiments/track-b-bcp-pilot.yaml",
+    "bytes": 5077,
+    "sha256": "4c5369761f6430a9ff0f2b9c0efbe68ccb53ce744b5937bb42c16dc5a0a3b297"
+  },
+  {
+    "path": "research/experiments/track-b-llama.yaml",
+    "bytes": 2703,
+    "sha256": "ac3a983546289bbcb95cc1e951cd7f68e3431c0f4ae90a1c85ab9b7471ca61af"
+  },
+  {
+    "path": "research/experiments/track-b-r0.yaml",
+    "bytes": 4733,
+    "sha256": "b434b3a7fe78ae2390dc05bdb84d00e863d2e62a53ba969a8b926ab7481b472c"
+  },
+  {
+    "path": "research/experiments/track-b-r2a.yaml",
+    "bytes": 5433,
+    "sha256": "c2dc25c894567882f97cffc31feb68c719f63cf75b898c57809986271edd402d"
+  },
+  {
+    "path": "research/experiments/track-b-r2b.yaml",
+    "bytes": 5439,
+    "sha256": "fdc49a79fb9c0a3dcf7f0002ef9701e303f9687ff813cb27859519c389bdb75c"
+  },
+  {
+    "path": "research/experiments/track-b-r2c.yaml",
+    "bytes": 5867,
+    "sha256": "167968ba394bacee87836720f293f856fec59f2e095b067c7e7d7b951386df76"
+  },
+  {
+    "path": "research/experiments/track-b-r2s.yaml",
+    "bytes": 6319,
+    "sha256": "1d7732c220698c8fae1dd14a62025ce56a0c053639290564518523a80bad98a3"
+  },
+  {
+    "path": "research/experiments/track-b-r3.yaml",
+    "bytes": 2860,
+    "sha256": "c627deb94b2c10983a8aee30025ee0d4b4a370be40052c0a7f8132d1d402dfbc"
+  },
+  {
+    "path": "research/experiments/track-b-tsearch.yaml",
+    "bytes": 4669,
+    "sha256": "22fa988a983623bd885e075a1cc759f09b4e1c9a384e2ed9f083b84434ceb5e3"
+  },
+  {
+    "path": "research/experiments/ws-pilot.yaml",
+    "bytes": 996,
+    "sha256": "0a1dadfdb552fcb976d82a6d590b51f332ca180ad2011985a427b2a704739869"
+  },
+  {
+    "path": "research/hypotheses.yaml",
+    "bytes": 5134,
+    "sha256": "6ee2869aa97cf5d74961b4634159430435ac265359fd72137cdb139b4b3d0900"
+  },
+  {
+    "path": "research/index.md",
+    "bytes": 3983,
+    "sha256": "f314eaaf2c1135cb1d984d5ba81c2bb46630fb6724a3b8eb63f68866d0729555"
+  },
+  {
+    "path": "research/ledger.jsonl",
+    "bytes": 15339
+  },
+  {
+    "path": "research/paper/build/paper.md",
+    "bytes": 26548,
+    "sha256": "f53e3ce6b5863ad1c8aa94959e88833ec1c741b7745d688b2c3e33b176d388d0"
+  },
+  {
+    "path": "research/paper/figures/bcp-dev_cost.png",
+    "bytes": 28193
+  },
+  {
+    "path": "research/paper/figures/bcp-dev_paired_B_vs_A.png",
+    "bytes": 33114
+  },
+  {
+    "path": "research/paper/figures/bcp-dev_paired_C_vs_B.png",
+    "bytes": 30411
+  },
+  {
+    "path": "research/paper/figures/bcp-dev_paired_D1_vs_C-matched.png",
+    "bytes": 32657
+  },
+  {
+    "path": "research/paper/figures/bcp-dev_paired_D1_vs_C.png",
+    "bytes": 30645
+  },
+  {
+    "path": "research/paper/figures/bcp-dev_paired_D2_vs_C.png",
+    "bytes": 31287
+  },
+  {
+    "path": "research/paper/figures/bcp-dev_paired_D2_vs_D1.png",
+    "bytes": 30543
+  },
+  {
+    "path": "research/paper/figures/bcp-dev_quality.png",
+    "bytes": 33825
+  },
+  {
+    "path": "research/paper/figures/pilot-d4_cost.png",
+    "bytes": 30136
+  },
+  {
+    "path": "research/paper/figures/pilot-d4_paired_D1_vs_C-matched.png",
+    "bytes": 35289
+  },
+  {
+    "path": "research/paper/figures/pilot-d4_paired_D2-deep_vs_C.png",
+    "bytes": 34936
+  },
+  {
+    "path": "research/paper/figures/pilot-d4_paired_D2-deep_vs_D1.png",
+    "bytes": 34069
+  },
+  {
+    "path": "research/paper/figures/pilot-d4_quality.png",
+    "bytes": 29992
+  },
+  {
+    "path": "research/paper/figures/pilot-d_cost.png",
+    "bytes": 32263
+  },
+  {
+    "path": "research/paper/figures/pilot-d_paired_C_vs_B.png",
+    "bytes": 32470
+  },
+  {
+    "path": "research/paper/figures/pilot-d_paired_D1_vs_C-matched.png",
+    "bytes": 34927
+  },
+  {
+    "path": "research/paper/figures/pilot-d_paired_D1_vs_C.png",
+    "bytes": 32961
+  },
+  {
+    "path": "research/paper/figures/pilot-d_paired_D2-deep_vs_B.png",
+    "bytes": 34556
+  },
+  {
+    "path": "research/paper/figures/pilot-d_paired_D2-deep_vs_C-matched.png",
+    "bytes": 36432
+  },
+  {
+    "path": "research/paper/figures/pilot-d_paired_D2-deep_vs_C.png",
+    "bytes": 34589
+  },
+  {
+    "path": "research/paper/figures/pilot-d_paired_D2-deep_vs_D1.png",
+    "bytes": 33485
+  },
+  {
+    "path": "research/paper/figures/pilot-d_quality.png",
+    "bytes": 32185
+  },
+  {
+    "path": "research/paper/generated/bcp-dev-v3_comparisons.csv",
+    "bytes": 450,
+    "sha256": "7a8f1a818d522ada02e3850c038aca14e602c4c4f971e25fb81595934c0b2627"
+  },
+  {
+    "path": "research/paper/generated/bcp-dev-v3_comparisons.md",
+    "bytes": 598,
+    "sha256": "7945681bf56a7b9e8ce20410b841b478f1a03f8862671058c71b4363b63e542b"
+  },
+  {
+    "path": "research/paper/generated/bcp-dev-v3_comparisons.tex",
+    "bytes": 702,
+    "sha256": "f9e221dd458e3ab7c595d0ffd99d362b39ff4ac86f684c8ddc6720918ca02217"
+  },
+  {
+    "path": "research/paper/generated/bcp-dev-v3_results.csv",
+    "bytes": 192,
+    "sha256": "a7e84d8550eb6fde3cbe733843376361af487c0393d04ae153c992d07b312c84"
+  },
+  {
+    "path": "research/paper/generated/bcp-dev-v3_results.md",
+    "bytes": 252,
+    "sha256": "2d3b11d37880338952f1aa2b694c98e997d6ad39b831c28d4ef3573caf876cb5"
+  },
+  {
+    "path": "research/paper/generated/bcp-dev-v3_results.tex",
+    "bytes": 363,
+    "sha256": "199ee597917e8214d0c55ac94238c62c9d5f7a942a047adbd2f299e9adc03a0f"
+  },
+  {
+    "path": "research/paper/generated/bcp-dev_comparisons.csv",
+    "bytes": 800,
+    "sha256": "d92a582d52c1f6786d312d927f2bef5d27bddc72840919d95c2956f823946e7b"
+  },
+  {
+    "path": "research/paper/generated/bcp-dev_comparisons.md",
+    "bytes": 1044,
+    "sha256": "14360107a1a0f0fa68f50855a7c48912671d82e2c86eac8d86577f9aea0cd115"
+  },
+  {
+    "path": "research/paper/generated/bcp-dev_comparisons.tex",
+    "bytes": 1139,
+    "sha256": "38ed4f0a5efa490dc4865211ffffcc10ac99cbfab037adad33838a8080e8c1ac"
+  },
+  {
+    "path": "research/paper/generated/bcp-dev_results.csv",
+    "bytes": 446,
+    "sha256": "91aac9b069f5bfd9f7c58e33c5810febc0b143c0c301c7797c018a4c43df92aa"
+  },
+  {
+    "path": "research/paper/generated/bcp-dev_results.md",
+    "bytes": 546,
+    "sha256": "eb46575858ee591b7b82e6a7a5dbd1ac46a7f44ac9076ab089c6df4337890d80"
+  },
+  {
+    "path": "research/paper/generated/bcp-dev_results.tex",
+    "bytes": 648,
+    "sha256": "12199033b8ffaaf39fcb03fd0901679e1a1a9c883fba9e4944251acfdf1f638b"
+  },
+  {
+    "path": "research/paper/generated/pilot-d4_comparisons.csv",
+    "bytes": 1521,
+    "sha256": "f701e9f9fc90889ff2a360229d4fda2ca252c18cb7a8ff4baf1e226bf639bc32"
+  },
+  {
+    "path": "research/paper/generated/pilot-d4_comparisons.md",
+    "bytes": 1893,
+    "sha256": "72cbf153bc96cd2b66ed42e5eb0268cabcacc01e379c55c070086b91c804d57a"
+  },
+  {
+    "path": "research/paper/generated/pilot-d4_comparisons.tex",
+    "bytes": 1981,
+    "sha256": "c75af40ac7e9bebde43dde9729585419355e75ac44ce074a6d9664ec0c75f50d"
+  },
+  {
+    "path": "research/paper/generated/pilot-d4_results.csv",
+    "bytes": 335,
+    "sha256": "17a7aa727a659870fe624212cfc6bddaa2da9a959af8eb5ce369228ef73f12df"
+  },
+  {
+    "path": "research/paper/generated/pilot-d4_results.md",
+    "bytes": 415,
+    "sha256": "3fe7a107001ca7b972d28147c59a9ebd4d5b8e52aa7d185ee7e3d3ae5e3b31fa"
+  },
+  {
+    "path": "research/paper/generated/pilot-d4_results.tex",
+    "bytes": 522,
+    "sha256": "36e4adfbc073b22666d3c5f5ce977ca1a1c07fee2a7fd277c4763f65fd343c60"
+  },
+  {
+    "path": "research/paper/generated/pilot-d_comparisons.csv",
+    "bytes": 1279,
+    "sha256": "0404e655516aaf99e7714c4583f2a9bdadfae1abf5aeffac0f3b429b15b83584"
+  },
+  {
+    "path": "research/paper/generated/pilot-d_comparisons.md",
+    "bytes": 1619,
+    "sha256": "29bedb67f03ee36a3f5f293ac58bb6adc25e43207f97efb2a9dad5d181250fdb"
+  },
+  {
+    "path": "research/paper/generated/pilot-d_comparisons.tex",
+    "bytes": 1708,
+    "sha256": "af4a87a857eede7ab02991f462403b8462bcc92cb5a0978ad6cc59e49927f5cb"
+  },
+  {
+    "path": "research/paper/generated/pilot-d_results.csv",
+    "bytes": 397,
+    "sha256": "b8f6d3bdceb74701075ceaa1d9d00a85b309dd8b5e764b11abfe21a622b310d9"
+  },
+  {
+    "path": "research/paper/generated/pilot-d_results.md",
+    "bytes": 487,
+    "sha256": "80f56102c00a94ff1c7e334d50f883145540c8b57cf2c1add92c794484ae1a54"
+  },
+  {
+    "path": "research/paper/generated/pilot-d_results.tex",
+    "bytes": 592,
+    "sha256": "b922522bb4bc138b4673ead955588c3d831bca4d35e48f4ae6b3633c275168a6"
+  },
+  {
+    "path": "research/paper/generated/track-b-r0_evals.csv",
+    "bytes": 518,
+    "sha256": "66ad72038f2ee1aad928ad1a47a1fea872bebfb7d3ec5d71031b555042b61a94"
+  },
+  {
+    "path": "research/paper/generated/track-b-r0_evals.md",
+    "bytes": 768,
+    "sha256": "1d6b3100aa461b9d566c44341eb704078faf038c8ee95c53fc6dfa34f1d43c61"
+  },
+  {
+    "path": "research/paper/generated/track-b-r0_evals.tex",
+    "bytes": 844,
+    "sha256": "46d0bdeb48f0cd3e0880f77840eb2987af6e055a0a417ef43807c967ffe45cbe"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2a_evals.csv",
+    "bytes": 765,
+    "sha256": "36be7bd6a5856848e44a5cc8977050369a1ba7838d6787c2f9aac63bb164db1f"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2a_evals.md",
+    "bytes": 1099,
+    "sha256": "4b275f0d5d68ed9dd57204afb72ed4c1d6980882b270fd237be1f6df325a72df"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2a_evals.tex",
+    "bytes": 1175,
+    "sha256": "e9b53fe26f122401b2f603bdcf36c7328f880a086f871ae002ad9e4ff1337363"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2b_evals.csv",
+    "bytes": 892,
+    "sha256": "5610f5e18b62c33d2efbd51235e9d0ccdb6cb39e770a66cf3d16a827dbab9af8"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2b_evals.md",
+    "bytes": 1254,
+    "sha256": "2480be46d91abae3af0a1f12be30597c42cc3e91ce0fd3faa0eb970f472f8422"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2b_evals.tex",
+    "bytes": 1327,
+    "sha256": "43dfa0a8da0365045dc405c7380f3ca6f2b7160c11de115ca49a5d4d62df4b30"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2c_evals.csv",
+    "bytes": 515,
+    "sha256": "ffcefebe3607eac9d5bbeb2b3818cc65a1c080c635f7014d5b722b6e8674ac10"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2c_evals.md",
+    "bytes": 765,
+    "sha256": "fe79411499946fad8599e60129f29d6e9ececba65ed138824defee974c1ecb58"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2c_evals.tex",
+    "bytes": 845,
+    "sha256": "01647565c5a556ebef11c2612d79a8e2a021063e04cb5de96888714c791c34d2"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2s_evals.csv",
+    "bytes": 829,
+    "sha256": "cbb618bb17af19a6aaa0d7b29fba3cab393210498b0b43505815c02e7e1673ab"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2s_evals.md",
+    "bytes": 1163,
+    "sha256": "e35e4b06a7df84dd03a89bf83433b45d420e81a97eb6f84cb73086d88f5c21f4"
+  },
+  {
+    "path": "research/paper/generated/track-b-r2s_evals.tex",
+    "bytes": 1237,
+    "sha256": "91509d29b95392ce16787a43355c9d00ad80a9887d76037d556274db3d376d67"
+  },
+  {
+    "path": "research/paper/generated/ws-pilot_comparisons.csv",
+    "bytes": 204,
+    "sha256": "8cac797a3fd83a07f865877b65233729de3a5fd9779aaa21038f4016ecc13529"
+  },
+  {
+    "path": "research/paper/generated/ws-pilot_comparisons.md",
+    "bytes": 288,
+    "sha256": "0eb3ab55f006019383b7dd5c231946e69d8334f01dd6276f82d96a76049dc20b"
+  },
+  {
+    "path": "research/paper/generated/ws-pilot_comparisons.tex",
+    "bytes": 394,
+    "sha256": "40435b00021f36764eb799cfb26dc020a853cab230aa6ba015a394e752f61978"
+  },
+  {
+    "path": "research/paper/generated/ws-pilot_results.csv",
+    "bytes": 137,
+    "sha256": "17dbeaabd98dce106dd8d4aadab8f339ea766e5e6f96d0b8b45c1c2b18af87f6"
+  },
+  {
+    "path": "research/paper/generated/ws-pilot_results.md",
+    "bytes": 187,
+    "sha256": "7e457232e06115f667a6ed2e02b33ddd761ebad1e717a8f7394f7b91fb46392c"
+  },
+  {
+    "path": "research/paper/generated/ws-pilot_results.tex",
+    "bytes": 297,
+    "sha256": "f5de9a12f4b219e718cf05da35bca098719c9d28e981dc91f032d4cae1130584"
+  },
+  {
+    "path": "research/paper/sections/00-abstract.md",
+    "bytes": 1804,
+    "sha256": "a46b347015ec4a64b4806c3dc8558731894f9211b0367dd54ea900102df84f16"
+  },
+  {
+    "path": "research/paper/sections/01-introduction.md",
+    "bytes": 1460,
+    "sha256": "e8a8d56f9cf7e80c14b57c1e3514e757d6f357547d73ac815504cb5ab94f152b"
+  },
+  {
+    "path": "research/paper/sections/02-hypotheses.md",
+    "bytes": 908,
+    "sha256": "459a5667eb1d2f830a01cb3bca8fb011325822f991e3d2fbf68b9de6cba49ace"
+  },
+  {
+    "path": "research/paper/sections/03-systems.md",
+    "bytes": 1708,
+    "sha256": "4c0fb7aea61d253342deab57ebdda679beb001d2f036e9a0e8814818870f429d"
+  },
+  {
+    "path": "research/paper/sections/04-setup.md",
+    "bytes": 1302,
+    "sha256": "9e13551754a9f4e0dda9f364846c325980d2c0ee7c3cf97e8672606597d18b49"
+  },
+  {
+    "path": "research/paper/sections/05-results.md",
+    "bytes": 3798,
+    "sha256": "1565dd465b59acd36a92bcb03d2666920a60d5640a511487bda62733a0a40a8e"
+  },
+  {
+    "path": "research/paper/sections/06-negative-results.md",
+    "bytes": 615,
+    "sha256": "a24a19a8f42195fe61b70bf4d1aa81d1d382093f5f7dbefeac75b9841bc0ac41"
+  },
+  {
+    "path": "research/paper/sections/07-rl-plan.md",
+    "bytes": 1274,
+    "sha256": "3efbd12500189544fd4e3d99ec66fd09d8ace6af7fda5400ad8c5373a319151f"
+  },
+  {
+    "path": "research/paper/sections/08-limitations.md",
+    "bytes": 885,
+    "sha256": "7612510cd9790fcb389f945bc7b346f6b9cc3cc1b3afca76953b7a5432effa38"
+  },
+  {
+    "path": "research/records/astra-dev.json",
+    "bytes": 2702
+  },
+  {
+    "path": "research/records/astra-dev.md",
+    "bytes": 1870,
+    "sha256": "41ac4286d28b4faceddff9810e84eb05e777925fa251c8fdfd86e14b70f67c92"
+  },
+  {
+    "path": "research/records/bcp-dev-v3.json",
+    "bytes": 14879
+  },
+  {
+    "path": "research/records/bcp-dev-v3.md",
+    "bytes": 2648,
+    "sha256": "80680bd08dc9608b3556bf16b9fb4192aa78a2d9f6b64e920cfe335ef5bc6c99"
+  },
+  {
+    "path": "research/records/bcp-dev.json",
+    "bytes": 43046
+  },
+  {
+    "path": "research/records/bcp-dev.md",
+    "bytes": 3563,
+    "sha256": "f3bc27dcb98352b4d607b2c4f8e44b9122f6ddfef7cfafdb3eb596e3f73d8282"
+  },
+  {
+    "path": "research/records/pilot-d.json",
+    "bytes": 68924
+  },
+  {
+    "path": "research/records/pilot-d.md",
+    "bytes": 7120,
+    "sha256": "c0898ee5eec7e2868ad782f3a56a9adc299b53782bcdf6523a76ea148c218af0"
+  },
+  {
+    "path": "research/records/pilot-d4.json",
+    "bytes": 61547
+  },
+  {
+    "path": "research/records/pilot-d4.md",
+    "bytes": 8346,
+    "sha256": "21f4f68fbcee358c023c26c3ccd4855ab6ab4720743fcc04d559f8ebc4464834"
+  },
+  {
+    "path": "research/records/track-b-bcp-pilot-16k.json",
+    "bytes": 23009
+  },
+  {
+    "path": "research/records/track-b-bcp-pilot-16k.md",
+    "bytes": 6404,
+    "sha256": "1bc23dc04eba22cb3fe2080cf814f07d157b8de76ceef53f4180a3e88e2b08c0"
+  },
+  {
+    "path": "research/records/track-b-bcp-pilot-5t.json",
+    "bytes": 23594
+  },
+  {
+    "path": "research/records/track-b-bcp-pilot-5t.md",
+    "bytes": 6401,
+    "sha256": "3b1e60d38c79b63005d93edf3f8409b2d46c5a2384fe1e1afea4b2f58d024a72"
+  },
+  {
+    "path": "research/records/track-b-r0.json",
+    "bytes": 13679
+  },
+  {
+    "path": "research/records/track-b-r0.md",
+    "bytes": 4689,
+    "sha256": "f07b7cc541729db1a89f12cd3a8a12016be5a48abcad73c21c061b3cac8e35cc"
+  },
+  {
+    "path": "research/records/track-b-r2a.json",
+    "bytes": 186468
+  },
+  {
+    "path": "research/records/track-b-r2a.md",
+    "bytes": 7173,
+    "sha256": "1048756792c0faaf3067932ee311bab869e7a50da949ec85cdab704163a15702"
+  },
+  {
+    "path": "research/records/track-b-r2b.json",
+    "bytes": 185564
+  },
+  {
+    "path": "research/records/track-b-r2b.md",
+    "bytes": 7557,
+    "sha256": "91fd530b3a50a83f068050b8fe4dac245d462a439393c5e0706638cbab9bf518"
+  },
+  {
+    "path": "research/records/track-b-r2c.json",
+    "bytes": 184997
+  },
+  {
+    "path": "research/records/track-b-r2c.md",
+    "bytes": 7487,
+    "sha256": "ab66a42355e80789f4b119d736601cbefab2dadb39ae723392779ea00a1e5888"
+  },
+  {
+    "path": "research/records/track-b-r2s.json",
+    "bytes": 186537
+  },
+  {
+    "path": "research/records/track-b-r2s.md",
+    "bytes": 8055,
+    "sha256": "cadea9f6dfb443dc36aed1b967b5bedefe6172905ec02f4ca709b7d69568e282"
+  },
+  {
+    "path": "research/records/ws-pilot.json",
+    "bytes": 12701
+  },
+  {
+    "path": "research/records/ws-pilot.md",
+    "bytes": 1973,
+    "sha256": "8f6064fad7659b325aea907b251b642e3d2964d86acf53e449e4102cedd79319"
+  },
+  {
+    "path": "research/schema/experiment_record.v1.json",
+    "bytes": 20878
+  },
+  {
+    "path": "research/schema/rl_run_record.v1.json",
+    "bytes": 26704
+  },
+  {
+    "path": "research/scripts/figures.py",
+    "bytes": 3805,
+    "sha256": "b9c1cb729123ef1b32f48aaa83c0f9a12633bb2a8b42e3aad9f7b80342a296e6"
+  },
+  {
+    "path": "configs/agents/qwen4b-generic.yaml",
+    "bytes": 3789,
+    "sha256": "da1ca436fb05ed7057b7dbb62756c8dd9d9011715fc0b87eb93409451f08c090"
+  },
+  {
+    "path": "configs/agents/qwen4b-tb-bcp.yaml",
+    "bytes": 3889,
+    "sha256": "8601984890e396552c7a955b61a6196e2777703a99b0730d6e0536242fddee44"
+  },
+  {
+    "path": "configs/agents/qwen4b-tb-nomsg.yaml",
+    "bytes": 3696,
+    "sha256": "1a9465cd18963c21075996f5c035be81b4ed585d2103058673d7b8c226830519"
+  },
+  {
+    "path": "configs/agents/qwen4b-tb-searcher.yaml",
+    "bytes": 3015,
+    "sha256": "f4fbccbf17a1d036f0f099cc3a9df8ee049fc471a2fc0ccfe6055cd9cc86c7d0"
+  },
+  {
+    "path": "configs/agents/qwen4b-tb-warm.yaml",
+    "bytes": 4308,
+    "sha256": "b81608df7cea3a19fd864ff38a706bac76494ad89456c526cdbd9356e652e977"
+  },
+  {
+    "path": "configs/agents/qwen4b-tb.yaml",
+    "bytes": 4218,
+    "sha256": "4912ea942496882d4540e8ce2458d853a4959ff7de8d10597faa9912c805f649"
+  },
+  {
+    "path": "configs/agents/searchswarm-native.yaml",
+    "bytes": 5280,
+    "sha256": "ca0b82623a4997e363836974bf5eccbf5a49c42224eaeee2dcc70a5da84c5113"
+  },
+  {
+    "path": "configs/agents/searchswarm-sid.yaml",
+    "bytes": 3639,
+    "sha256": "f0c95eb0785b9f6a0af5e8f6011de354014c26c0062d302e4c5c8c6b72c55aae"
+  },
+  {
+    "path": "configs/agents/tsearch-team.yaml",
+    "bytes": 2482,
+    "sha256": "c1f0940fc8b457db225d8e996a85c4e5c007e04fbf8d561f0318f856930b97ff"
+  },
+  {
+    "path": "configs/agents/wideseek-native.yaml",
+    "bytes": 6377,
+    "sha256": "73a38c7f7d2a40f7b7d99651db0d33060a41bb6d65b38a89e24da2b1b6947ba9"
+  },
+  {
+    "path": "configs/benchmark.yaml",
+    "bytes": 2715,
+    "sha256": "7de318c9beae84e55f25d1a0dca7dd7ef7d31e735d0928b46f04741d2b506a9b"
+  },
+  {
+    "path": "configs/corpora.yaml",
+    "bytes": 1680,
+    "sha256": "7c8a5ee2546680ae8c8478250705f9d10f5758907ea7c35fc72065f04252079a"
+  },
+  {
+    "path": "configs/profiles/recall20.yaml",
+    "bytes": 136,
+    "sha256": "2bdad901f0044f4bff722a2e5b3e315ced53409a718d09b7028ad47c25839a4f"
+  },
+  {
+    "path": "configs/profiles/reference.yaml",
+    "bytes": 121,
+    "sha256": "6a8889de8cd3f3db6650f34f30a5a99420ded6bf8325a2dc4296fcaf99a7f9fe"
+  },
+  {
+    "path": "configs/prompts/team/auto_share.yaml",
+    "bytes": 363,
+    "sha256": "6046397cb35a7528e651220927667f1f60322bf27b0b3e7c8eb81a37cb74c4d3"
+  },
+  {
+    "path": "configs/prompts/team/inbox.md",
+    "bytes": 113,
+    "sha256": "4629c567c6a1d6c88b294621f53a292d54a0ed57b2874eb785a105f20d5f3394"
+  },
+  {
+    "path": "configs/prompts/team/searchswarm_main.md",
+    "bytes": 8224,
+    "sha256": "c3aa9046b8fdcc9c001d5cba62c74a9002f407ce709322246197fd0336675dd8"
+  },
+  {
+    "path": "configs/prompts/team/searchswarm_sub.md",
+    "bytes": 4971,
+    "sha256": "f40a7d0d1047c0f80dca4ab4156e9bdeaa0bcff65c4aab3081b309f65c54d12e"
+  },
+  {
+    "path": "configs/prompts/team/sid_fork_brief.md",
+    "bytes": 238,
+    "sha256": "6093e36f51020a034144ff4a9ff52526035c47d62288fa72cb578308822dfcdf"
+  },
+  {
+    "path": "configs/prompts/team/sid_fresh_brief.md",
+    "bytes": 185,
+    "sha256": "dd8cfd32208e37fda7a40aa37d706758268c951983d2adf96fe6773750fb4a8e"
+  },
+  {
+    "path": "configs/prompts/team/sid_system.md",
+    "bytes": 1517,
+    "sha256": "8585921a6ae3d0a8250868de48ecea68f3313ab3db753f2a4bb635544a69b9d6"
+  },
+  {
+    "path": "configs/prompts/team/tsearch_base.md",
+    "bytes": 435,
+    "sha256": "8f5fa117e485785e82b61dac8e97ede8a284d68b24bc5f715ef2953adf89699c"
+  },
+  {
+    "path": "configs/prompts/team/tsearch_messages.md",
+    "bytes": 439,
+    "sha256": "35659561326c385b245876a8db287a8eed40c74a463c0568dfea00345e6f6b3b"
+  },
+  {
+    "path": "configs/prompts/team/tsearch_peer.md",
+    "bytes": 367,
+    "sha256": "46c0b011c1364d00dfb6f1f2fb79a77f13cc83d0bce01c6bd37d3cb7cca1a908"
+  },
+  {
+    "path": "configs/prompts/team/tsearch_tools.md",
+    "bytes": 151,
+    "sha256": "77ccd042c4a97e50bddd4855cb6e4d9dfdd290b3b5b58af6e77788e819342e94"
+  },
+  {
+    "path": "configs/prompts/team/tsearch_tree.md",
+    "bytes": 433,
+    "sha256": "ae24e66b361eafbd6f1154dfa2bd763b6c4e3c762ba9979746bfe18da0af0b24"
+  },
+  {
+    "path": "configs/prompts/team/wideseek_planner.md",
+    "bytes": 1966,
+    "sha256": "36165fb3c0e576ba44fcbcdb6a9f87a5c05f26caa441dca558ea0df2e33e5130"
+  },
+  {
+    "path": "configs/prompts/team/wideseek_subtask.md",
+    "bytes": 195,
+    "sha256": "6abd7b8f8c648f4efb267cc5947cc8b98a0f50f551e416d492c88b2c851825de"
+  },
+  {
+    "path": "configs/prompts/team/wideseek_task.md",
+    "bytes": 159,
+    "sha256": "6affb2081738f575d115299621428a1ddecf54376ab2d1c5310e80f6f764bc74"
+  },
+  {
+    "path": "configs/prompts/team/wideseek_worker.md",
+    "bytes": 2636,
+    "sha256": "8641fdd8a771f2d86e8ca47ccd488ab9a20feedf19b0d7101ddb22fb8127fa70"
+  },
+  {
+    "path": "configs/prompts/trackb/tb_fork_hint.md",
+    "bytes": 244,
+    "sha256": "04e92829890102a76f051c1b89485c94f533bd3d01a3e024292b7c35461b1a0c"
+  },
+  {
+    "path": "configs/prompts/trackb/tb_searcher.md",
+    "bytes": 908,
+    "sha256": "54fab7228d9fed1acd2b71caaff0d78dd42fdabaad1a598bab2d2110052482f7"
+  },
+  {
+    "path": "configs/prompts/trackb/tb_system.md",
+    "bytes": 1472,
+    "sha256": "6c7c57e83c871788834b6427406bcd2ec7d10a9f63d6ecff997794e534e8bbfb"
+  },
+  {
+    "path": "configs/prompts/trackb/tb_system_nomsg.md",
+    "bytes": 1231,
+    "sha256": "89f530f862656e677c584594ab19ea639347d9029b5e2941095413521b473997"
+  },
+  {
+    "path": "configs/prompts/trackb/tb_system_warm.md",
+    "bytes": 1584,
+    "sha256": "c972a502f235162bfbded5a6981861276dbf11bf84803f031f5b3da924185266"
+  },
+  {
+    "path": "configs/slices/bcp.json",
+    "bytes": 2259
+  },
+  {
+    "path": "configs/slices/opendev.json",
+    "bytes": 25625
+  },
+  {
+    "path": "configs/slices/opentrain.json",
+    "bytes": 217491
+  },
+  {
+    "path": "configs/slices/scifact.json",
+    "bytes": 1342
+  },
+  {
+    "path": "configs/trackb.yaml",
+    "bytes": 3999,
+    "sha256": "39e879b0b518e09b08ed743c26cb414e3d73ed2e8e27df2fac338778a7726ded"
+  },
+  {
+    "path": "configs/variants.yaml",
+    "bytes": 7526,
+    "sha256": "60c7b490883e05d4260c6bc1def2889327ca083d90e2fdb5087de07679ae4f62"
+  },
+  {
+    "path": "data/eval/opendev/dataset.json",
+    "bytes": 1992
+  },
+  {
+    "path": "data/eval/opendev/meta.jsonl",
+    "bytes": 56444
+  },
+  {
+    "path": "data/eval/opendev/qrels.txt",
+    "bytes": 51835
+  },
+  {
+    "path": "data/eval/opendev/queries.jsonl",
+    "bytes": 72935
+  },
+  {
+    "path": "data/eval/opentrain/dataset.json",
+    "bytes": 2100
+  },
+  {
+    "path": "data/eval/opentrain/meta.jsonl",
+    "bytes": 570608
+  },
+  {
+    "path": "data/eval/opentrain/qrels.txt",
+    "bytes": 582271
+  },
+  {
+    "path": "data/eval/opentrain/queries.jsonl",
+    "bytes": 778358
+  },
+  {
+    "path": "data/open/raw/2wiki/.cache/huggingface/.gitignore",
+    "bytes": 1
+  },
+  {
+    "path": "data/open/raw/2wiki/.cache/huggingface/CACHEDIR.TAG",
+    "bytes": 191
+  },
+  {
+    "path": "data/open/raw/2wiki/.cache/huggingface/download/data/train-00000-of-00002.parquet.lock",
+    "bytes": 0
+  },
+  {
+    "path": "data/open/raw/2wiki/.cache/huggingface/download/data/train-00000-of-00002.parquet.metadata",
+    "bytes": 124
+  },
+  {
+    "path": "data/open/raw/2wiki/.cache/huggingface/download/data/train-00001-of-00002.parquet.lock",
+    "bytes": 0
+  },
+  {
+    "path": "data/open/raw/2wiki/.cache/huggingface/download/data/train-00001-of-00002.parquet.metadata",
+    "bytes": 125
+  },
+  {
+    "path": "data/open/raw/2wiki/.cache/huggingface/download/data/validation-00000-of-00001.parquet.lock",
+    "bytes": 0
+  },
+  {
+    "path": "data/open/raw/2wiki/.cache/huggingface/download/data/validation-00000-of-00001.parquet.metadata",
+    "bytes": 125
+  },
+  {
+    "path": "data/open/raw/2wiki/data/train-00000-of-00002.parquet",
+    "bytes": 165708170
+  },
+  {
+    "path": "data/open/raw/2wiki/data/train-00001-of-00002.parquet",
+    "bytes": 164873439
+  },
+  {
+    "path": "data/open/raw/2wiki/data/validation-00000-of-00001.parquet",
+    "bytes": 29505064
+  },
+  {
+    "path": "data/open/raw/hotpot/.cache/huggingface/.gitignore",
+    "bytes": 1
+  },
+  {
+    "path": "data/open/raw/hotpot/.cache/huggingface/CACHEDIR.TAG",
+    "bytes": 191
+  },
+  {
+    "path": "data/open/raw/hotpot/.cache/huggingface/download/distractor/train-00000-of-00002.parquet.lock",
+    "bytes": 0
+  },
+  {
+    "path": "data/open/raw/hotpot/.cache/huggingface/download/distractor/train-00000-of-00002.parquet.metadata",
+    "bytes": 124
+  },
+  {
+    "path": "data/open/raw/hotpot/.cache/huggingface/download/distractor/train-00001-of-00002.parquet.lock",
+    "bytes": 0
+  },
+  {
+    "path": "data/open/raw/hotpot/.cache/huggingface/download/distractor/train-00001-of-00002.parquet.metadata",
+    "bytes": 124
+  },
+  {
+    "path": "data/open/raw/hotpot/.cache/huggingface/download/distractor/validation-00000-of-00001.parquet.lock",
+    "bytes": 0
+  },
+  {
+    "path": "data/open/raw/hotpot/.cache/huggingface/download/distractor/validation-00000-of-00001.parquet.metadata",
+    "bytes": 123
+  },
+  {
+    "path": "data/open/raw/hotpot/distractor/train-00000-of-00002.parquet",
+    "bytes": 165624177
+  },
+  {
+    "path": "data/open/raw/hotpot/distractor/train-00001-of-00002.parquet",
+    "bytes": 166162479
+  },
+  {
+    "path": "data/open/raw/hotpot/distractor/validation-00000-of-00001.parquet",
+    "bytes": 27452575
+  },
+  {
+    "path": "data/open/raw/musique/.cache/huggingface/.gitignore",
+    "bytes": 1
+  },
+  {
+    "path": "data/open/raw/musique/.cache/huggingface/CACHEDIR.TAG",
+    "bytes": 191
+  },
+  {
+    "path": "data/open/raw/musique/.cache/huggingface/download/musique_ans_v1.0_dev.jsonl.lock",
+    "bytes": 0
+  },
+  {
+    "path": "data/open/raw/musique/.cache/huggingface/download/musique_ans_v1.0_dev.jsonl.metadata",
+    "bytes": 125
+  },
+  {
+    "path": "data/open/raw/musique/.cache/huggingface/download/musique_ans_v1.0_train.jsonl.lock",
+    "bytes": 0
+  },
+  {
+    "path": "data/open/raw/musique/.cache/huggingface/download/musique_ans_v1.0_train.jsonl.metadata",
+    "bytes": 124
+  },
+  {
+    "path": "data/open/raw/musique/musique_ans_v1.0_dev.jsonl",
+    "bytes": 30439728
+  },
+  {
+    "path": "data/open/raw/musique/musique_ans_v1.0_train.jsonl",
+    "bytes": 241046755
+  },
+  {
+    "path": "data/pyserini-catalog/367560b4de7d9c3486f666dcc2df7783ca7758f2/lucene/msmarco-v1-doc-impact.json",
+    "bytes": 2145
+  },
+  {
+    "path": "data/pyserini-catalog/367560b4de7d9c3486f666dcc2df7783ca7758f2/lucene/msmarco-v1-passage-impact.json",
+    "bytes": 16414
+  },
+  {
+    "path": "data/pyserini-catalog/367560b4de7d9c3486f666dcc2df7783ca7758f2/lucene/msmarco-v2-doc-segmented-impact.json",
+    "bytes": 1973
+  },
+  {
+    "path": "data/pyserini-catalog/367560b4de7d9c3486f666dcc2df7783ca7758f2/lucene/msmarco-v2-passage-impact.json",
+    "bytes": 2596
+  },
+  {
+    "path": "data/pyserini-catalog/367560b4de7d9c3486f666dcc2df7783ca7758f2/lucene/msmarco-v2.1-doc-segmented-impact.json",
+    "bytes": 842
+  },
+  {
+    "path": "data/wiki18/identity.json",
+    "bytes": 437
+  },
+  {
+    "path": "data/wiki18/index/_h.fdm",
+    "bytes": 7468
+  },
+  {
+    "path": "data/wiki18/index/_h.fdt",
+    "bytes": 8766309168
+  },
+  {
+    "path": "data/wiki18/index/_h.fdx",
+    "bytes": 624844
+  },
+  {
+    "path": "data/wiki18/index/_h.fnm",
+    "bytes": 348
+  },
+  {
+    "path": "data/wiki18/index/_h.nvd",
+    "bytes": 21015383
+  },
+  {
+    "path": "data/wiki18/index/_h.nvm",
+    "bytes": 103
+  },
+  {
+    "path": "data/wiki18/index/_h.si",
+    "bytes": 534
+  },
+  {
+    "path": "data/wiki18/index/_h_Lucene104_0.doc",
+    "bytes": 1949805014
+  },
+  {
+    "path": "data/wiki18/index/_h_Lucene104_0.psm",
+    "bytes": 104
+  },
+  {
+    "path": "data/wiki18/index/_h_Lucene104_0.tim",
+    "bytes": 152266976
+  },
+  {
+    "path": "data/wiki18/index/_h_Lucene104_0.tip",
+    "bytes": 3552467
+  },
+  {
+    "path": "data/wiki18/index/_h_Lucene104_0.tmd",
+    "bytes": 228
+  },
+  {
+    "path": "data/wiki18/index/_h_Lucene90_0.dvd",
+    "bytes": 185028582
+  },
+  {
+    "path": "data/wiki18/index/_h_Lucene90_0.dvm",
+    "bytes": 6891
+  },
+  {
+    "path": "data/wiki18/index/segments_2",
+    "bytes": 155
+  },
+  {
+    "path": "data/wiki18/index/write.lock",
+    "bytes": 0
+  },
+  {
+    "path": "data/wiki18/registry.tsv",
+    "bytes": 1628086632
+  },
+  {
+    "path": "data/wiki18/titles.tsv",
+    "bytes": 126523668
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0000/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0000/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0000/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0000/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0000/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0000/tokenizer_config.json",
+    "bytes": 375
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0000/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0001/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0001/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0001/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0001/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0001/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0001/tokenizer_config.json",
+    "bytes": 375
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0001/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0005/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0005/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0005/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0005/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0005/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0005/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0005/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0009/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0009/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0009/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0009/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0009/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0009/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0009/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0012/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0012/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0012/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0012/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0012/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0012/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0012/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0013/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0013/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0013/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0013/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0013/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0013/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0013/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0015/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0015/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0015/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0015/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0015/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0015/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0015/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0019/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0019/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0019/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0019/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0019/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0019/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0019/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0020/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0020/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0020/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0020/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0020/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0020/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0020/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0021/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0021/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0021/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0021/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0021/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0021/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0021/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0025/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0025/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0025/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0025/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0025/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0025/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0025/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0026/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0026/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0026/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0026/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0026/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0026/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0026/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0029/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0029/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0029/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0029/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0029/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0029/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0029/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0031/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0031/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0031/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0031/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0031/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0031/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0031/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0032/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0032/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0032/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0032/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0032/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0032/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0032/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0034/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0034/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0034/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0034/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0034/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0034/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0034/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0036/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0036/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0036/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0036/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0036/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0036/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0036/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0037/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0037/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0037/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0037/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0037/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0037/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0037/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0039/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0039/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0039/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0039/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0039/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0039/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0039/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0040/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0040/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0040/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0040/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0040/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0040/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0040/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0042/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0042/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0042/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0042/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0042/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0042/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0042/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0043/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0043/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0043/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0043/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0043/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0043/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0043/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0044/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0044/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0044/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0044/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0044/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0044/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0044/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0046/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0046/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0046/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0046/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0046/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0046/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0046/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0048/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0048/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0048/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0048/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0048/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0048/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0048/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0050/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0050/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0050/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0050/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0050/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0050/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0050/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0052/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0052/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0052/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0052/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0052/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0052/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0052/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0054/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0054/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0054/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0054/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0054/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0054/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0054/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0056/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0056/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0056/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0056/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0056/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0056/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0056/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0058/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0058/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0058/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0058/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0058/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0058/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0058/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0060/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0060/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0060/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0060/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0060/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0060/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0060/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0062/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0062/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0062/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0062/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0062/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0062/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0062/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0063/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0063/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0063/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0063/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0063/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0063/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0063/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0066/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0066/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0066/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0066/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0066/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0066/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0066/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0067/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0067/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0067/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0067/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0067/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0067/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0067/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0071/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0071/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0071/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0071/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0071/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0071/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0071/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0072/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0072/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0072/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0072/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0072/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0072/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0072/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0075/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0075/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0075/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0075/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0075/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0075/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0075/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0076/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0076/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0076/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0076/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0076/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0076/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0076/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0078/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0078/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0078/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0078/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0078/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0078/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0078/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0079/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0079/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0079/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0079/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0079/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0079/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0079/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0080/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0080/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0080/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0080/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0080/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0080/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0080/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0082/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0082/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0082/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0082/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0082/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0082/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0082/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0098/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0098/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0098/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0098/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0098/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0098/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0098/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0100/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0100/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0100/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0100/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0100/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0100/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2a/0100/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0001/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0001/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0001/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0001/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0001/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0001/tokenizer_config.json",
+    "bytes": 375
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0001/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0020/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0020/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0020/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0020/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0020/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0020/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0020/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0040/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0040/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0040/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0040/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0040/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0040/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0040/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0060/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0060/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0060/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0060/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0060/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0060/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0060/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0063/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0063/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0063/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0063/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0063/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0063/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0063/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0080/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0080/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0080/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0080/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0080/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0080/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0080/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0100/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0100/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0100/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0100/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0100/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0100/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2b/0100/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0000/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0000/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0000/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0000/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0000/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0000/tokenizer_config.json",
+    "bytes": 375
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0000/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0001/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0001/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0001/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0001/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0001/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0001/tokenizer_config.json",
+    "bytes": 375
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0001/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0020/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0020/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0020/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0020/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0020/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0020/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0020/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0040/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0040/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0040/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0040/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0040/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0040/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0040/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0060/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0060/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0060/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0060/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0060/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0060/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0060/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0080/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0080/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0080/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0080/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0080/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0080/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0080/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0100/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0100/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0100/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0100/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0100/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0100/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2c/0100/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0000/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0000/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0000/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0000/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0000/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0000/tokenizer_config.json",
+    "bytes": 375
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0000/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0020/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0020/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0020/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0020/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0020/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0020/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0020/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0040/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0040/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0040/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0040/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0040/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0040/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0040/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0060/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0060/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0060/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0060/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0060/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0060/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0060/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0080/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0080/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0080/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0080/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0080/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0080/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0080/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0100/README.md",
+    "bytes": 5271
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0100/adapter_config.json",
+    "bytes": 1363
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0100/adapter_model.safetensors",
+    "bytes": 264308896
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0100/chat_template.jinja",
+    "bytes": 4040
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0100/tokenizer.json",
+    "bytes": 11423114
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0100/tokenizer_config.json",
+    "bytes": 376
+  },
+  {
+    "path": "runs/track-b/checkpoints/tb-r2s/0100/training_args.bin",
+    "bytes": 6545
+  },
+  {
+    "path": "runs/track-b/dashboard.html",
+    "bytes": 131171
+  },
+  {
+    "path": "runs/track-b/digests.json",
+    "bytes": 13334
+  },
+  {
+    "path": "runs/track-b/r0/checks.json",
+    "bytes": 760
+  },
+  {
+    "path": "runs/track-b/r0/clock.json",
+    "bytes": 52
+  },
+  {
+    "path": "runs/track-b/r0/config.json",
+    "bytes": 2630
+  },
+  {
+    "path": "runs/track-b/r0/episodes.jsonl",
+    "bytes": 6864043
+  },
+  {
+    "path": "runs/track-b/r0/eval_temperature.json",
+    "bytes": 392
+  },
+  {
+    "path": "runs/track-b/r0/evals/ref-TB-coord.jsonl",
+    "bytes": 35015
+  },
+  {
+    "path": "runs/track-b/r0/evals/ref-TB-single.jsonl",
+    "bytes": 34719
+  },
+  {
+    "path": "runs/track-b/r0/evals/ref-TB-width.jsonl",
+    "bytes": 34854
+  },
+  {
+    "path": "runs/track-b/r0/evals/sweep-t0.3.jsonl",
+    "bytes": 34414
+  },
+  {
+    "path": "runs/track-b/r0/evals/sweep-t0.7.jsonl",
+    "bytes": 34519
+  },
+  {
+    "path": "runs/track-b/r0/evals/sweep-t1.jsonl",
+    "bytes": 34227
+  },
+  {
+    "path": "runs/track-b/r0/evals.jsonl",
+    "bytes": 2427
+  },
+  {
+    "path": "runs/track-b/r0/filtered_pool.json",
+    "bytes": 60254
+  },
+  {
+    "path": "runs/track-b/r0/pool.jsonl",
+    "bytes": 515039
+  },
+  {
+    "path": "runs/track-b/r1/clock.json",
+    "bytes": 50
+  },
+  {
+    "path": "runs/track-b/r1/config.json",
+    "bytes": 2630
+  },
+  {
+    "path": "runs/track-b/r1/episodes.jsonl",
+    "bytes": 706155
+  },
+  {
+    "path": "runs/track-b/r1/manifest.json",
+    "bytes": 835
+  },
+  {
+    "path": "runs/track-b/r1/verified.json",
+    "bytes": 3616
+  },
+  {
+    "path": "runs/track-b/r1/warmstart.json",
+    "bytes": 20613
+  },
+  {
+    "path": "runs/track-b/r2a/clock.json",
+    "bytes": 50
+  },
+  {
+    "path": "runs/track-b/r2a/config.json",
+    "bytes": 2630
+  },
+  {
+    "path": "runs/track-b/r2a/episodes.jsonl",
+    "bytes": 10849566
+  },
+  {
+    "path": "runs/track-b/r2a/evals/extra-ckpt100-TB-width3-a3-s0000-t0.7-r0.jsonl",
+    "bytes": 37784
+  },
+  {
+    "path": "runs/track-b/r2a/evals/step0001.jsonl",
+    "bytes": 34743
+  },
+  {
+    "path": "runs/track-b/r2a/evals/step0020.jsonl",
+    "bytes": 35026
+  },
+  {
+    "path": "runs/track-b/r2a/evals/step0040.jsonl",
+    "bytes": 35085
+  },
+  {
+    "path": "runs/track-b/r2a/evals/step0043.jsonl",
+    "bytes": 35138
+  },
+  {
+    "path": "runs/track-b/r2a/evals/step0060.jsonl",
+    "bytes": 35141
+  },
+  {
+    "path": "runs/track-b/r2a/evals/step0080.jsonl",
+    "bytes": 35042
+  },
+  {
+    "path": "runs/track-b/r2a/evals/step0098.jsonl",
+    "bytes": 34937
+  },
+  {
+    "path": "runs/track-b/r2a/evals/step0100.jsonl",
+    "bytes": 34763
+  },
+  {
+    "path": "runs/track-b/r2a/evals.jsonl",
+    "bytes": 4054
+  },
+  {
+    "path": "runs/track-b/r2a/manifest.json",
+    "bytes": 836
+  },
+  {
+    "path": "runs/track-b/r2a/skipped_steps.jsonl",
+    "bytes": 330
+  },
+  {
+    "path": "runs/track-b/r2a/status.json",
+    "bytes": 1231
+  },
+  {
+    "path": "runs/track-b/r2a/steps.jsonl",
+    "bytes": 167554
+  },
+  {
+    "path": "runs/track-b/r2a/verified.json",
+    "bytes": 3616
+  },
+  {
+    "path": "runs/track-b/r2b/clock.json",
+    "bytes": 49
+  },
+  {
+    "path": "runs/track-b/r2b/config.json",
+    "bytes": 2630
+  },
+  {
+    "path": "runs/track-b/r2b/episodes.jsonl",
+    "bytes": 1154456
+  },
+  {
+    "path": "runs/track-b/r2b/evals/extra-ckpt100-TB-single-a1-s0060-t0.7-r0.jsonl",
+    "bytes": 38174
+  },
+  {
+    "path": "runs/track-b/r2b/evals/extra-ckpt100-TB-width-s0060-t0.7-r0.jsonl",
+    "bytes": 38012
+  },
+  {
+    "path": "runs/track-b/r2b/evals/extra-ckpt100-TB-width3-a3-s0060-t0.7-r0.jsonl",
+    "bytes": 38390
+  },
+  {
+    "path": "runs/track-b/r2b/evals/step0001.jsonl",
+    "bytes": 34632
+  },
+  {
+    "path": "runs/track-b/r2b/evals/step0020.jsonl",
+    "bytes": 34954
+  },
+  {
+    "path": "runs/track-b/r2b/evals/step0040.jsonl",
+    "bytes": 34670
+  },
+  {
+    "path": "runs/track-b/r2b/evals/step0060.jsonl",
+    "bytes": 35170
+  },
+  {
+    "path": "runs/track-b/r2b/evals/step0063.jsonl",
+    "bytes": 35045
+  },
+  {
+    "path": "runs/track-b/r2b/evals/step0080.jsonl",
+    "bytes": 34895
+  },
+  {
+    "path": "runs/track-b/r2b/evals/step0100.jsonl",
+    "bytes": 35122
+  },
+  {
+    "path": "runs/track-b/r2b/evals.jsonl",
+    "bytes": 4430
+  },
+  {
+    "path": "runs/track-b/r2b/manifest.json",
+    "bytes": 759
+  },
+  {
+    "path": "runs/track-b/r2b/status.json",
+    "bytes": 766
+  },
+  {
+    "path": "runs/track-b/r2b/steps.jsonl",
+    "bytes": 166875
+  },
+  {
+    "path": "runs/track-b/r2b/verified.json",
+    "bytes": 655
+  },
+  {
+    "path": "runs/track-b/r2c/clock.json",
+    "bytes": 52
+  },
+  {
+    "path": "runs/track-b/r2c/config.json",
+    "bytes": 2630
+  },
+  {
+    "path": "runs/track-b/r2c/episodes.jsonl",
+    "bytes": 1170311
+  },
+  {
+    "path": "runs/track-b/r2c/evals/step0001.jsonl",
+    "bytes": 34483
+  },
+  {
+    "path": "runs/track-b/r2c/evals/step0020.jsonl",
+    "bytes": 34871
+  },
+  {
+    "path": "runs/track-b/r2c/evals/step0040.jsonl",
+    "bytes": 34824
+  },
+  {
+    "path": "runs/track-b/r2c/evals/step0060.jsonl",
+    "bytes": 34924
+  },
+  {
+    "path": "runs/track-b/r2c/evals/step0080.jsonl",
+    "bytes": 35039
+  },
+  {
+    "path": "runs/track-b/r2c/evals/step0100.jsonl",
+    "bytes": 34889
+  },
+  {
+    "path": "runs/track-b/r2c/evals.jsonl",
+    "bytes": 2682
+  },
+  {
+    "path": "runs/track-b/r2c/manifest.json",
+    "bytes": 680
+  },
+  {
+    "path": "runs/track-b/r2c/skipped_steps.jsonl",
+    "bytes": 324
+  },
+  {
+    "path": "runs/track-b/r2c/status.json",
+    "bytes": 1222
+  },
+  {
+    "path": "runs/track-b/r2c/steps.jsonl",
+    "bytes": 167787
+  },
+  {
+    "path": "runs/track-b/r2c/verified.json",
+    "bytes": 654
+  },
+  {
+    "path": "runs/track-b/r2c-warm/clock.json",
+    "bytes": 50
+  },
+  {
+    "path": "runs/track-b/r2c-warm/config.json",
+    "bytes": 2630
+  },
+  {
+    "path": "runs/track-b/r2c-warm/episodes.jsonl",
+    "bytes": 713876
+  },
+  {
+    "path": "runs/track-b/r2c-warm/manifest.json",
+    "bytes": 685
+  },
+  {
+    "path": "runs/track-b/r2c-warm/verified.json",
+    "bytes": 659
+  },
+  {
+    "path": "runs/track-b/r2c-warm/warmstart.json",
+    "bytes": 40352
+  },
+  {
+    "path": "runs/track-b/r2s/clock.json",
+    "bytes": 51
+  },
+  {
+    "path": "runs/track-b/r2s/config.json",
+    "bytes": 2759
+  },
+  {
+    "path": "runs/track-b/r2s/episodes.jsonl",
+    "bytes": 1178625
+  },
+  {
+    "path": "runs/track-b/r2s/evals/extra-ckpt100-TB-width-a4-s0080-t0.7-r0.jsonl",
+    "bytes": 38223
+  },
+  {
+    "path": "runs/track-b/r2s/evals/extra-ckpt100-TB-width3-a3-s0080-t0.7-r0.jsonl",
+    "bytes": 38365
+  },
+  {
+    "path": "runs/track-b/r2s/evals/extra-ckpt100-TB-width3-a3-s0100-t0.7-r0.jsonl",
+    "bytes": 38526
+  },
+  {
+    "path": "runs/track-b/r2s/evals/step0000.jsonl",
+    "bytes": 34418
+  },
+  {
+    "path": "runs/track-b/r2s/evals/step0020.jsonl",
+    "bytes": 34746
+  },
+  {
+    "path": "runs/track-b/r2s/evals/step0040.jsonl",
+    "bytes": 34859
+  },
+  {
+    "path": "runs/track-b/r2s/evals/step0060.jsonl",
+    "bytes": 35017
+  },
+  {
+    "path": "runs/track-b/r2s/evals/step0080.jsonl",
+    "bytes": 35045
+  },
+  {
+    "path": "runs/track-b/r2s/evals/step0100.jsonl",
+    "bytes": 35054
+  },
+  {
+    "path": "runs/track-b/r2s/evals.jsonl",
+    "bytes": 3956
+  },
+  {
+    "path": "runs/track-b/r2s/manifest.json",
+    "bytes": 7926
+  },
+  {
+    "path": "runs/track-b/r2s/skipped_steps.jsonl",
+    "bytes": 334
+  },
+  {
+    "path": "runs/track-b/r2s/status.json",
+    "bytes": 1221
+  },
+  {
+    "path": "runs/track-b/r2s/steps.jsonl",
+    "bytes": 166904
+  },
+  {
+    "path": "runs/track-b/r2s/verified.json",
+    "bytes": 577
+  },
+  {
+    "path": "runs/track-b/smoke/evals/old-step.jsonl",
+    "bytes": 701
+  },
+  {
+    "path": "runs/track-b/smoke/smoke.json",
+    "bytes": 2967
+  },
+  {
+    "path": "logs/colab-rl/autopull.log",
+    "bytes": 18241
+  },
+  {
+    "path": "logs/colab-rl/hold.beat",
+    "bytes": 70
+  },
+  {
+    "path": "logs/colab-rl/hold.cell.py",
+    "bytes": 2042,
+    "sha256": "4c0751ffcfbf8e660ef8ae0442d36e7dd6372ff9f726b15ae6885c119a93ada0"
+  },
+  {
+    "path": "logs/colab-rl/hold.log",
+    "bytes": 99490
+  },
+  {
+    "path": "logs/colab-rl/r2b.log",
+    "bytes": 129557
+  },
+  {
+    "path": "logs/colab-rl/session-r2b.log",
+    "bytes": 1825
+  },
+  {
+    "path": "logs/colab-rl/session-r2s.log",
+    "bytes": 1182243
+  },
+  {
+    "path": "logs/trackb/bootstrap.json",
+    "bytes": 450
+  },
+  {
+    "path": "logs/trackb/check.json",
+    "bytes": 758
+  },
+  {
+    "path": "logs/trackb/drive_sync.json",
+    "bytes": 713
+  },
+  {
+    "path": "logs/trackb/gateway.log",
+    "bytes": 93748911
+  },
+  {
+    "path": "logs/trackb/gw-restart.log",
+    "bytes": 62
+  },
+  {
+    "path": "logs/trackb/launch_r2b.sh",
+    "bytes": 1968
+  },
+  {
+    "path": "logs/trackb/launch_r2s.sh",
+    "bytes": 4493
+  },
+  {
+    "path": "logs/trackb/r1.log",
+    "bytes": 186019
+  },
+  {
+    "path": "logs/trackb/r2a.log",
+    "bytes": 888250
+  },
+  {
+    "path": "logs/trackb/r2b.log",
+    "bytes": 610321
+  },
+  {
+    "path": "logs/trackb/r2c-warm.log",
+    "bytes": 310289
+  },
+  {
+    "path": "logs/trackb/r2c.log",
+    "bytes": 611100
+  },
+  {
+    "path": "logs/trackb/r2s.log",
+    "bytes": 1140473
+  },
+  {
+    "path": "logs/trackb/run_session_r2c.sh",
+    "bytes": 1195
+  },
+  {
+    "path": "logs/trackb/search.log",
+    "bytes": 27549019
+  },
+  {
+    "path": "logs/trackb/session-r0.log",
+    "bytes": 119036
+  },
+  {
+    "path": "logs/trackb/session-r2a.log",
+    "bytes": 677156
+  },
+  {
+    "path": "logs/trackb/session-r2b.log",
+    "bytes": 395151
+  },
+  {
+    "path": "logs/trackb/session-r2c.log",
+    "bytes": 921856
+  },
+  {
+    "path": "logs/trackb/session-r2s.log",
+    "bytes": 1191558
+  },
+  {
+    "path": "logs/trackb/up-bcp.log",
+    "bytes": 491
+  },
+  {
+    "path": "logs/trackb/up-r2c.log",
+    "bytes": 491
+  },
+  {
+    "path": "logs/trackb/vllm-bcp.log",
+    "bytes": 70761
+  },
+  {
+    "path": "models/tsearch-tokenizer.json",
+    "bytes": 19989325
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/UPLOAD-INSTRUCTIONS.txt",
+    "bytes": 1743
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/adapter_checks.json",
+    "bytes": 7035
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/all_evaluations.csv",
+    "bytes": 3570,
+    "sha256": "56afaf41a384fe41475554da110883305bd90888cdbd6736b8b67fc120277f8b"
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/audit.py",
+    "bytes": 16345,
+    "sha256": "1acbfa3f2de312696443efcd8d0b179561496593e68d9ad1fc21c56b9ada28e0"
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/audit_environment.json",
+    "bytes": 179
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/audit_summary.json",
+    "bytes": 373
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/checkpoint_checks.json",
+    "bytes": 20861
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/commercial_sources.json",
+    "bytes": 1757
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/comparisons.csv",
+    "bytes": 3712,
+    "sha256": "22586717cad02d6285178f68467cb6cea42cabcd922ad78ce3774a1e1e26ec73"
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/data_checks.json",
+    "bytes": 2516
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/datasets/opendev_manifest.json",
+    "bytes": 1992
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/datasets/opendev_slices.json",
+    "bytes": 25625
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/datasets/opentrain_manifest.json",
+    "bytes": 2100
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/evaluation_checks.json",
+    "bytes": 14063
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/main_results.csv",
+    "bytes": 2451,
+    "sha256": "09bef881e6ded9a696c101ecd1b7111d21f3d5296aa4f4350388f4faef9c4714"
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/per_query_scores.csv",
+    "bytes": 352644,
+    "sha256": "661a739479141de08bd4496756779f16fc114102ebd8ea07547d20abdb9917c8"
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/reproduce.txt",
+    "bytes": 1809
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/reproduce_scores.py",
+    "bytes": 1689,
+    "sha256": "4ee8caa44c58b63996b0248fe809065dc6586deafa91ed95f02a1054f16b3991"
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/source_comparisons.csv",
+    "bytes": 5494,
+    "sha256": "bd54c8c22dc313290e95f085c12e2077242bd43a4e94e9de27c73ea9279091cc"
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/track-a/bcp-dev.json",
+    "bytes": 43046
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/track-a/pilot-d.json",
+    "bytes": 68924
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/track-a/pilot-d4.json",
+    "bytes": 61547
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/track-a/track-b-bcp-pilot-16k.json",
+    "bytes": 23009
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/track-a/track-b-bcp-pilot-5t.json",
+    "bytes": 23594
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/track-a/ws-pilot.json",
+    "bytes": 12701
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/anc/training_checks.json",
+    "bytes": 2858
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/arxiv-source.zip",
+    "bytes": 329816
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/figures/development_intervals.png",
+    "bytes": 86282
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/figures/learning_curves.png",
+    "bytes": 133729
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/main.pdf",
+    "bytes": 327384
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/main.tex",
+    "bytes": 45929,
+    "sha256": "544d96cd38a8874eee32c848109fca1908094a8355cb04880d480dbdf2f0b887"
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/paper.md",
+    "bytes": 41350,
+    "sha256": "c9bb91a586accbfea8a2fb8138b31802bab4506ff5a4f0a8e3f712abc2ccf319"
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/preparation_checks.json",
+    "bytes": 569
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/review_changes.json",
+    "bytes": 406
+  },
+  {
+    "path": "whitepaper/arxiv-submission-2026-11-27/submission_metadata.json",
+    "bytes": 1649
+  },
+  {
+    "path": "whitepaper/figures/fig1_learning_curves.png",
+    "bytes": 277491
+  },
+  {
+    "path": "whitepaper/figures/fig2_architecture_comparison.png",
+    "bytes": 200173
+  },
+  {
+    "path": "whitepaper/figures/fig3_dataset_and_efficiency.png",
+    "bytes": 245030
+  },
+  {
+    "path": "whitepaper/scripts/generate_figures.py",
+    "bytes": 13563,
+    "sha256": "e1e905027845a41d1bb038367085f8fa7d64af72a2d6131b19b2cccf1ef35bf6"
+  },
+  {
+    "path": "whitepaper/whitepaper.md",
+    "bytes": 36245,
+    "sha256": "8af64f407f295c0c85665a0416838609c88c1486665362839b6c12911cf97b98"
+  },
+  {
+    "path": "whitepaper/whitepaper_research_revision_2026-11-27.md",
+    "bytes": 34920,
+    "sha256": "99d3f4194cbd25f4792e1ea22ceb9a2a714048a6c16ed9ab3722d17ef72d2e7f"
+  },
+  {
+    "path": "evaluation/src/sid_eval/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "evaluation/src/sid_eval/astra.py",
+    "bytes": 18540,
+    "sha256": "9bb36311bace355e6ec0fdece9d8533b534f1c7dadf1dce03160aef715db958f"
+  },
+  {
+    "path": "evaluation/src/sid_eval/bm25_mcp.py",
+    "bytes": 6723,
+    "sha256": "7b2d4b8a41b105904496db63accf179cf7f7186d1e4cee28df9403f6aafe33a2"
+  },
+  {
+    "path": "evaluation/src/sid_eval/cli.py",
+    "bytes": 12340,
+    "sha256": "507ca1c40937ac98415ba5142d76eba008b172db02da57edd76f2c21f9827e25"
+  },
+  {
+    "path": "evaluation/src/sid_eval/compare.py",
+    "bytes": 3766,
+    "sha256": "424981079f2ee9503d40871be78e69dedfb8ffbedc7792663ffa5e4e2ee817cc"
+  },
+  {
+    "path": "evaluation/src/sid_eval/datasets.py",
+    "bytes": 17822,
+    "sha256": "a818a9af61806bc229c6463c61ad99124bf6d6f71d25b3a4b713cd5b7138e829"
+  },
+  {
+    "path": "evaluation/src/sid_eval/metrics.py",
+    "bytes": 2628,
+    "sha256": "e7ec38d160719318184d5b3bb278d216db671940df7b01cb739a0c7e0c8a8878"
+  },
+  {
+    "path": "evaluation/src/sid_eval/progress.py",
+    "bytes": 5605,
+    "sha256": "ac9f25cfc1202c4597a65ff9154b71b67247aaf99e3f57bda92a3023104b0d90"
+  },
+  {
+    "path": "evaluation/src/sid_eval/publish.py",
+    "bytes": 7137,
+    "sha256": "ee3857ac86641c6205e1445d948f1869160662c585cd37a7127da9d814707e59"
+  },
+  {
+    "path": "evaluation/src/sid_eval/report.py",
+    "bytes": 9467,
+    "sha256": "fc6c52f84544031c92f3ef78e7ed7a6cc2fee46c3fce20348b3d239fb5441e0f"
+  },
+  {
+    "path": "evaluation/src/sid_eval/research.py",
+    "bytes": 48274,
+    "sha256": "5a7085f37b1ea7fcb2f91040107656e034a8b7a0a28a72c06f64a25b792eb305"
+  },
+  {
+    "path": "evaluation/src/sid_eval/runner.py",
+    "bytes": 28342,
+    "sha256": "f5948e737feb6ebf3d35233851e0233e44856ba5bdffcfa46c6d9a6ebd1295cd"
+  },
+  {
+    "path": "evaluation/src/sid_eval/scoring.py",
+    "bytes": 9748,
+    "sha256": "9ec7451d8aec98008a101d421d83c038bcaa169ee4a778b6f5a907d12b4a08a0"
+  },
+  {
+    "path": "evaluation/src/sid_eval/slices.py",
+    "bytes": 2989,
+    "sha256": "a775a2e958a22be81d8da807348b03018a22a41df620b6fdb36152edd3d25bac"
+  },
+  {
+    "path": "evaluation/src/sid_eval/team_metrics.py",
+    "bytes": 9486,
+    "sha256": "eb2defb5f0a9fd5d1a86519e4fa99ec46aafbdfbd968e68ff7cb299a198fc70f"
+  },
+  {
+    "path": "evaluation/src/sid_eval/telemetry.py",
+    "bytes": 18835,
+    "sha256": "f17d971c81fd1f2868557a3a6d69705a1cb85deb1d1a9ba2e125bf60000f2374"
+  },
+  {
+    "path": "evaluation/src/sid_eval/trajectories.py",
+    "bytes": 11373,
+    "sha256": "19b70a5def3e56c79210b75ae62a2d17c9d7b4fda56411ce41949343b3e2e561"
+  },
+  {
+    "path": "training/src/sid_train/__init__.py",
+    "bytes": 329,
+    "sha256": "485c2e12f096dc995dea59742f96e48426e2cbe733811f901deb76b1c52bda75"
+  },
+  {
+    "path": "training/src/sid_train/art_api.py",
+    "bytes": 12993,
+    "sha256": "55a7c167f15b40203f58b5abe4605e4161345407790cacafd9900415d0bf8555"
+  },
+  {
+    "path": "training/src/sid_train/cli.py",
+    "bytes": 9106,
+    "sha256": "ae7f0b625f4710acd3098ec367f5ed151578916528dcd6a2db6bfaaa8bf6ee06"
+  },
+  {
+    "path": "training/src/sid_train/evaluate.py",
+    "bytes": 10467,
+    "sha256": "e3c7e21c494b04851e1ac2e8634778811723f4745769e2f23f04e4d1b01e74e1"
+  },
+  {
+    "path": "training/src/sid_train/proxy.py",
+    "bytes": 6758,
+    "sha256": "71b15595c84f7ea834b608a7dc18cd35412103bdd3eb75528a8c70cdb7273fb4"
+  },
+  {
+    "path": "training/src/sid_train/prune.py",
+    "bytes": 6736,
+    "sha256": "d91fb9baa9470296bbcf6691627da4e2dd3c8f5616e65eb16477a863ed96b309"
+  },
+  {
+    "path": "training/src/sid_train/reward.py",
+    "bytes": 2665,
+    "sha256": "4dd940ee3df2491c77ce1cb0e741e89a3dc4ef67391b815334904ca045282906"
+  },
+  {
+    "path": "training/src/sid_train/rollout.py",
+    "bytes": 7265,
+    "sha256": "e4faba48b06754dcf54e183fcb81527d0951b0a11b0fcf2a1c0014792337bb49"
+  },
+  {
+    "path": "training/src/sid_train/runtime.py",
+    "bytes": 4953,
+    "sha256": "0581255c799c21b01b3654c16833d6323e5b334fdf5c035132e57e8680ed576e"
+  },
+  {
+    "path": "training/src/sid_train/settings.py",
+    "bytes": 2967,
+    "sha256": "a187a22dcf940287a268ef58d50c4b3a6b2705cc8ea0b6e53574b933e06c4b50"
+  },
+  {
+    "path": "training/src/sid_train/smoke.py",
+    "bytes": 5957,
+    "sha256": "ff6023cea30ae04fc8c028f53d8e19877adde3f627efc8246e11ebb2a4b66043"
+  },
+  {
+    "path": "training/src/sid_train/train.py",
+    "bytes": 9707,
+    "sha256": "ba5df5ec1f562400e0704eec57dd4038e39b50e64b1782ad5fc5621ac3e5b084"
+  },
+  {
+    "path": "training/src/sid_train/trajectory.py",
+    "bytes": 5981,
+    "sha256": "24dbe7b07f95bfa15072a2a009022421e9ae0f119ff59cb16c0ea24dceb183be"
+  },
+  {
+    "path": "training/src/sid_train/warmstart.py",
+    "bytes": 6520,
+    "sha256": "b35b1bd56d205389849a511a415727d7bf854bb2446061294de0cb26d803b3df"
+  },
+  {
+    "path": "orchestrator/src/sid_orchestrator/__init__.py",
+    "bytes": 1309,
+    "sha256": "c04cec2becc3a143cdf2ebb634ae0f5759c57437e55ef723bc5c4a141ef9c35e"
+  },
+  {
+    "path": "orchestrator/src/sid_orchestrator/config.py",
+    "bytes": 4697,
+    "sha256": "d8d87fd19f3cf28fa16e738f5624d79d7afd1752517651e489d21b1bf91ae677"
+  },
+  {
+    "path": "orchestrator/src/sid_orchestrator/coordinator.py",
+    "bytes": 18156,
+    "sha256": "d236c3a2465eb798c7bff801dc665c59fcbbc616203b6b3645917c5bc6d70f26"
+  },
+  {
+    "path": "orchestrator/src/sid_orchestrator/fusion.py",
+    "bytes": 1620,
+    "sha256": "f1fcfe3809ea70554faa99bbc83777c5a950508f15d6a0b12a92536ae793b1eb"
+  },
+  {
+    "path": "orchestrator/src/sid_orchestrator/graph.py",
+    "bytes": 20771,
+    "sha256": "36fe48fb08686b1f61847e5c5a0a9536060e085472ed629c9e76e2ad971232e1"
+  },
+  {
+    "path": "orchestrator/src/sid_orchestrator/orchestrator.py",
+    "bytes": 3332,
+    "sha256": "d439c9cc22cd5c6eed4da9b176611404a89b4efe847a9700d7e2aa47e0b15127"
+  },
+  {
+    "path": "orchestrator/src/sid_orchestrator/reading.py",
+    "bytes": 7799,
+    "sha256": "c7a36a826212e9ee4ea3d0495624c486b3b1afe2a3897c0cb134df03da76c863"
+  },
+  {
+    "path": "orchestrator/src/sid_orchestrator/retry.py",
+    "bytes": 1624,
+    "sha256": "f7b111f83b86e27405227173e8c1112999b0133a9cd7ceaa990c20c4d938f743"
+  },
+  {
+    "path": "orchestrator/src/sid_orchestrator/runners.py",
+    "bytes": 6346,
+    "sha256": "9e4498b0390bed6704f7b36b1f972a37f8504c53eaecfdcdfa4c923ad5a3bf2d"
+  },
+  {
+    "path": "orchestrator/src/sid_orchestrator/variants.py",
+    "bytes": 7214,
+    "sha256": "606141bc48ae97fd16aa914381fae03745aef242318c516841236f65f7785911"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/app.py",
+    "bytes": 18997,
+    "sha256": "89394a4dac639582be9a1214bb86ac98eae1ee5499c737b146062f4e78526264"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/instrumentation.py",
+    "bytes": 10937,
+    "sha256": "f6ef16a05c91c0cd829d6b2328f9e12fd51b38f03c46191a334dd56153fc2552"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/jobs.py",
+    "bytes": 7431,
+    "sha256": "22ba991f67cef2b8cd483a5fb237c7603d06fca0b24703c198794f15d7cbbcd8"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/profiles.py",
+    "bytes": 1805,
+    "sha256": "f66cb1f39f155dc6dfc76eabace08090ea060113a18660bf788af0719338cb5c"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/session.py",
+    "bytes": 9872,
+    "sha256": "801ed6630aec82c6510c6ee507b6714e62e42de5541e0e7f9723a852db108fe6"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/settings.py",
+    "bytes": 2175,
+    "sha256": "49651d6635582936e2c47ad0310ad7ffb3084d5bb4bfa60d0c43fee3fd91a6a2"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/slots.py",
+    "bytes": 4966,
+    "sha256": "d2988d3836899e94e0375cdf1ea1b970743964b944f92903571ec6bfe2b61d5d"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/store.py",
+    "bytes": 2135,
+    "sha256": "237ce6b400b9eef69761c883184d3166b0595bb023bd9bd72fb408b911e77fe6"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/__init__.py",
+    "bytes": 448,
+    "sha256": "0b9ab459a51830531d06620a8671677cc5e2b2bf3a3b0b5aed27dbed363ae04c"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/admission.py",
+    "bytes": 5850,
+    "sha256": "cc1a8bd2dc776240ac7d1678134cf760a3447563d2693ea240106a271d055b86"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/auto_share.py",
+    "bytes": 2208,
+    "sha256": "e37c3d26fab8b7dc0b4f3741e2621a184f9ee53070b7f87958a7289d6c5d6cd9"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/bus.py",
+    "bytes": 15612,
+    "sha256": "4b69b7d7d09ffe6d552dc3da625be85377b3f42cc2f266e73479c3e0713f28f7"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/context.py",
+    "bytes": 11927,
+    "sha256": "ff166d79a174d5df70ae8d15daec9529ed476b5747f21ed1b1e95aa5ab6a35df"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/corpus.py",
+    "bytes": 2815,
+    "sha256": "29c41f358a3d6a8b68dc987975c7b87dde5dd302905b4fb4ce8765db30870d3c"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/docview.py",
+    "bytes": 15441,
+    "sha256": "28855a4f4c7ee6b85dba61711a240c79a35cbbbb5f1521cc2a3f2a176efd8edd"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/loops/__init__.py",
+    "bytes": 147,
+    "sha256": "2b953e331cf765f5c2499ed8e4b22cf32f472ec7aee5cbdf2c3d9f926d01d3a0"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/loops/generic.py",
+    "bytes": 32948,
+    "sha256": "3867514fe35b30ab1b50f94fe6ce00b6cefe5ab0ae81670e44e7aebbec90d9c8"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/loops/toolcalls.py",
+    "bytes": 2898,
+    "sha256": "8bcf63baf8ff8950bbc9c64370b1c2adba0e7e486eba62ec5124f0ed749f8be9"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/loops/tsearch.py",
+    "bytes": 3067,
+    "sha256": "00073cfbd0c0eb103d82d99b32947990873ee15db6dba6db8b4f87c294b68861"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/manager.py",
+    "bytes": 6393,
+    "sha256": "839a36f7aad550af8422bdc9cfc64ab0cebc0e9deb3a313ab0fa164a188d79f1"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/profiles.py",
+    "bytes": 10440,
+    "sha256": "91f23c523b97700eecb115cf937c78153e5cd9e73cc182fbd53d9ddd689b7d12"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/runtime.py",
+    "bytes": 11900,
+    "sha256": "ffcd3ef3e837fcf72e46620af65845cba75191de36daf29250aaa6a88fa8451c"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/schedule.py",
+    "bytes": 2739,
+    "sha256": "1c28f72222adf3cecdcc9bcf8639c52302a0f8cb8e2894f11e03a3f67081d4a7"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/store.py",
+    "bytes": 6474,
+    "sha256": "b5bce11694e2ec87149a973a85573fdb8c27078274f352f128eab886c308f4f0"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/team/team_llm.py",
+    "bytes": 13454,
+    "sha256": "441c5155eb82511bb59ff51edd76839beaac7f91e7219d3248b089fdade49519"
+  },
+  {
+    "path": "services/gateway/src/sid_gateway/telemetry.py",
+    "bytes": 8856,
+    "sha256": "a80e2452929a9b662319cfc31b257b258fa4a23fa30b1a6916e155071ad10f29"
+  },
+  {
+    "path": "services/search/src/sid_search/__init__.py",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "path": "services/search/src/sid_search/app.py",
+    "bytes": 5791,
+    "sha256": "c190650a2129570e46a1b210c7c69aa6cc8742889bafc7fc6a97a91dedb5cbd2"
+  },
+  {
+    "path": "services/search/src/sid_search/backend.py",
+    "bytes": 4673,
+    "sha256": "27f1a4f68b83ddb0e586be013dab73e69ce07f6143675962d72654dcaf67fcb6"
+  },
+  {
+    "path": "services/search/src/sid_search/cli.py",
+    "bytes": 10258,
+    "sha256": "af6a9f719973fc0614b9df95ac6dcc16a531fb505227c049022708e453484060"
+  },
+  {
+    "path": "services/search/src/sid_search/config.py",
+    "bytes": 1898,
+    "sha256": "4ec4472fe9d433d155541010e2049e4800da56299cdcf4e17fe8e37677781f3a"
+  },
+  {
+    "path": "services/search/src/sid_search/registry.py",
+    "bytes": 1057,
+    "sha256": "c8208c8fe7ccade2e935548634c853b526abeaf85e7056467e4f7c1a9ffe62f2"
+  },
+  {
+    "path": "services/search/src/sid_search/snippets.py",
+    "bytes": 1083,
+    "sha256": "abc8b190d1e27f8ce59a72ed58df697b60fb48137f05e9840f3de842dc1ca757"
+  },
+  {
+    "path": "serving/bench_slots.json",
+    "bytes": 3366
+  },
+  {
+    "path": "serving/bench_slots.py",
+    "bytes": 7189,
+    "sha256": "a42b3d7c90f879a97c8f71bc79ea557c05d80e18732ba37e9b672cab4bfcda2c"
+  },
+  {
+    "path": "serving/bench_slots_mtp_off.json",
+    "bytes": 3369
+  },
+  {
+    "path": "serving/bench_slots_mtp_on.json",
+    "bytes": 3366
+  },
+  {
+    "path": "serving/fetch_artifacts.sh",
+    "bytes": 2113
+  },
+  {
+    "path": "serving/fetch_searchswarm.sh",
+    "bytes": 2680
+  },
+  {
+    "path": "serving/fetch_wideseek.sh",
+    "bytes": 2113
+  },
+  {
+    "path": "serving/lora_to_gguf.sh",
+    "bytes": 3006
+  },
+  {
+    "path": "serving/models/searchswarm.env",
+    "bytes": 525
+  },
+  {
+    "path": "serving/models/tsearch.env",
+    "bytes": 409
+  },
+  {
+    "path": "serving/models/wideseek.env",
+    "bytes": 627
+  },
+  {
+    "path": "serving/models.lock",
+    "bytes": 8501
+  },
+  {
+    "path": "serving/serving.env",
+    "bytes": 1551
+  },
+  {
+    "path": "serving/start_coord.sh",
+    "bytes": 583
+  },
+  {
+    "path": "serving/start_gateway.sh",
+    "bytes": 570
+  },
+  {
+    "path": "serving/start_qwen_lora.sh",
+    "bytes": 2021
+  },
+  {
+    "path": "serving/start_search.sh",
+    "bytes": 376
+  },
+  {
+    "path": "serving/start_tsearch.sh",
+    "bytes": 1023
+  },
+  {
+    "path": "serving/verify_models.py",
+    "bytes": 1780,
+    "sha256": "42a9cd317e23e912a73ae6239a93e73140b3ce3763d2ff783132fe257f4cf9c5"
+  },
+  {
+    "path": "serving/write_models_lock.py",
+    "bytes": 7076,
+    "sha256": "d1363553e46e98f0dc541e940d8955fd57476c975ddd8fcda8d8e8808f2aa74d"
+  },
+  {
+    "path": "docs/track-b/README.md",
+    "bytes": 9108,
+    "sha256": "1f15407010105a6e10928f07dd76d9423693dcb68906bbfab2f35a62e51930cb"
+  }
+]

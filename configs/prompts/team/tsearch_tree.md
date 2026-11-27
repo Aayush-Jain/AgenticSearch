@@ -1,0 +1,2 @@
+<!-- Included for tree-style spawning. -->
+With {{spawn}} you can delegate sub-questions. Each helper is a copy of you with a fresh context and the focus you write. The call returns when the helpers finish, with their ranked chunk_ids and reasons. Only your own final ranking counts, and a chunk_id can only be ranked after it appears in one of your own search results, so search for the helpers' best chunk_ids before you finalize.

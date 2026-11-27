@@ -1,0 +1,178 @@
+[
+  {
+    "path": "logs/colab-rl/autopull.log",
+    "sha256": "a71fee78a4d30ca7ccbe9c0e5711d2f47aa9f053e0dd01729778a426a1101364",
+    "lines": 383,
+    "error_marker_lines": 0,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/colab-rl/hold.log",
+    "sha256": "878d0c502d0b92854542bf1bb3668d7aea6c3703647ae25c3ac1f635b4f4eb5d",
+    "lines": 1497,
+    "error_marker_lines": 5,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/colab-rl/r2b.log",
+    "sha256": "bf64563cd60a891f60ca736e7904a60337e5568966a1f816cd939a2b267678c4",
+    "lines": 899,
+    "error_marker_lines": 28,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/colab-rl/session-r2b.log",
+    "sha256": "f45880f99ff4de7406f316423aa1d08ba9930465260d1bbd4f432639b848b4a0",
+    "lines": 12,
+    "error_marker_lines": 0,
+    "resume_marker_lines": 1,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/colab-rl/session-r2s.log",
+    "sha256": "57d86ddc570a43ed192e55478a2cfd4e3ea5c6de3fa4aa00e0f3ce1d53cba6a6",
+    "lines": 8616,
+    "error_marker_lines": 79,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/gateway.log",
+    "sha256": "501ad1369fc25d72da8b4beee65ca7a74fc6e59065fe785f668b33ddb070aa4b",
+    "lines": 820487,
+    "error_marker_lines": 13,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/gw-restart.log",
+    "sha256": "d9ba7cce39428c964e4e284be92870f0466301f83403e575f31f0e821dd2a1d2",
+    "lines": 2,
+    "error_marker_lines": 0,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/r1.log",
+    "sha256": "d46ec8454369fcdeaf48753cc2f4a6a4a4a3ecc4d39d726226291fbd84d581c2",
+    "lines": 1155,
+    "error_marker_lines": 194,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/r2a.log",
+    "sha256": "6c907f452079f33031aacebfa25db7f008de4377b77d45378c7f9c936f3712c7",
+    "lines": 5969,
+    "error_marker_lines": 544,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/r2b.log",
+    "sha256": "031299adff1b08ace5820b120a2e9edf48a8450619935ddeb119ff8ffa9dc027",
+    "lines": 3380,
+    "error_marker_lines": 300,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/r2c-warm.log",
+    "sha256": "56588a0e5e17815ffa14e65bb9d54fb2ae5aed4636c6478c3081851be6a6bd18",
+    "lines": 1656,
+    "error_marker_lines": 401,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/r2c.log",
+    "sha256": "f7ba74777aad951bbb44470f21057aa47fb5b9f32838fd7af78d69ceffd307eb",
+    "lines": 3162,
+    "error_marker_lines": 359,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/r2s.log",
+    "sha256": "a3ecba60b094d04ae55cc456085a4dd3c9240801225e2e7a59af9428a4a279e6",
+    "lines": 7660,
+    "error_marker_lines": 79,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/search.log",
+    "sha256": "da09a85f6abd75f84ed70b72891b6ce946221d5ed8bb7d80a137eedeb9e60de4",
+    "lines": 362346,
+    "error_marker_lines": 0,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/session-r0.log",
+    "sha256": "ae9d609c3f7d98a399206af200ec24876b22c9a566a34daa24ac0810d4745bae",
+    "lines": 864,
+    "error_marker_lines": 0,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/session-r2a.log",
+    "sha256": "eafd29f379a931f077eba096433d80f665b10e31c83a486b18dddbc49e32a3dc",
+    "lines": 5387,
+    "error_marker_lines": 503,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/session-r2b.log",
+    "sha256": "038fb53a86523c983616b554180bd0a175ddae0198d09a660ea0bee45198b659",
+    "lines": 2852,
+    "error_marker_lines": 242,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/session-r2c.log",
+    "sha256": "1e4876e6049691e8a5771ef7daadca14c9ce0de7f405e00e04f5fbb0a1ed0999",
+    "lines": 4822,
+    "error_marker_lines": 760,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/session-r2s.log",
+    "sha256": "93d26051d9c7c3ab8d8ad67bdefe7d3776aba905decd09d09fc5aab381a66ad0",
+    "lines": 8653,
+    "error_marker_lines": 79,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/up-bcp.log",
+    "sha256": "2748d7773f3a7a989080f2f479b0b195832bb8443b3181772e4cb158a7da13b6",
+    "lines": 3,
+    "error_marker_lines": 0,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/up-r2c.log",
+    "sha256": "619148f6f27db6182adcec8075ba471d219cf98f7ec74f3d074c7fbe9408e8f8",
+    "lines": 3,
+    "error_marker_lines": 0,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  },
+  {
+    "path": "logs/trackb/vllm-bcp.log",
+    "sha256": "f0a923f0a711c899530786ab9b3ff48ef0a17e85ab448f8fd437964e652435db",
+    "lines": 644,
+    "error_marker_lines": 20,
+    "resume_marker_lines": 0,
+    "note": "Text pattern counts, not counts of failed episodes or distinct incidents."
+  }
+]

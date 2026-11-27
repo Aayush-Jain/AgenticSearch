@@ -1,0 +1,95 @@
+# Track B, R2b: qwen4b-tb.yaml without message and wait (fork stays, so information passes only at fork time).
+# Runs on the GPU host against vLLM (SID_GATEWAY_LLM_BACKEND=openai), never on the default llama-server
+# unless serving/start_qwen_lora.sh is up. Which policy answers is the environment's choice:
+#   TB_LLM_BASE_URL  sid-train's policy proxy during training (it maps tb-policy to ART's newest
+#                    checkpoint), a standalone vLLM for R3, or a local llama-server (GGUF LoRA scores)
+#   TB_POLICY_MODEL  served model name (tb-policy in training)
+#   TB_TEMPERATURE   1.0 in training; the swept evaluation temperature otherwise
+# Caps (all trained arms): 4 free turns + 1 forced report turn, 8k context, 512 tokens per turn.
+description: Track B R2b swarm without messaging (fork only) with Qwen3-4B over 2018 Wikipedia passages
+loop: generic
+endpoint:
+  base_url: "${TB_LLM_BASE_URL:-http://127.0.0.1:8300/v1}"
+  model: "${TB_POLICY_MODEL:-tb-policy}"
+doc_view: sid
+tool_format: openai               # vLLM: --enable-auto-tool-choice --tool-call-parser hermes (ART's default)
+objective: recall@10
+prompts:
+  system: trackb/tb_system_nomsg.md
+  fork_brief: team/sid_fork_brief.md
+  fresh_brief: team/sid_fresh_brief.md
+sampling:
+  temperature: "${TB_TEMPERATURE:-1.0}"
+  top_p: 1.0
+  max_tokens: 512
+  logprobs: true                  # the raw choice (token ids) goes into the trace for sid-train
+turns:
+  max_turns: 5
+  child_max_turns: 5
+  turns_remaining: "[{{remaining}} of {{max}} turns left]"
+  last_turn: "[This is your last turn: call {{report}} now with the ids of the helpful passages.]"
+  truncated_turn_ends: true
+report:
+  mode: tool
+  max_ids: 20
+  force_prompt: "[Your context window is full: call {{report}} now with the ids of the helpful passages.]"
+search:
+  default_limit: 10
+  max_limit: 10
+  snippet_size: 50
+  max_snippet_size: 150
+  read_max_chars: 2000
+context_limit_tokens: 8192
+tools:
+  search:
+    name: search
+    description: Keyword (BM25) search over the passages. Runs every query in the list.
+    parameters:
+      type: object
+      properties:
+        queries: {type: array, items: {type: string}, minItems: 1, maxItems: 4}
+        limit: {type: integer, description: Results per query (default 10).}
+      required: [queries]
+    args: {queries: queries, limit: limit}
+    examples: ['{"queries": ["Arthur''s Magazine founded", "First for Women magazine started"], "limit": 10}']
+  read:
+    name: read
+    description: Read passages by id.
+    parameters:
+      type: object
+      properties:
+        ids: {type: array, items: {type: string}, minItems: 1}
+      required: [ids]
+    args: {ids: ids}
+    examples: ['{"ids": ["048213", "771905"]}']
+  spawn:
+    name: fork
+    description: Start teammates that continue from your current context. Give each a name and the task it should cover.
+    parameters:
+      type: object
+      properties:
+        agents:
+          type: array
+          minItems: 1
+          maxItems: 3
+          items:
+            type: object
+            properties:
+              name: {type: string}
+              task: {type: string}
+            required: [name, task]
+      required: [agents]
+    args: {list: agents, label: name, task: task}
+  list:
+    name: list_agents
+    description: List the teammates with their status and task.
+    parameters: {type: object, properties: {}}
+  report:
+    name: report_helpful_ids
+    description: Finish by reporting the ids of the helpful passages, most useful first. An empty list means nothing useful was found.
+    parameters:
+      type: object
+      properties:
+        ids: {type: array, items: {type: string}}
+      required: [ids]
+    args: {ids: ids}

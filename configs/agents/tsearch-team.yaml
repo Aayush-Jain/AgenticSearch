@@ -1,0 +1,63 @@
+# T-Search in a team: the unchanged upstream RetrieverAgent, driven through TeamLLM. The harness
+# profile (configs/profiles/<harness_profile>.yaml) sets the model's sampling, rounds and budgets;
+# this file only adds the team layer (tools, prompt parts, message rendering).
+description: T-Search (t-tech/T-Search) through the unchanged harness, plus team tools and the mailbox
+loop: tsearch
+endpoint:
+  model: t-tech/T-Search          # base_url omitted: the gateway's llama-server, slot-pinned
+harness_profile: reference
+prompts:
+  team:
+    base: team/tsearch_base.md
+    messages: team/tsearch_messages.md
+    tools: team/tsearch_tools.md
+    peer: team/tsearch_peer.md
+    tree: team/tsearch_tree.md
+  inbox: team/inbox.md
+  auto_share: team/auto_share.yaml
+turns:
+  max_team_turns_per_round: 6     # turns with only team calls; after that only harness tools are offered
+tools:
+  spawn:
+    name: spawn_agents
+    description: >-
+      Start helper agents. Each helper gets the original query plus the focus you write and starts
+      with a fresh context. Returns the helpers' ids, or the reason a helper was not started.
+    parameters:
+      type: object
+      properties:
+        agents:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            properties:
+              name: {type: string, description: Short label for the helper.}
+              focus: {type: string, description: The distinct clue or sub-question this helper should search for.}
+            required: [focus]
+      required: [agents]
+    args: {list: agents, label: name, task: focus}
+  message:
+    name: message_agents
+    description: >-
+      Send a short note to teammates (by id, or "all"): chunk_ids worth a look, leads, or what you
+      are covering. Returns who received it.
+    parameters:
+      type: object
+      properties:
+        to: {type: array, items: {type: string}, description: 'Teammate ids, or ["all"].'}
+        text: {type: string}
+      required: [to, text]
+    args: {to: to, text: text}
+  wait:
+    name: wait_for_messages
+    description: Pause until a teammate's message arrives (or the timeout passes).
+    parameters:
+      type: object
+      properties:
+        timeout_s: {type: number, description: Seconds to wait at most.}
+    args: {timeout: timeout_s}
+  list:
+    name: list_agents
+    description: List the team's agents with their status, focus and documents found so far.
+    parameters: {type: object, properties: {}}

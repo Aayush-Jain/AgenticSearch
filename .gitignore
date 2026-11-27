@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+.DS_Store
+**/.DS_Store
+
+# Large or licensed local artifacts: never commit
+/models/
+/tools/
+/data/
+/runs/
+/logs/
+
+# Local secrets, credentials, and SSH/connection configs: never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+**/remote.env
+**/rclone.conf
+ops/trackb/host/remote.env
+ops/colab/rclone.conf

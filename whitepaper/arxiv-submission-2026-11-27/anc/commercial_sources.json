@@ -1,0 +1,65 @@
+{
+  "checked_on": "2026-11-28",
+  "sources": [
+    {
+      "key": "ref18",
+      "author": "Gerosa, M., Hermansen, A., Lai, A., and Lawson, A. (2025).",
+      "title": "The State of Sovereign AI.",
+      "url": "https://www.linuxfoundation.org/research/state-of-sovereign-ai"
+    },
+    {
+      "key": "ref19",
+      "author": "Menlo Ventures (2026).",
+      "title": "2026: The State of Enterprise AI.",
+      "url": "https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/"
+    },
+    {
+      "key": "ref20",
+      "author": "Open Source Initiative.",
+      "title": "The Open Source AI Definition, version 1.0.",
+      "url": "https://opensource.org/ai/open-source-ai-definition"
+    },
+    {
+      "key": "ref21",
+      "author": "Stanford Institute for Human-Centered Artificial Intelligence (2025).",
+      "title": "The 2025 AI Index Report.",
+      "url": "https://hai.stanford.edu/ai-index/2025-ai-index-report"
+    },
+    {
+      "key": "ref22",
+      "author": "NVIDIA.",
+      "title": "Auto Ontology.",
+      "url": "https://github.com/NVIDIA/auto-ontology"
+    }
+  ],
+  "scope": "Industry context and proposed commercial applications; no new model or enterprise integration experiments.",
+  "cautions": [
+    "Industry survey estimates are not a global deployment census.",
+    "Open weights and OSI-defined open-source AI are distinct.",
+    "Auto Ontology integration and business returns are not measured in this study."
+  ],
+  "reference_order": [
+    "ref19",
+    "ref18",
+    "ref21",
+    "ref20",
+    "ref22",
+    "ref16",
+    "ref6",
+    "ref1",
+    "ref2",
+    "ref3",
+    "ref4",
+    "ref5",
+    "ref7",
+    "ref8",
+    "ref9",
+    "ref10",
+    "ref11",
+    "ref12",
+    "ref13",
+    "ref14",
+    "ref15",
+    "ref17"
+  ]
+}

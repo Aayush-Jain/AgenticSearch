@@ -1,0 +1,62 @@
+title: "Track B R0 - GPU bring-up, training-pool filter and the untrained 4B reference rows"
+arm: r0
+hypotheses: [H1, H3, H5]
+rationale: >-
+  Everything R2a is later judged against is measured here, before any training, on the same backend (ART's vLLM on
+  the rented A100) and the same 100 checkpoint questions (opendev ckpt100) as R2a's in-loop checkpoint evaluations.
+  R0 also filters the training pool to questions the base swarm solves sometimes but not always (GRPO needs reward
+  variance within a group), checks the caps and the tool-call path, and picks the evaluation temperature.
+constraints:
+  - Open data only (opentrain pool, opendev evaluation); Track B uses no BrowseComp-Plus data at all.
+  - Records hold qids and numbers only; candidates.jsonl (prompt text) never leaves the GPU box.
+  - Each GPU launch needs the user's go.
+  - configs/trackb.yaml is frozen per arm (runs/track-b/r0/config.json); a changed config means a new arm.
+setup:
+  machine: Linux A100 GPU host, controlled over SSH (ops/trackb/host/trackb.sh)
+  base_model: Qwen/Qwen3-4B-Instruct-2507 (revision in logs/trackb/bootstrap.json)
+  serving: OpenPipe ART 0.5.24 LocalBackend (vLLM shares the GPU with the trainer, gpu_memory_utilization 0.45), sid-train policy proxy on :8300
+  gateway: openai backend, 128 slots, 40 teams in flight
+  corpus: wiki18-v1 (pyserini prebuilt wikipedia-dpr-100w BM25; identity checked against the datasets by sid-train check)
+  pool_filter: opentrain pool (5,000 questions), TB-swarm, max_agents 4, 4 attempts, temperature 1.0; keep a question when 10-90% of attempts reach team Recall@10 >= 0.5
+  sweep: TB-swarm on ckpt100 at temperatures 0.3, 0.7 and 1.0, 1 sample
+  references: TB-coord (max_agents 3), TB-width (4), TB-single (1) on ckpt100 at the chosen temperature
+  estimate: 4-7 GPU hours including bootstrap and smoke
+deviations:
+  - >-
+    Dedicated A100 rental inventory was out of stock at launch time, so Phase 1 runs on Google Colab A100 VMs
+    controlled via ops/colab/colab_rl.sh with step-safe Google Drive checkpointing and bootstrap
+    caching (ops/colab/vm/drive_sync.sh). configs/trackb.yaml, base_model, corpus and ART 0.5.24 settings are unchanged.
+phases:
+  - name: smoke + Drive wipe/restore check (2 dev questions, 1 RL step, 1 old-step evaluation, 1 SFT step)
+    variants: [TB-swarm, TB-coord]
+    launch: ops/colab/colab_rl.sh smoke-resume-test
+  - name: R0
+    variants: [TB-swarm, TB-coord, TB-width, TB-single]
+    launch: ops/colab/colab_rl.sh r0
+comparisons: []
+decision_rule: >-
+  Proposed thresholds; confirm or change them here before the R0 launch. Go to R1 when every smoke check passes, the
+  filtered pool keeps at least 1,000 questions (R2a's first block uses about 1,600), the turn-cap share is at most
+  0.3 (otherwise raise max_turns as a new arm and re-filter), and the malformed-call rate is at most 0.1. The
+  evaluation temperature is the sweep's best ckpt100 Recall@10, ties broken toward 0.7. A 100-question row carries
+  about +-0.05 noise, so the reference rows are a baseline, not a ranking.
+verdict: >-
+  All R0 gates passed with zero infrastructure failures across 20,600 episodes (3.72 GPU hours on A100-80GB); proceed
+  to R1 warm start. Smoke passed 8/8 checks including Google Drive checkpoint wipe/restore verification. Pool filtering
+  kept 1,449 / 5,000 opentrain questions (above the 1,000 threshold), with turn-cap share 0.0064 (<= 0.30) and
+  malformed-call rate 0.0029 (<= 0.10). Temperature 0.7 won the ckpt100 sweep (0.2942 Recall@10 vs 0.2517 at 0.3 and
+  0.2183 at 1.0) and is locked as eval_temperature.
+findings:
+  - >-
+    Pool filter (5,000 opentrain questions x 4 TB-swarm attempts at T=1.0, 20,000 episodes, 0 infra failures): 1,449
+    questions kept in the 10-90% pass band (29.0%); mean Recall@10 0.270, forks/team 0.286, messages/team 0.094,
+    turn_cap_share 0.0064 (raise_turn_cap=false), malformed_rate 0.0029.
+  - >-
+    ckpt100 temperature sweep (n=100, TB-swarm, tb-base@0, 0 failures): T=0.3 scored 0.2517 / 0.2641 Recall@10 /
+    nDCG@10 (0.29 forks, 0.11 messages, 14,009 tokens); T=0.7 scored 0.2942 / 0.3023 (0.24 forks, 0.08 messages,
+    13,697 tokens); T=1.0 scored 0.2183 / 0.2321 (0.23 forks, 0.05 messages, 13,467 tokens). eval_temperature=0.7.
+  - >-
+    Untrained ckpt100 reference rows at T=0.7 (n=100, 0 failures): TB-coord 0.4225 / 0.3631 Recall@10 / nDCG@10 (2.64
+    agents, 24,084 tokens); TB-width 0.2992 / 0.2983 (4.0 agents, 33,652 tokens); TB-swarm 0.2942 / 0.3023 (1.24
+    agents, 13,697 tokens); TB-single 0.2467 / 0.2602 (1.0 agent, 8,086 tokens). Untrained TB-swarm forks sparsely
+    (0.24 forks/team), matching 4-agent TB-width at 41% of its tokens and motivating R1's fork-habit warm start.

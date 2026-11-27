@@ -1,0 +1,3 @@
+# Declared deviation from the reference profile: a 20-item final list for Recall@20 comparisons.
+model: t-tech/T-Search
+max_results: 20

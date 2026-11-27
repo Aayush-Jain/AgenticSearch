@@ -1,0 +1,29 @@
+title: Stage 1 dev ladder - A, B, C, C-matched, D1, D2 (C and D on the first 5 queries only)
+hypotheses: [H1, H2]
+legacy: true
+status: stopped
+rationale: >-
+  First pass of the variant ladder on the 20-query dev slice. B ran on all 20 queries; C, C-matched, D1 and D2
+  ran on the first 5 before the plan moved to coordinator fixes and pilot-d.
+constraints:
+  - BrowseComp-Plus is evaluation-only.
+  - B/C/D harness t-search-harness@997a0ba.
+setup:
+  slice: dev:20 (same 20 queries as pilot, sha 8ae97353)
+  search_agents: T-Search Q5_K_M, 1 slot
+  coordinator: Qwen3-4B-Instruct-2507 Q8_0 (original coordinator prompts)
+  deadline_s: 1800
+  max_agents: 3
+deviations:
+  - 1 slot and an 1800 s deadline; C's query 763 took 2083 s, so C had less room than pilot-d's variants.
+  - Cannot be resumed under the current stack (models lock grew; 1 vs 3 slots).
+phases:
+  - name: ladder
+    variants: [A, B, C, C-matched, D1, D2]
+    launch: EXPERIMENT=bcp-dev SLICE=dev:20 (1 slot, deadline 1800)
+comparisons: []
+verdict: >-
+  Baseline only. B Recall@10 0.468 on 20 queries. On the first 5 queries: A 0.000, B 0.349, C 0.549, D1 0.492,
+  D2 0.692 (5 queries: sanity check, not evidence).
+findings:
+  - B on 20 queries is the reference single-agent number for pilot-d (B is rerun there on 3 slots as a noise check).

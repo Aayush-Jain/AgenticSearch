@@ -1,0 +1,117 @@
+{"ts": "2026-11-21T15:29:14+00:00", "experiment": "pilot-d", "state": "done", "done": {"D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T15:33:40+00:00", "experiment": "pilot-d", "state": "preflight", "done": {"D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T15:33:57+00:00", "experiment": "pilot-d", "state": "running", "done": {"D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T15:42:52+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 1, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T15:47:36+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 2, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T15:53:46+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 3, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T15:54:58+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 4, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T16:00:51+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T16:26:22+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 5, "C": 1, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T16:27:21+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 5, "C": 2, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T16:40:41+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 5, "C": 3, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T16:41:23+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 5, "C": 4, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T16:53:14+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 5, "C": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T16:53:16+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 5, "C": 5, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T17:02:19+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 6, "C": 5, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T17:02:54+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 7, "C": 5, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T17:10:51+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 8, "C": 5, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T17:11:22+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 9, "C": 5, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T17:16:55+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 10, "C": 5, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T17:31:25+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 10, "C": 6, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T17:46:46+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 10, "C": 7, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T17:48:27+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 10, "C": 8, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T18:08:03+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 10, "C": 9, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T18:11:16+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 10, "C": 10, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T18:11:18+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 10, "C": 10, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T18:14:38+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 11, "C": 10, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T18:18:53+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 12, "C": 10, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T18:23:44+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 13, "C": 10, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T18:35:17+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 14, "C": 10, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T18:38:16+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 15, "C": 10, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T18:50:28+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 15, "C": 11, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T18:56:24+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 15, "C": 12, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T19:01:47+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 15, "C": 13, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T19:25:19+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 15, "C": 14, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T19:32:53+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 15, "C": 15, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T19:32:55+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 15, "C": 15, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T19:34:12+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 16, "C": 15, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T19:37:18+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 17, "C": 15, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T19:43:22+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 18, "C": 15, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T19:48:33+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 19, "C": 15, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T19:49:56+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 20, "C": 15, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T19:56:17+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 20, "C": 16, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T20:06:38+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 20, "C": 17, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T20:14:42+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 20, "C": 18, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T20:22:23+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 20, "C": 19, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T20:26:40+00:00", "experiment": "pilot-d", "state": "running", "done": {"B": 20, "C": 20, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T20:26:42+00:00", "experiment": "pilot-d", "state": "done", "done": {"B": 20, "C": 20, "C-matched": 20, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-21T21:01:58+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 1}}
+{"ts": "2026-11-21T21:22:03+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 2}}
+{"ts": "2026-11-21T21:33:36+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 3}}
+{"ts": "2026-11-21T21:51:22+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 4}}
+{"ts": "2026-11-21T22:07:17+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 5}}
+{"ts": "2026-11-21T22:16:18+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 5, "D2-deep": 1}}
+{"ts": "2026-11-21T22:22:11+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 5, "D2-deep": 2}}
+{"ts": "2026-11-21T22:23:37+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 5, "D2-deep": 3}}
+{"ts": "2026-11-21T22:26:53+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 5, "D2-deep": 4}}
+{"ts": "2026-11-21T22:27:59+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 5, "D2-deep": 5}}
+{"ts": "2026-11-21T22:48:50+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 6, "D2-deep": 5}}
+{"ts": "2026-11-21T23:07:16+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 7, "D2-deep": 5}}
+{"ts": "2026-11-21T23:24:18+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 8, "D2-deep": 5}}
+{"ts": "2026-11-21T23:38:25+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 9, "D2-deep": 5}}
+{"ts": "2026-11-22T00:01:43+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 10, "D2-deep": 5}}
+{"ts": "2026-11-22T00:08:27+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 10, "D2-deep": 6}}
+{"ts": "2026-11-22T00:09:48+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 10, "D2-deep": 7}}
+{"ts": "2026-11-22T00:15:28+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 10, "D2-deep": 8}}
+{"ts": "2026-11-22T00:18:06+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 10, "D2-deep": 9}}
+{"ts": "2026-11-22T00:26:24+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 10, "D2-deep": 10}}
+{"ts": "2026-11-22T00:40:47+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 11, "D2-deep": 10}}
+{"ts": "2026-11-22T00:53:37+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 12, "D2-deep": 10}}
+{"ts": "2026-11-22T01:05:01+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 13, "D2-deep": 10}}
+{"ts": "2026-11-22T01:25:27+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 14, "D2-deep": 10}}
+{"ts": "2026-11-22T01:46:06+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 15, "D2-deep": 10}}
+{"ts": "2026-11-22T01:51:30+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 15, "D2-deep": 11}}
+{"ts": "2026-11-22T01:54:18+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 15, "D2-deep": 12}}
+{"ts": "2026-11-22T01:56:34+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 15, "D2-deep": 13}}
+{"ts": "2026-11-22T02:03:55+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 15, "D2-deep": 14}}
+{"ts": "2026-11-22T02:11:46+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 15, "D2-deep": 15}}
+{"ts": "2026-11-22T02:15:38+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 16, "D2-deep": 15}}
+{"ts": "2026-11-22T02:32:17+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 17, "D2-deep": 15}}
+{"ts": "2026-11-22T02:50:26+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 18, "D2-deep": 15}}
+{"ts": "2026-11-22T03:02:22+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 19, "D2-deep": 15}}
+{"ts": "2026-11-22T03:10:42+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 20, "D2-deep": 15}}
+{"ts": "2026-11-22T03:10:58+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 20, "D2-deep": 16}}
+{"ts": "2026-11-22T03:14:20+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 20, "D2-deep": 17}}
+{"ts": "2026-11-22T03:21:13+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 20, "D2-deep": 18}}
+{"ts": "2026-11-22T03:24:34+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 20, "D2-deep": 19}}
+{"ts": "2026-11-22T03:29:38+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T03:29:40+00:00", "experiment": "pilot-d4", "state": "done", "done": {"D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T03:34:47+00:00", "experiment": "pilot-d4", "state": "preflight", "done": {"D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T03:35:02+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T03:35:04+00:00", "experiment": "pilot-d4", "state": "failed", "done": {"D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T03:35:44+00:00", "experiment": "pilot-d4", "state": "preflight", "done": {"D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T03:36:00+00:00", "experiment": "pilot-d4", "state": "running", "done": {"D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T04:25:37+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 1, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T04:30:31+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 2, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T04:51:20+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 3, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T04:59:58+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 4, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T05:20:24+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T05:20:27+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 5, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T05:49:23+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 6, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T06:09:27+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 7, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T06:23:44+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 8, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T06:37:03+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 9, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T06:54:42+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 10, "C-matched": 5, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T06:54:44+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 10, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T07:22:10+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 11, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T07:27:52+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 12, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T07:34:39+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 13, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T08:12:04+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 14, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T08:36:31+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 15, "C-matched": 10, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T08:36:33+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 15, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T08:41:40+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 16, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T08:53:52+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 17, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T09:16:42+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 18, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T09:34:23+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 19, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T09:45:39+00:00", "experiment": "pilot-d4", "state": "running", "done": {"C": 20, "C-matched": 15, "D1": 20, "D2-deep": 20}}
+{"ts": "2026-11-22T09:45:42+00:00", "experiment": "pilot-d4", "state": "done", "done": {"C": 20, "C-matched": 20, "D1": 20, "D2-deep": 20}}

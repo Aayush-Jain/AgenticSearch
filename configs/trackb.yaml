@@ -1,0 +1,107 @@
+# Track B: team-reward RL of Qwen3-4B swarms with OpenPipe ART on one rented A100-40GB.
+# Read by sid-train (training/). Every arm shares the base model, data, reward, caps and evaluation;
+# a changed value here starts a new run (the run directory records the config it began with).
+# Background, machines and the operating procedure: docs/track-b/README.md.
+
+base_model: Qwen/Qwen3-4B-Instruct-2507
+project: sid-track-b           # ART project (runs/track-b/art/<project>/models/<model>/checkpoints/<step>)
+art_version: 0.5.24            # pinned in ops/trackb/gpu/bootstrap.sh as well
+corpus_id: wiki18-v1
+train_dataset: opentrain
+train_slice: pool
+dev_dataset: opendev
+
+lora:
+  rank: 32
+  alpha: 64
+engine:
+  max_model_len: 16384         # agents use 8k; the coordinator up to 12k
+  gpu_memory_utilization: 0.45 # vLLM shares the GPU with the trainer (shared mode)
+
+serving:
+  proxy_port: 8300             # sid-train's policy proxy: tb-policy -> ART's newest checkpoint
+  alias: tb-policy
+  gateway: http://127.0.0.1:8200
+  search: http://127.0.0.1:8100
+
+rollout:
+  train_temperature: 1.0
+  eval_temperature: 0.7        # replaced by the R0 sweep's choice (0.3 / 0.7 / 1.0) before R2a starts
+  coordinator_max_tokens: 1024
+  concurrency: 32              # episodes in flight (gateway SID_GATEWAY_MAX_TEAMS must be at least this)
+
+reward:
+  k: 10                        # team Recall@10 of the fused ranking against the gold passages
+  malformed_weight: 0.1        # minus this times the team's share of malformed tool calls and outputs
+
+rl:
+  questions_per_step: 8
+  attempts: 4                  # GRPO group: 4 team attempts per question
+  learning_rate: 5.0e-6
+  max_steps: 400               # an upper bound; R2a stops on its checkpoint-evaluation slope (README)
+  ckpt_eval_every: 20
+  ckpt_eval_slice: ckpt100     # opendev; 1 sample at eval_temperature; never trained on
+  stop_slope: 0.005            # Recall@10 per 20 steps over the last 4 checkpoint evaluations
+
+sft:
+  learning_rate: 2.0e-5
+  epochs: 1
+
+filter:                        # R0: keep training questions the base swarm sometimes but not always solves
+  success_recall: 0.5          # an attempt succeeds when team Recall@10 reaches this
+  min_rate: 0.1
+  max_rate: 0.9
+
+arms:
+  r0:
+    kind: baseline
+    variant: TB-swarm
+    max_agents: 4
+    questions: 5000            # the whole opentrain pool, 4 attempts each, base model
+    attempts: 4
+    sweep: [0.3, 0.7, 1.0]     # evaluation temperatures tried on ckpt100 with the base swarm
+    references:                # then the other untrained reference rows on ckpt100 at the chosen temperature
+      TB-coord: 3              # all-4B D2-deep (R2c's starting point), --max-agents 3
+      TB-width: 4              # width control: 4 independent raw-question searchers
+      TB-single: 1             # one base agent
+  r1:
+    kind: warmstart
+    model: tb-r2a
+    sample_variant: TB-swarm-warm   # fork hint in the prompt; stripped before fine-tuning
+    train_variant: TB-swarm
+    max_agents: 4
+    questions: 500
+    attempts: 4
+    keep: 600                  # best episodes (team reward, then fewer malformed calls) with at least one fork
+    require_fork: true
+  r2a:
+    kind: rl
+    model: tb-r2a              # continues from r1's checkpoint
+    variant: TB-swarm
+    max_agents: 4
+  r2b:
+    kind: rl
+    model: tb-r2b
+    variant: TB-nomsg
+    max_agents: 4
+    fork_from: {model: tb-r2a, arm: r1}   # R2a's warm-start checkpoint (ART _experimental_fork_checkpoint)
+  r2c-warm:
+    kind: warmstart
+    model: tb-r2c
+    sample_variant: TB-coord
+    train_variant: TB-coord
+    max_agents: 3
+    questions: 500
+    attempts: 4
+    keep: 600
+    require_fork: false
+  r2c:
+    kind: rl
+    model: tb-r2c              # continues from r2c-warm's checkpoint
+    variant: TB-coord
+    max_agents: 3
+  r2s:
+    kind: rl
+    model: tb-r2s              # single-agent RL control (starts from base Qwen3-4B via --no-warm-start)
+    variant: TB-single
+    max_agents: 1
