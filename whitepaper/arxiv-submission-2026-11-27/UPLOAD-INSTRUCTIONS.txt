@@ -6,7 +6,7 @@ Suggested primary category: cs.IR
 
 Upload arxiv-source.zip. Its root contains main.tex and figures/, with numeric evidence in anc/. It does not contain the compiled manuscript PDF, logs, backups, personal file paths, or repository credentials. References are inlined in main.tex; no BibTeX build is needed. Use PDFLaTeX or XeLaTeX and inspect the PDF arXiv produces. The local reference PDF was built with Tectonic.
 
-The separate main.pdf is the review copy and should not be uploaded in place of the TeX source. Use submission_metadata.json when entering title, authors, and abstract. Choose your license in your own arXiv account and complete any endorsement requirement.
+The separate main.pdf is the review copy and should not be uploaded in place of the TeX source. Use submission_metadata.json when entering title, authors, and abstract. Select CC BY 4.0, the license chosen by the author for this research release, and complete any endorsement requirement.
 
 The standalone ancillary reproduce_scores.py verifies the numerical table results and intervals without a GPU or raw benchmark text. The full audit.py additionally requires original repository artifacts not distributed here.
 

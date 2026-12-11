@@ -1,0 +1,3 @@
+Manuscript and original figures: Copyright 2026 Aayush Jain, CC BY 4.0.
+Original analysis and reproduction scripts: Apache-2.0 (see CODE-LICENSE.txt).
+Third-party software and data retain their licenses and attribution.

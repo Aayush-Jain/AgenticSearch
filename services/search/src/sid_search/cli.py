@@ -219,6 +219,61 @@ def build_registry(corpus_id: str) -> None:
     print(f"{corpus_id}: registry with {n} docs at {spec.registry.relative_to(REPO_ROOT)}")
 
 
+def musique_doc_id(title: str, text: str) -> str:
+    """Canonical deterministic doc ID for a MuSiQue paragraph."""
+    payload = f"{title.strip()}\n{text.strip()}".encode("utf-8")
+    return "mq-" + hashlib.sha256(payload).hexdigest()[:16]
+
+
+def prepare_musique(corpus_id: str = "musique-v1", raw_dir: Path | None = None) -> None:
+    """Build the dedicated fixed MuSiQue-Ans v1.0 BM25 Lucene index (exact gold paragraph IDs)."""
+    spec = load_config(SearchSettings().config_path).corpora[corpus_id]
+    data_dir = spec.index_path.parent
+    src_dir = raw_dir or (REPO_ROOT / "data" / "open" / "raw" / "musique")
+    files = [src_dir / "musique_ans_v1.0_train.jsonl", src_dir / "musique_ans_v1.0_dev.jsonl"]
+    for p in files:
+        if not p.exists():
+            raise SystemExit(f"missing MuSiQue raw file: {p}")
+
+    docs: dict[str, str] = {}
+    for path in files:
+        with path.open(encoding="utf-8") as fin:
+            for line in fin:
+                row = json.loads(line)
+                for para in row.get("paragraphs") or []:
+                    title = str(para.get("title") or "").strip()
+                    body = str(para.get("paragraph_text") or "").strip()
+                    doc_id = musique_doc_id(title, body)
+                    if doc_id not in docs:
+                        docs[doc_id] = f'"{title}"\n{body}'.strip() if title else body
+
+    collection = data_dir / "collection"
+    collection.mkdir(parents=True, exist_ok=True)
+    docs_path = collection / "docs.jsonl"
+    tmp = docs_path.with_suffix(".tmp")
+    with tmp.open("w", encoding="utf-8") as fout:
+        for doc_id in sorted(docs):
+            fout.write(json.dumps({"id": doc_id, "contents": docs[doc_id]}, ensure_ascii=False) + "\n")
+    tmp.replace(docs_path)
+
+    if not any(spec.index_path.glob("segments_*")):
+        spec.index_path.parent.mkdir(parents=True, exist_ok=True)
+        subprocess.run(
+            [
+                sys.executable, "-m", "pyserini.index.lucene",
+                "--collection", "JsonCollection",
+                "--input", str(collection),
+                "--index", str(spec.index_path),
+                "--generator", "DefaultLuceneDocumentGenerator",
+                "--threads", "8",
+                "--storeRaw",
+            ],
+            check=True,
+        )  # fmt: skip
+    build_registry(corpus_id)
+    write_identity(corpus_id)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(prog="sid-search")
     sub = parser.add_subparsers(dest="cmd", required=True)
@@ -227,6 +282,7 @@ def main() -> None:
     sub.add_parser("prepare-bcp")
     wiki = sub.add_parser("prepare-wiki18")
     wiki.add_argument("--keep-tar", action="store_true", help="keep the 11 GB download after extracting it")
+    sub.add_parser("prepare-musique")
     reg = sub.add_parser("build-registry")
     reg.add_argument("corpus_id")
     ident = sub.add_parser("identity", help="print and write data/<corpus>/identity.json")
@@ -242,6 +298,8 @@ def main() -> None:
         prepare_bcp()
     elif args.cmd == "prepare-wiki18":
         prepare_wiki18(keep_tar=args.keep_tar)
+    elif args.cmd == "prepare-musique":
+        prepare_musique()
     elif args.cmd == "build-registry":
         build_registry(args.corpus_id)
     elif args.cmd == "identity":

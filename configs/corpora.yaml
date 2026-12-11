@@ -31,3 +31,11 @@ corpora:
     contents_field: contents
     chunk_separator: null
     searchers: 16   # parallel Lucene searchers (one per concurrent team on the GPU box)
+  musique-v1:
+    description: Dedicated MuSiQue-Ans v1.0 passage collection (101,962 deduplicated paragraphs, exact gold IDs), Lucene BM25 index
+    version: musique-ans-v1.0:dedup-sha256-16:bm25-default
+    index_path: data/musique/index
+    registry: data/musique/registry.tsv
+    contents_field: contents
+    chunk_separator: null
+    searchers: 16

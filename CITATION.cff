@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "Please cite the manuscript and the exact software release used."
+title: "AgenticSearch: Small Open-Weight Search Agents"
+type: software
+authors:
+  - family-names: Jain
+    given-names: Aayush
+version: 0.1.0
+date-released: 2026-11-28
+license: Apache-2.0
+repository-code: "https://github.com/Aayush-Jain/AgenticSearch"
+url: "https://huggingface.co/spaces/jain98aayush/AgenticSearch-Research"

@@ -1,0 +1,62 @@
+title: "Track B: Looped Qwen3-4B (layers 8-27, hybrid gate) vs Non-Looped Control on MuSiQue-Ans"
+arm: looped-musique
+hypotheses: [H1]
+status: done
+created: "2026-12-01"
+rationale: >-
+  Test whether trained internal looping over Qwen3-4B core layers 8..27 (up to 3 shared-weight passes
+  modulated by a weakly initialized bottleneck hybrid prelude+previous-pass gate) improves AgenticSearch
+  Recall@10, complete supporting-evidence coverage, and answer EM/F1 on multi-hop MuSiQue-Ans questions
+  relative to (Arm 1) the unmodified tb-r2b@60 starting checkpoint and (Arm 2) a non-looped copy of
+  tb-r2b@60 receiving identical extra SFT + 100-step GRPO RL on the same MuSiQue training stream.
+constraints:
+  - Open datasets only (MuSiQue-Ans v1.0 over musique-v1; 2WikiMultihopQA over wiki18-v1); zero BCP data.
+  - No query, answer, or document text under research/.
+  - Preserve runs/track-b/checkpoints/tb-r2b/0060 untouched; train experimental copies only.
+  - Approved by user (2026-12-01) for autonomous overnight Colab A100 execution with 450 CU hard cap.
+setup:
+  hardware: "Google Colab NVIDIA A100-80GB (fallback A100-40GB), Drive-synced step-safe checkpointing"
+  base_model: "Qwen/Qwen3-4B-Instruct-2507 (bfloat16)"
+  starting_adapter: "tb-r2b@60 (rank-32 LoRA, alpha=64)"
+  orchestration: "TB-nomsg (decentralised context-forking without messaging, max_agents=4, 5 turns/agent)"
+  corpus: "musique-v1 (101,962 deduplicated MuSiQue-Ans v1.0 paragraphs, exact gold IDs, BM25 Lucene)"
+  secondary_corpus: "wiki18-v1 (for held-out 123-question 2WikiMultihopQA check)"
+  loop_architecture:
+    core_layers: "8..27 (20 core layers, shared base + shared LoRA A/B across passes)"
+    passes: "uniform static per-group sampling over {1, 2, 3} during SFT/RL; fixed {1, 2, 3} at eval"
+    gate: "shared hybrid RMSNorm bottleneck gate (gate_rank=128, ~1.98M params, fp32 params; arm3-loop v1 used bf16/out_bias=-3.0 and was halted at step 20 after bf16 ULP underflow froze out_fc2.bias; arm3-loop-v2 uses fp32 gate, in_bias=0.0, out_bias=-1.5, gate_lr=1e-3)"
+    kv_cache: "collision-free virtual slots (36 / 56 / 76) via vLLM LoopedQwen3ForCausalLM"
+  splits:
+    train_sft: "600 MuSiQue train Qs (200 each 2/3/4-hop), disjoint from RL/dev/eval"
+    train_rl_cand: "2,400 MuSiQue train Qs (600 2-hop, 900 3-hop, 900 4-hop) -> filtered to 1,200 high-signal RL Qs (~20% 2-hop, ~40% 3-hop, ~40% 4-hop)"
+    dev_select: "150 unused MuSiQue dev Qs (50 each 2/3/4-hop), disjoint from opendev/ckpt100/eval"
+    eval_reserved: "2,061 remaining unused MuSiQue dev Qs (1,068 2-hop, 657 3-hop, 336 4-hop)"
+    2wiki_eval: "123 unused 2WikiMultihopQA validation Qs (outside ckpt100, over wiki18-v1)"
+  training:
+    sft: "1 epoch on ~500-600 verified 0-malformed high-recall TB-nomsg demonstrations (LoRA lr=2e-5, gate lr=1e-4)"
+    rl: "100 GRPO steps per arm (8 Qs x 4 attempts/step = 32 episodes/step, LoRA lr=5e-6, gate lr=2e-5, identical ordered question stream, reward = Recall@10 - 0.1 * malformed_share)"
+    checkpointing: "latest + exact question cursor + optimizer every step; permanent step ckpt every 10 steps; dev_select eval every 20 steps (passes 1 & 3 for Arm 3, plus pass 2 at step 100 and best step)"
+phases:
+  - name: "Phase 1: Filter 2,400 RL candidates -> 1,200 RL pool"
+    launch: "pipeline.py --stage filter-rl"
+  - name: "Phase 2: Generate & verify SFT demos + 1-epoch SFT warm-up (Arm 2 & Arm 3)"
+    launch: "pipeline.py --stage gen-sft && arm2/arm3 SFT"
+  - name: "Phase 3: 100-step GRPO RL (Arm 2 non-looped control & Arm 3 looped + hybrid gate)"
+    launch: "pipeline.py --stage arm2 && pipeline.py --stage arm3"
+  - name: "Phase 4: Reserved final evaluation (2,061 MuSiQue + 123 2Wiki, with fixed T=0.0 reader for EM/F1)"
+    launch: "pipeline.py --stage eval"
+comparisons:
+  - "arm3_loop_p3 vs arm2_noloop_p1 (primary: looping gain over extra SFT+RL control)"
+  - "arm3_loop_p2 vs arm2_noloop_p1 (2-pass vs non-looped control)"
+  - "arm3_loop_p3 vs arm1_base0060_p1 (total gain over starting checkpoint)"
+  - "arm3_loop_p3 vs arm3_loop_p2 vs arm3_loop_p1 (pass-count scaling curve)"
+decision_rule: >-
+  Report macro and per-hop (2/3/4-hop) Recall@10, complete supporting-evidence coverage, answer EM/F1,
+  paired 95% bootstrap CIs (10,000 resamples), search calls, tokens, latency p50/p95, and compute cost.
+verdict: "pass-at-2x"
+findings:
+  - "All 5 evaluation conditions completed 2,061/2,061 held-out MuSiQue queries and 123/123 OOD 2WikiMultiHopQA queries with zero infrastructure failures (10,000-resample paired bootstrap CIs, seed 20261130)."
+  - "Arm 3-v2 (2x, 56 effective layers) wins overall MuSiQue Recall@10 at 71.24% (+3.93 [+2.98, +4.88] vs Arm 1 Base R2b; +1.25 [+0.39, +2.11] vs Arm 2 non-looped RL control; +1.01 [+0.15, +1.87] pure causal looping lift vs its own 1x ablation) and overall nDCG@10 at 67.30% (+2.54 vs Base; +0.88 vs Arm 2)."
+  - "Internal looping monotonically compresses episode tokens on the same checkpoint: 69,953 (1x) -> 64,244 (2x, -5,708 tok) -> 63,859 (3x, -6,093 tok), while increasing MuSiQue p50 latency from 109.6s (1x) to 175.0s (2x) and 243.8s (3x)."
+  - "A clear hop-difficulty crossover emerges: trained 2x leads 2-hop (80.38%) and 3-hop (67.73%), whereas zero-shot 3x rises to #1 on 4-hop queries (50.30% R@10, 52.23% nDCG, 8.04% full coverage) and #1 on unseen 2Wiki OOD EM (33.33%) & F1 (47.02%) while 2x holds #1 2Wiki nDCG (74.74%)."
+  - "Arm 3-v1 initialized the 1.98M bottleneck gate in bfloat16 at out_bias=-3.0, where the 0.03125 ULP swallowed AdamW updates and froze g_out at 0.0402; promoting only the gate module to float32 at out_bias=-1.5 with gate_lr=1e-3 (Arm 3-v2) restored smooth learning (g_out 0.0729 -> 0.1254) and hidden-state RMS stability within 0.994-1.005x."

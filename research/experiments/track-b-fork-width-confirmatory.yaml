@@ -1,0 +1,121 @@
+title: "Track B: prospective same-checkpoint forking versus fixed-width-four evaluation"
+experiments: ["track-b-fork-width-confirmatory-*"]
+hypotheses: [H1]
+status: draft_not_launched
+created: "2026-11-28"
+rationale: >-
+  User confirmed comparison of R2b context-forking with messaging disabled (TB-nomsg)
+  against four independent searchers (TB-width), both using tb-r2b@60. H1 is the
+  related existing hypothesis, but this protocol tests the narrower execution-policy
+  comparison rather than the full historical H1 claim. More questions improve precision;
+  the experiment permits either direction, practical equivalence, or an inconclusive result.
+constraints:
+  - "Planning only. No model evaluation, training, GPU launch, commit, push, or publication is authorized by this file."
+  - "Open validation data only; no BrowseComp-Plus and no query, answer, or document text under research/."
+  - "Freeze the selected sample size, repeat count, practical margin, identities, and analysis before viewing new scores."
+  - "Keep ckpt100 outside the primary analysis; it was used for selection."
+  - "No further training, checkpoint selection, temperature search, or outcome-dependent extension of the test."
+  - "Historical plans and run records remain unchanged."
+setup:
+  checkpoint: "tb-r2b@60 (LoRA); identical verified adapter, base weights, and tokenizer for both conditions"
+  variants:
+    fork: "TB-nomsg: root plus dynamically forked peers, total cap 4, inherited context, no message/wait"
+    width4: "TB-width: four independent raw-question searchers, same checkpoint, no spawn/message/wait"
+  common_protocol:
+    temperature: 0.7
+    turns_per_searcher: 5
+    context_limit_tokens: 8192
+    maximum_generated_tokens_per_call: 512
+    agent_cap: 4
+    fusion: "Existing canonical-ID RRF, k=60, fused depth 10"
+    note: "Keep architecture-specific prompts and tool schemas frozen and disclose them; this is an execution-policy comparison, not an isolated fork-tool intervention."
+  test_set_choices:
+    minimum:
+      dataset: opendev
+      slice: "dev500:101-500"
+      questions: 400
+      sources: {musique: 156, 2wiki: 123, hotpot: 121}
+      requirement: "Audit all available historical scored outputs for prior use, and verify disjointness from training and ckpt100 before calling this held-out."
+    preferred_if_data_and_compute_allow:
+      questions: 1000
+      target_sources: {musique: 400, 2wiki: 300, hotpot: 300}
+      construction: >-
+        Retain the unused 400 and add 600 deterministically selected, previously unused
+        source-validation questions using the frozen alignment rule. The additional
+        source quotas are MuSiQue 244, 2Wiki 177, HotpotQA 179. Audit ID, normalized
+        question, and near-duplicate overlap against training, ckpt100, and the 400;
+        record exclusions and hashes in a new dataset manifest. Feasibility is unverified.
+      freeze: "Create a new dataset/slice name; never modify the old opendev or ckpt100 identities."
+  repeat_choices:
+    minimum: "One inference repeat per condition on every question"
+    preferred: "Three inference repeats per condition if the fixed budget permits"
+    selection: "Choose the question count and repeat count before the held-out run; prioritize new independent questions when between-question variance dominates."
+    current_seed_support: >-
+      The generic OpenAI-compatible searcher currently forwards no explicit sampling seed.
+      Existing --samples creates repeated stochastic evaluations, not independent training
+      seeds or guaranteed reproducible inference seeds. Record repeat IDs, order, runtime,
+      and backend settings. Any per-call seed support requires separate implementation and validation.
+  inference_order: "Counterbalance condition order across predeclared batches/repeats, at the same concurrency and cache policy; do not run competing workloads."
+  compute_interpretation: "Equal agent cap and common serving environment, not an enforced equal-FLOP or equal-token experiment."
+prelaunch_requirements:
+  - "User go for the specific fixed evaluation budget and GPU host."
+  - "Verify actual availability of the adapter and base model; pin exact inference base revision, tokenizer, dtype, quantization, chat template, tool parser, runtime versions, and hashes."
+  - "Resolve historical training-weight lineage where possible; otherwise state that the new paired comparison uses the newly documented common inference stack."
+  - "Create and hash the final question manifest; ensure the frozen 100 selection questions are excluded."
+  - "Use a short throughput/compatibility pilot on old development questions only, then set the time and cost cap before held-out scoring."
+  - "Use a new output experiment ID per repeat, preserving the historical training/evaluation records."
+  - "Check current unit/contract tests and retain a code snapshot or HEAD plus dirty-patch digest."
+  - "Retain ranked canonical IDs, qrels identity, per-call usage, timings, failures, reports, and replayable scoring artifacts."
+phases:
+  - name: Freeze design and serving configuration
+    launch: "Not a benchmark command. Resolve every prelaunch requirement and replace this draft with the frozen selected budget."
+  - name: Prospective paired evaluation
+    variants: [TB-nomsg, TB-width]
+    launch: >-
+      DRAFT ONLY, NOT EXECUTED: after serving the verified tb-r2b@60 adapter for both
+      profiles on the approved GPU host, run uv run --project evaluation --frozen
+      sid-eval run --experiment track-b-fork-width-confirmatory-400-s1
+      --dataset opendev --slice dev500:101-500 --variants TB-nomsg,TB-width
+      --max-agents 4 --concurrency <frozen-approved-value>
+      --gateway <approved-gateway-URL> --search <approved-search-URL>.
+      Use new experiment IDs for repeats and counterbalance arm order. The 1000-question
+      option requires its new dataset/slice support before this command can be finalized.
+comparisons:
+  - "track-b-fork-width-confirmatory-400-s1:TB-nomsg vs track-b-fork-width-confirmatory-400-s1:TB-width"
+analysis:
+  primary: "Macro Recall@10 difference, forking minus fixed width four, paired by question."
+  repeat_aggregation: >-
+    Average each condition's repeated scores within question, then compute paired
+    question differences. Bootstrap query IDs as clusters, retaining all repeats for
+    each sampled question; do not treat 400 questions x 3 repeats as 1200 independent questions.
+  confidence_intervals: "Nominal paired percentile bootstrap, 10000 resamples, sorted common query IDs, seed 20261128; report 95% intervals."
+  practical_margin:
+    proposed_absolute_recall: 0.02
+    status: "Proposed tolerance, not yet approved; agree on substantive meaning before observing held-out scores."
+    equivalence_rule: "A 95% paired interval entirely inside [-margin,+margin] supports practical equivalence under this conservative bootstrap criterion."
+  secondary: "nDCG@10, per-source Recall@10, prompt and completion tokens separately, calls, agents, forks, tool failures, malformed responses, per-query latency p50/p95, total wall time, GPU hours and actual cost when available."
+  failure_policy: >-
+    Apply a predeclared identical bounded retry policy to infrastructure failures,
+    preserving all attempts and usage. Invalid/empty model reports score zero.
+    If infrastructure failures remain unresolved, report them by arm, show complete-pair
+    and worst-case missing-score sensitivity, and withhold a definitive winner.
+  multiplicity: "One primary comparison and metric; secondary metrics and source breakdowns are exploratory and cannot be used to select a winner post hoc."
+decision_rule: >-
+  For the frozen practical margin delta and the 95% interval [L,U] of fork-minus-width:
+  L > delta supports a practically meaningful forking advantage; U < -delta supports
+  a practically meaningful width-four advantage; L > -delta and U < delta supports
+  practical equivalence. Other cases leave practical superiority/equivalence unresolved.
+  Also report separately whether zero is excluded, since a small detectable difference
+  can coexist with practical equivalence. Report all outcomes and stop at the fixed budget.
+  This evaluates a frozen checkpoint's execution policies; it is not multi-seed training evidence.
+estimates:
+  source: "outputs/evaluation-planning-2026-11-28/planning-estimates.json (controller workspace copy)"
+  caution: "Normal approximations from reused development differences are planning aids, not measured held-out results or a guarantee of power."
+  approximate_questions_for_80_percent_power_detecting_2_point_difference_against_zero: 617
+  approximate_400_question_95_percent_halfwidth_one_repeat: 0.01737
+  token_telemetry_400_questions_two_conditions_one_repeat: 49426800
+  token_telemetry_400_questions_two_conditions_three_repeats: 148280400
+  actual_GPU_hours_and_cost: "Unknown until the approved host and old-development pilot establish throughput; do not reuse the old R3 ten-arm time estimate."
+deviations: []
+verdict: null
+findings: []

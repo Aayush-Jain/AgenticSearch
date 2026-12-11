@@ -296,3 +296,17 @@ uv run --project evaluation sid-eval research record --experiment pilot-d   # or
 uv run --project evaluation sid-eval research index | paper | schema
 uv run --no-project --with matplotlib python research/scripts/figures.py pilot-d
 ```
+
+
+## Looped Qwen3-4B (`training/src/sid_train/looped/`)
+
+Experiment 2 retrofits weight-tied internal recurrence onto Experiment 1's winning context-forking checkpoint (`R2b`), looping Qwen3-4B's 20 middle layers (`L08..L27`) via a lightweight `1.98M`-parameter `float32` bottleneck gate (`gate_rank=128`, `+0.05%` parameters) with pass-isolated virtual KV-cache banks in vLLM (`36 / 56 / 76` slots for `1× / 2× / 3×` passes).
+
+- Core implementation: [`training/src/sid_train/looped/`](training/src/sid_train/looped/) (`gate.py`, `model.py`, `trainer.py`, `pipeline.py`, `_qwen3_looped_vllm.py`, `vllm_plugin.py`, `verify.py`)
+- Unit tests (CPU, no GPU required): `uv run --project training --all-groups pytest -q training/tests`
+- Experiment logs: [`research/experiments/track-b-looped-musique.yaml`](research/experiments/track-b-looped-musique.yaml), [`research/experiments/track-b-looped-vllm-verify.yaml`](research/experiments/track-b-looped-vllm-verify.yaml)
+- Hugging Face articles & weights: [jain98aayush](https://huggingface.co/jain98aayush)
+
+## Release licensing
+
+Original project code is licensed under [Apache License 2.0](LICENSE). See [NOTICE](NOTICE). Third-party components, model weights, tokenizers, and datasets retain their respective licenses. The research manuscript and its original figures are distributed under CC BY 4.0 in the Hugging Face research release.
